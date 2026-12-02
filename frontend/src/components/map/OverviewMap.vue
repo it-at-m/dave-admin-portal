@@ -598,7 +598,9 @@ function appendStadtbezirk(
   if (stadtbezirkNummer) {
     let label = `Stadtbezirk: ${stadtbezirkNummer}`;
     const bezname = stadtbezirkStore.getStadtbezirkName(stadtbezirkNummer);
-    if (bezname) label += ` - ${bezname}`;
+    if (bezname) {
+      label += ` - ${bezname}`;
+    }
     const t = document.createTextNode(label);
     tooltip.appendChild(t);
     tooltip.appendChild(document.createElement("br"));

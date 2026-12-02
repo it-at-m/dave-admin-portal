@@ -236,9 +236,13 @@ const stadtbezirk = computed(() => {
   const stadtbezirkName = stadtbezirkStore.getStadtbezirkName(
     messstelle.value.stadtbezirkNummer
   );
-  if (!messstelle.value.stadtbezirkNummer) return "Keine Angabe";
+  if (!messstelle.value.stadtbezirkNummer) {
+    return "Keine Angabe";
+  }
   let label = messstelle.value.stadtbezirkNummer.toString();
-  if (stadtbezirkName) label += ` - ${stadtbezirkName}`;
+  if (stadtbezirkName) {
+    label += ` - ${stadtbezirkName}`;
+  }
   return label;
 });
 

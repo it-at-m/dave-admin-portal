@@ -135,7 +135,9 @@ const coords = computed(() => {
 });
 
 const getStadtbezirkText = computed(() => {
-  if (!zaehlstelle.value.stadtbezirkNummer) return "Keine Angabe";
+  if (!zaehlstelle.value.stadtbezirkNummer) {
+    return "Keine Angabe";
+  }
   const stadtbezirkName = stadtbezirkStore.getStadtbezirkName(
     zaehlstelle.value.stadtbezirkNummer
   );
@@ -145,19 +147,22 @@ const getStadtbezirkText = computed(() => {
 });
 
 const getStadtbezirksviertelText = computed(() => {
-  if (!zaehlstelle.value.stadtbezirkNummer) return "Keine Angabe";
+  if (!zaehlstelle.value.stadtbezirkNummer) {
+    return "Keine Angabe";
+  }
   const stadtbezirksviertel = stadtbezirkStore.getStadtbezirksviertel.find(
     (viertel) =>
       viertel.stadtbezirkNummer === zaehlstelle.value.stadtbezirkNummer &&
       StadtbezirksviertelUtils.convertToSequentialNumber(viertel.nummer) ===
         getStadtbezirksviertelNummer.value
   );
-  if (!stadtbezirksviertel)
+  if (!stadtbezirksviertel) {
     return "Das Stadtbezirksviertel konnte nicht ermittelt werden.";
-  else
+  } else {
     return stadtbezirksviertel.name
       ? `${stadtbezirksviertel.nummer} ${stadtbezirksviertel.name}`
       : stadtbezirksviertel.nummer;
+  }
 });
 
 const getStadtbezirksviertelNummer = computed(() => {

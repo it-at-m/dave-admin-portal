@@ -224,11 +224,15 @@ const getStadtbezirke = computed(() =>
 
 const getStadtbezirksviertel = computed(() => {
   const stadtbezirkNummer = zaehlstelle.value.stadtbezirkNummer;
-  if (!stadtbezirkNummer) return [];
+  if (!stadtbezirkNummer) {
+    return [];
+  }
 
   const result: KeyVal[] = [];
   for (const viertel of stadtbezirkStore.getStadtbezirksviertel) {
-    if (viertel.stadtbezirkNummer !== stadtbezirkNummer) continue;
+    if (viertel.stadtbezirkNummer !== stadtbezirkNummer) {
+      continue;
+    }
 
     result.push({
       value: StadtbezirksviertelUtils.convertToSequentialNumber(

@@ -59,8 +59,9 @@ const stadtbezirkStore = useStadtbezirkStore();
 
 function getItemTitle(messstelle: MessstelleOverviewDTO): string {
   let title = `${messstelle.mstId}, ${messstelle.name}`;
-  if (messstelle.stadtbezirkNummer)
+  if (messstelle.stadtbezirkNummer) {
     title += `, Stadtbezirk ${messstelle.stadtbezirkNummer}`;
+  }
   const stadtbezirkName = stadtbezirkStore.getStadtbezirkName(
     messstelle.stadtbezirkNummer
   );
