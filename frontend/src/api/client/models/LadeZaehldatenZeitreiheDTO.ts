@@ -12,7 +12,15 @@
  * Do not edit the class manually.
  */
 
+import type { Fahrzeug } from "./Fahrzeug";
+
 import { mapValues } from "../runtime";
+import {
+  FahrzeugFromJSON,
+  FahrzeugFromJSONTyped,
+  FahrzeugToJSON,
+  FahrzeugToJSONTyped,
+} from "./Fahrzeug";
 
 /**
  *
@@ -22,72 +30,71 @@ import { mapValues } from "../runtime";
 export interface LadeZaehldatenZeitreiheDTO {
   /**
    *
+   * @type {Array<string>}
+   * @memberof LadeZaehldatenZeitreiheDTO
    */
   datum: Array<string>;
   /**
    *
+   * @type {Array<string>}
+   * @memberof LadeZaehldatenZeitreiheDTO
    */
   fehlendeWerteMeldung: Array<string>;
   /**
    *
+   * @type {Array<Array<Fahrzeug>>}
+   * @memberof LadeZaehldatenZeitreiheDTO
    */
-  tageswertNichtVorhanden: Array<
-    Array<LadeZaehldatenZeitreiheDTOTageswertNichtVorhandenEnum>
-  >;
+  tageswertNichtVorhanden: Array<Array<Fahrzeug>>;
   /**
    *
+   * @type {Array<number>}
+   * @memberof LadeZaehldatenZeitreiheDTO
    */
   kfz: Array<number>;
   /**
    *
+   * @type {Array<number>}
+   * @memberof LadeZaehldatenZeitreiheDTO
    */
   sv: Array<number>;
   /**
    *
+   * @type {Array<number>}
+   * @memberof LadeZaehldatenZeitreiheDTO
    */
   gv: Array<number>;
   /**
    *
+   * @type {Array<number>}
+   * @memberof LadeZaehldatenZeitreiheDTO
    */
   rad: Array<number>;
   /**
    *
+   * @type {Array<number>}
+   * @memberof LadeZaehldatenZeitreiheDTO
    */
   fuss: Array<number>;
   /**
    *
+   * @type {Array<number>}
+   * @memberof LadeZaehldatenZeitreiheDTO
    */
   svAnteilInProzent: Array<number>;
   /**
    *
+   * @type {Array<number>}
+   * @memberof LadeZaehldatenZeitreiheDTO
    */
   gvAnteilInProzent: Array<number>;
   /**
    *
+   * @type {Array<number>}
+   * @memberof LadeZaehldatenZeitreiheDTO
    */
   gesamt: Array<number>;
 }
-
-/**
- * @export
- */
-export const LadeZaehldatenZeitreiheDTOTageswertNichtVorhandenEnum = {
-  Kfz: "KFZ",
-  Sv: "SV",
-  Gv: "GV",
-  SvP: "SV_P",
-  GvP: "GV_P",
-  Pkw: "PKW",
-  Lkw: "LKW",
-  Lz: "LZ",
-  Bus: "BUS",
-  Krad: "KRAD",
-  Rad: "RAD",
-  Fuss: "FUSS",
-  PkwEinheit: "PKW_EINHEIT",
-} as const;
-export type LadeZaehldatenZeitreiheDTOTageswertNichtVorhandenEnum =
-  (typeof LadeZaehldatenZeitreiheDTOTageswertNichtVorhandenEnum)[keyof typeof LadeZaehldatenZeitreiheDTOTageswertNichtVorhandenEnum];
 
 /**
  * Check if a given object implements the LadeZaehldatenZeitreiheDTO interface.

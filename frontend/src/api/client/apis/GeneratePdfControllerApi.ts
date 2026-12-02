@@ -11,91 +11,50 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { GenerateMessstellePdfRequest } from "../models/GenerateMessstellePdfRequest";
-import type { GeneratePdfReportRequestAssetsInner } from "../models/GeneratePdfReportRequestAssetsInner";
-import type { GenerateZaehlungPdfRequest } from "../models/GenerateZaehlungPdfRequest";
-import type { LadeZaehldatenSteplineDTO } from "../models/LadeZaehldatenSteplineDTO";
-import type { MessstelleAuswertungOptionsDTO } from "../models/MessstelleAuswertungOptionsDTO";
+
+import type {
+  GenerateMessstellePdfRequest,
+  GeneratePdfReportRequestAssetsInner,
+  GenerateZaehlungPdfRequest,
+  LadeZaehldatenSteplineDTO,
+  MessstelleAuswertungOptionsDTO,
+} from "../models/index";
 
 import {
   GenerateMessstellePdfRequestFromJSON,
   GenerateMessstellePdfRequestToJSON,
-} from "../models/GenerateMessstellePdfRequest";
-import {
   GeneratePdfReportRequestAssetsInnerFromJSON,
   GeneratePdfReportRequestAssetsInnerToJSON,
-} from "../models/GeneratePdfReportRequestAssetsInner";
-import {
   GenerateZaehlungPdfRequestFromJSON,
   GenerateZaehlungPdfRequestToJSON,
-} from "../models/GenerateZaehlungPdfRequest";
-import {
   LadeZaehldatenSteplineDTOFromJSON,
   LadeZaehldatenSteplineDTOToJSON,
-} from "../models/LadeZaehldatenSteplineDTO";
-import {
   MessstelleAuswertungOptionsDTOFromJSON,
   MessstelleAuswertungOptionsDTOToJSON,
-} from "../models/MessstelleAuswertungOptionsDTO";
+} from "../models/index";
 import * as runtime from "../runtime";
 
 export interface GenerateMessstellePdfOperationRequest {
-  /**
-   *
-   */
   fachId: string;
-  /**
-   *
-   */
   charttype: string;
-  /**
-   *
-   */
   generateMessstellePdfRequest: GenerateMessstellePdfRequest;
 }
 
 export interface GeneratePdfAuswertungRequest {
-  /**
-   *
-   */
   department: string;
-  /**
-   *
-   */
   options: MessstelleAuswertungOptionsDTO;
-  /**
-   *
-   */
   auswertung: LadeZaehldatenSteplineDTO;
-  /**
-   *
-   */
   chartAsBase64Png?: string;
 }
 
 export interface GeneratePdfReportRequest {
-  /**
-   *
-   */
   assets: Array<GeneratePdfReportRequestAssetsInner>;
-  /**
-   *
-   */
   department: string;
 }
 
 export interface GenerateZaehlungPdfOperationRequest {
-  /**
-   *
-   */
   fachId: string;
-  /**
-   *
-   */
   charttype: string;
-  /**
-   *
-   */
   generateZaehlungPdfRequest: GenerateZaehlungPdfRequest;
 }
 
@@ -104,11 +63,11 @@ export interface GenerateZaehlungPdfOperationRequest {
  */
 export class GeneratePdfControllerApi extends runtime.BaseAPI {
   /**
-   * Creates request options for generateMessstellePdf without sending the request
    */
-  async generateMessstellePdfRequestOpts(
-    requestParameters: GenerateMessstellePdfOperationRequest
-  ): Promise<runtime.RequestOpts> {
+  async generateMessstellePdfRaw(
+    requestParameters: GenerateMessstellePdfOperationRequest,
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<runtime.ApiResponse<string>> {
     if (requestParameters["fachId"] == null) {
       throw new runtime.RequiredError(
         "fachId",
@@ -146,26 +105,18 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
 
     let urlPath = `/generate-pdf/messstelle`;
 
-    return {
-      path: urlPath,
-      method: "POST",
-      headers: headerParameters,
-      query: queryParameters,
-      body: GenerateMessstellePdfRequestToJSON(
-        requestParameters["generateMessstellePdfRequest"]
-      ),
-    };
-  }
-
-  /**
-   */
-  async generateMessstellePdfRaw(
-    requestParameters: GenerateMessstellePdfOperationRequest,
-    initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<string>> {
-    const requestOptions =
-      await this.generateMessstellePdfRequestOpts(requestParameters);
-    const response = await this.request(requestOptions, initOverrides);
+    const response = await this.request(
+      {
+        path: urlPath,
+        method: "POST",
+        headers: headerParameters,
+        query: queryParameters,
+        body: GenerateMessstellePdfRequestToJSON(
+          requestParameters["generateMessstellePdfRequest"]
+        ),
+      },
+      initOverrides
+    );
 
     if (this.isJsonMime(response.headers.get("content-type"))) {
       return new runtime.JSONApiResponse<string>(response);
@@ -188,11 +139,11 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
   }
 
   /**
-   * Creates request options for generatePdfAuswertung without sending the request
    */
-  async generatePdfAuswertungRequestOpts(
-    requestParameters: GeneratePdfAuswertungRequest
-  ): Promise<runtime.RequestOpts> {
+  async generatePdfAuswertungRaw(
+    requestParameters: GeneratePdfAuswertungRequest,
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<runtime.ApiResponse<string>> {
     if (requestParameters["department"] == null) {
       throw new runtime.RequiredError(
         "department",
@@ -239,14 +190,9 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
     if (requestParameters["options"] != null) {
       formParams.append(
         "options",
-        new Blob(
-          [
-            JSON.stringify(
-              MessstelleAuswertungOptionsDTOToJSON(requestParameters["options"])
-            ),
-          ],
-          { type: "application/json" }
-        )
+        new Blob([JSON.stringify(stringToJSON(requestParameters["options"]))], {
+          type: "application/json",
+        })
       );
     }
 
@@ -254,11 +200,7 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
       formParams.append(
         "auswertung",
         new Blob(
-          [
-            JSON.stringify(
-              LadeZaehldatenSteplineDTOToJSON(requestParameters["auswertung"])
-            ),
-          ],
+          [JSON.stringify(stringToJSON(requestParameters["auswertung"]))],
           { type: "application/json" }
         )
       );
@@ -273,24 +215,16 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
 
     let urlPath = `/generate-pdf/auswertung`;
 
-    return {
-      path: urlPath,
-      method: "POST",
-      headers: headerParameters,
-      query: queryParameters,
-      body: formParams,
-    };
-  }
-
-  /**
-   */
-  async generatePdfAuswertungRaw(
-    requestParameters: GeneratePdfAuswertungRequest,
-    initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<string>> {
-    const requestOptions =
-      await this.generatePdfAuswertungRequestOpts(requestParameters);
-    const response = await this.request(requestOptions, initOverrides);
+    const response = await this.request(
+      {
+        path: urlPath,
+        method: "POST",
+        headers: headerParameters,
+        query: queryParameters,
+        body: formParams,
+      },
+      initOverrides
+    );
 
     if (this.isJsonMime(response.headers.get("content-type"))) {
       return new runtime.JSONApiResponse<string>(response);
@@ -313,11 +247,11 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
   }
 
   /**
-   * Creates request options for generatePdfReport without sending the request
    */
-  async generatePdfReportRequestOpts(
-    requestParameters: GeneratePdfReportRequest
-  ): Promise<runtime.RequestOpts> {
+  async generatePdfReportRaw(
+    requestParameters: GeneratePdfReportRequest,
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<runtime.ApiResponse<string>> {
     if (requestParameters["assets"] == null) {
       throw new runtime.RequiredError(
         "assets",
@@ -363,24 +297,16 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
 
     let urlPath = `/generate-pdf/report`;
 
-    return {
-      path: urlPath,
-      method: "POST",
-      headers: headerParameters,
-      query: queryParameters,
-      body: formParams,
-    };
-  }
-
-  /**
-   */
-  async generatePdfReportRaw(
-    requestParameters: GeneratePdfReportRequest,
-    initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<string>> {
-    const requestOptions =
-      await this.generatePdfReportRequestOpts(requestParameters);
-    const response = await this.request(requestOptions, initOverrides);
+    const response = await this.request(
+      {
+        path: urlPath,
+        method: "POST",
+        headers: headerParameters,
+        query: queryParameters,
+        body: formParams,
+      },
+      initOverrides
+    );
 
     if (this.isJsonMime(response.headers.get("content-type"))) {
       return new runtime.JSONApiResponse<string>(response);
@@ -403,11 +329,11 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
   }
 
   /**
-   * Creates request options for generateZaehlungPdf without sending the request
    */
-  async generateZaehlungPdfRequestOpts(
-    requestParameters: GenerateZaehlungPdfOperationRequest
-  ): Promise<runtime.RequestOpts> {
+  async generateZaehlungPdfRaw(
+    requestParameters: GenerateZaehlungPdfOperationRequest,
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<runtime.ApiResponse<string>> {
     if (requestParameters["fachId"] == null) {
       throw new runtime.RequiredError(
         "fachId",
@@ -445,26 +371,18 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
 
     let urlPath = `/generate-pdf/zaehlung`;
 
-    return {
-      path: urlPath,
-      method: "POST",
-      headers: headerParameters,
-      query: queryParameters,
-      body: GenerateZaehlungPdfRequestToJSON(
-        requestParameters["generateZaehlungPdfRequest"]
-      ),
-    };
-  }
-
-  /**
-   */
-  async generateZaehlungPdfRaw(
-    requestParameters: GenerateZaehlungPdfOperationRequest,
-    initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<string>> {
-    const requestOptions =
-      await this.generateZaehlungPdfRequestOpts(requestParameters);
-    const response = await this.request(requestOptions, initOverrides);
+    const response = await this.request(
+      {
+        path: urlPath,
+        method: "POST",
+        headers: headerParameters,
+        query: queryParameters,
+        body: GenerateZaehlungPdfRequestToJSON(
+          requestParameters["generateZaehlungPdfRequest"]
+        ),
+      },
+      initOverrides
+    );
 
     if (this.isJsonMime(response.headers.get("content-type"))) {
       return new runtime.JSONApiResponse<string>(response);

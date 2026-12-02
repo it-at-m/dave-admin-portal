@@ -11,57 +11,39 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { LadeAuswertungSpitzenstundeDTO } from "../models/LadeAuswertungSpitzenstundeDTO";
-import type { LadeAuswertungVisumDTO } from "../models/LadeAuswertungVisumDTO";
-import type { LadeAuswertungZaehlstelleKoordinateDTO } from "../models/LadeAuswertungZaehlstelleKoordinateDTO";
-import type { Zeitblock } from "../models/Zeitblock";
+
+import type {
+  LadeAuswertungSpitzenstundeDTO,
+  LadeAuswertungVisumDTO,
+  LadeAuswertungZaehlstelleKoordinateDTO,
+  Zaehlart,
+  Zeitblock,
+} from "../models/index";
 
 import {
   LadeAuswertungSpitzenstundeDTOFromJSON,
   LadeAuswertungSpitzenstundeDTOToJSON,
-} from "../models/LadeAuswertungSpitzenstundeDTO";
-import {
   LadeAuswertungVisumDTOFromJSON,
   LadeAuswertungVisumDTOToJSON,
-} from "../models/LadeAuswertungVisumDTO";
-import {
   LadeAuswertungZaehlstelleKoordinateDTOFromJSON,
   LadeAuswertungZaehlstelleKoordinateDTOToJSON,
-} from "../models/LadeAuswertungZaehlstelleKoordinateDTO";
-import { ZeitblockFromJSON, ZeitblockToJSON } from "../models/Zeitblock";
+  ZaehlartFromJSON,
+  ZaehlartToJSON,
+  ZeitblockFromJSON,
+  ZeitblockToJSON,
+} from "../models/index";
 import * as runtime from "../runtime";
 
 export interface LadeAuswertungSpitzenstundeRequest {
-  /**
-   *
-   */
   zaehlstelleNummer: string;
-  /**
-   *
-   */
-  zaehlart: LadeAuswertungSpitzenstundeZaehlartEnum;
-  /**
-   *
-   */
+  zaehlart: Zaehlart;
   zaehldatum: Date;
-  /**
-   *
-   */
   zeitblock: Zeitblock;
-  /**
-   *
-   */
   zeitauswahl: string;
 }
 
 export interface LadeAuswertungVisumRequest {
-  /**
-   *
-   */
   jahr: number;
-  /**
-   *
-   */
   monat: number;
 }
 
@@ -70,11 +52,11 @@ export interface LadeAuswertungVisumRequest {
  */
 export class EaiControllerApi extends runtime.BaseAPI {
   /**
-   * Creates request options for ladeAuswertungSpitzenstunde without sending the request
    */
-  async ladeAuswertungSpitzenstundeRequestOpts(
-    requestParameters: LadeAuswertungSpitzenstundeRequest
-  ): Promise<runtime.RequestOpts> {
+  async ladeAuswertungSpitzenstundeRaw(
+    requestParameters: LadeAuswertungSpitzenstundeRequest,
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<runtime.ApiResponse<Array<LadeAuswertungSpitzenstundeDTO>>> {
     if (requestParameters["zaehlstelleNummer"] == null) {
       throw new runtime.RequiredError(
         "zaehlstelleNummer",
@@ -122,9 +104,9 @@ export class EaiControllerApi extends runtime.BaseAPI {
     }
 
     if (requestParameters["zaehldatum"] != null) {
-      queryParameters["zaehldatum"] = runtime.serializeDate(
-        requestParameters["zaehldatum"] as any
-      );
+      queryParameters["zaehldatum"] = (requestParameters["zaehldatum"] as any)
+        .toISOString()
+        .substring(0, 10);
     }
 
     if (requestParameters["zeitblock"] != null) {
@@ -139,23 +121,15 @@ export class EaiControllerApi extends runtime.BaseAPI {
 
     let urlPath = `/lade-auswertung-spitzenstunde`;
 
-    return {
-      path: urlPath,
-      method: "GET",
-      headers: headerParameters,
-      query: queryParameters,
-    };
-  }
-
-  /**
-   */
-  async ladeAuswertungSpitzenstundeRaw(
-    requestParameters: LadeAuswertungSpitzenstundeRequest,
-    initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<LadeAuswertungSpitzenstundeDTO>>> {
-    const requestOptions =
-      await this.ladeAuswertungSpitzenstundeRequestOpts(requestParameters);
-    const response = await this.request(requestOptions, initOverrides);
+    const response = await this.request(
+      {
+        path: urlPath,
+        method: "GET",
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
       jsonValue.map(LadeAuswertungSpitzenstundeDTOFromJSON)
@@ -176,11 +150,11 @@ export class EaiControllerApi extends runtime.BaseAPI {
   }
 
   /**
-   * Creates request options for ladeAuswertungVisum without sending the request
    */
-  async ladeAuswertungVisumRequestOpts(
-    requestParameters: LadeAuswertungVisumRequest
-  ): Promise<runtime.RequestOpts> {
+  async ladeAuswertungVisumRaw(
+    requestParameters: LadeAuswertungVisumRequest,
+    initOverrides?: RequestInit | runtime.InitOverrideFunction
+  ): Promise<runtime.ApiResponse<LadeAuswertungVisumDTO>> {
     if (requestParameters["jahr"] == null) {
       throw new runtime.RequiredError(
         "jahr",
@@ -209,23 +183,15 @@ export class EaiControllerApi extends runtime.BaseAPI {
 
     let urlPath = `/lade-auswertung-visum`;
 
-    return {
-      path: urlPath,
-      method: "GET",
-      headers: headerParameters,
-      query: queryParameters,
-    };
-  }
-
-  /**
-   */
-  async ladeAuswertungVisumRaw(
-    requestParameters: LadeAuswertungVisumRequest,
-    initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<LadeAuswertungVisumDTO>> {
-    const requestOptions =
-      await this.ladeAuswertungVisumRequestOpts(requestParameters);
-    const response = await this.request(requestOptions, initOverrides);
+    const response = await this.request(
+      {
+        path: urlPath,
+        method: "GET",
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
       LadeAuswertungVisumDTOFromJSON(jsonValue)
@@ -246,33 +212,27 @@ export class EaiControllerApi extends runtime.BaseAPI {
   }
 
   /**
-   * Creates request options for ladeAuswertungZaehlstellenKoordinate without sending the request
-   */
-  async ladeAuswertungZaehlstellenKoordinateRequestOpts(): Promise<runtime.RequestOpts> {
-    const queryParameters: any = {};
-
-    const headerParameters: runtime.HTTPHeaders = {};
-
-    let urlPath = `/lade-auswertung-zaehlstellen-koordinate`;
-
-    return {
-      path: urlPath,
-      method: "GET",
-      headers: headerParameters,
-      query: queryParameters,
-    };
-  }
-
-  /**
    */
   async ladeAuswertungZaehlstellenKoordinateRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<
     runtime.ApiResponse<Array<LadeAuswertungZaehlstelleKoordinateDTO>>
   > {
-    const requestOptions =
-      await this.ladeAuswertungZaehlstellenKoordinateRequestOpts();
-    const response = await this.request(requestOptions, initOverrides);
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    let urlPath = `/lade-auswertung-zaehlstellen-koordinate`;
+
+    const response = await this.request(
+      {
+        path: urlPath,
+        method: "GET",
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
       jsonValue.map(LadeAuswertungZaehlstelleKoordinateDTOFromJSON)
@@ -289,27 +249,3 @@ export class EaiControllerApi extends runtime.BaseAPI {
     return await response.value();
   }
 }
-
-/**
- * @export
- */
-export const LadeAuswertungSpitzenstundeZaehlartEnum = {
-  N: "N",
-  H: "H",
-  Q: "Q",
-  Q2: "Q_",
-  Qb: "QB",
-  Qh: "QH",
-  Qi: "QI",
-  Qs: "QS",
-  Qt: "QT",
-  Qr: "QR",
-  R: "R",
-  Qjs: "QJS",
-  Fjs: "FJS",
-  Qu: "QU",
-  T: "T",
-  Tk: "TK",
-} as const;
-export type LadeAuswertungSpitzenstundeZaehlartEnum =
-  (typeof LadeAuswertungSpitzenstundeZaehlartEnum)[keyof typeof LadeAuswertungSpitzenstundeZaehlartEnum];

@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import type { Fahrzeug } from "./Fahrzeug";
 import type { Knotenarm } from "./Knotenarm";
 import type { Laengsverkehr } from "./Laengsverkehr";
 import type { PkwEinheit } from "./PkwEinheit";
@@ -19,13 +20,13 @@ import type { Querungsverkehr } from "./Querungsverkehr";
 import type { Verkehrsbeziehung } from "./Verkehrsbeziehung";
 import type { ZeitauswahlDTO } from "./ZeitauswahlDTO";
 
+import { mapValues } from "../runtime";
 import {
-  mapValues,
-  parseDate,
-  parseDateTime,
-  serializeDate,
-  serializeDateTime,
-} from "../runtime";
+  FahrzeugFromJSON,
+  FahrzeugFromJSONTyped,
+  FahrzeugToJSON,
+  FahrzeugToJSONTyped,
+} from "./Fahrzeug";
 import {
   KnotenarmFromJSON,
   KnotenarmFromJSONTyped,
@@ -71,158 +72,203 @@ import {
 export interface LeseZaehlungDTO {
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   id?: string;
   /**
    *
+   * @type {Date}
+   * @memberof LeseZaehlungDTO
    */
   datum?: Date;
   /**
    *
+   * @type {number}
+   * @memberof LeseZaehlungDTO
    */
   jahr: number;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   monat?: string;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   jahreszeit?: string;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   zaehlart?: string;
   /**
    *
+   * @type {number}
+   * @memberof LeseZaehlungDTO
    */
   lat?: number;
   /**
    *
+   * @type {number}
+   * @memberof LeseZaehlungDTO
    */
   lng?: number;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   tagesTyp?: string;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   projektNummer?: string;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   projektName?: string;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   kreuzungsname?: string;
   /**
    *
+   * @type {boolean}
+   * @memberof LeseZaehlungDTO
    */
   sonderzaehlung?: boolean;
   /**
    *
+   * @type {boolean}
+   * @memberof LeseZaehlungDTO
    */
   kreisverkehr?: boolean;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   status?: string;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   zaehlsituation?: string;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   zaehlsituationErweitert?: string;
   /**
    *
+   * @type {number}
+   * @memberof LeseZaehlungDTO
    */
   zaehlIntervall: number;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   wetter?: string;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   zaehldauer?: string;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   quelle?: string;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   kommentar?: string;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   schulZeiten?: string;
   /**
    *
+   * @type {PkwEinheit}
+   * @memberof LeseZaehlungDTO
    */
   pkwEinheit?: PkwEinheit;
   /**
    *
+   * @type {Array<Fahrzeug>}
+   * @memberof LeseZaehlungDTO
    */
-  kategorien?: Array<LeseZaehlungDTOKategorienEnum>;
+  kategorien?: Array<Fahrzeug>;
   /**
    *
+   * @type {Array<Knotenarm>}
+   * @memberof LeseZaehlungDTO
    */
   knotenarme?: Array<Knotenarm>;
   /**
    *
+   * @type {Array<Laengsverkehr>}
+   * @memberof LeseZaehlungDTO
    */
   laengsverkehr?: Array<Laengsverkehr>;
   /**
    *
+   * @type {Array<Querungsverkehr>}
+   * @memberof LeseZaehlungDTO
    */
   querungsverkehr?: Array<Querungsverkehr>;
   /**
    *
+   * @type {Array<Verkehrsbeziehung>}
+   * @memberof LeseZaehlungDTO
    */
   verkehrsbeziehungen?: Array<Verkehrsbeziehung>;
   /**
    *
+   * @type {ZeitauswahlDTO}
+   * @memberof LeseZaehlungDTO
    */
   zeitauswahl?: ZeitauswahlDTO;
   /**
    *
+   * @type {boolean}
+   * @memberof LeseZaehlungDTO
    */
   unreadMessagesMobilitaetsreferat?: boolean;
   /**
    *
+   * @type {boolean}
+   * @memberof LeseZaehlungDTO
    */
   unreadMessagesDienstleister?: boolean;
   /**
    *
+   * @type {string}
+   * @memberof LeseZaehlungDTO
    */
   dienstleisterkennung?: string;
 }
-
-/**
- * @export
- */
-export const LeseZaehlungDTOKategorienEnum = {
-  Kfz: "KFZ",
-  Sv: "SV",
-  Gv: "GV",
-  SvP: "SV_P",
-  GvP: "GV_P",
-  Pkw: "PKW",
-  Lkw: "LKW",
-  Lz: "LZ",
-  Bus: "BUS",
-  Krad: "KRAD",
-  Rad: "RAD",
-  Fuss: "FUSS",
-  PkwEinheit: "PKW_EINHEIT",
-} as const;
-export type LeseZaehlungDTOKategorienEnum =
-  (typeof LeseZaehlungDTOKategorienEnum)[keyof typeof LeseZaehlungDTOKategorienEnum];
 
 /**
  * Check if a given object implements the LeseZaehlungDTO interface.
@@ -249,7 +295,7 @@ export function LeseZaehlungDTOFromJSONTyped(
   }
   return {
     id: json["id"] == null ? undefined : json["id"],
-    datum: json["datum"] == null ? undefined : parseDateTime(json["datum"]),
+    datum: json["datum"] == null ? undefined : new Date(json["datum"]),
     jahr: json["jahr"],
     monat: json["monat"] == null ? undefined : json["monat"],
     jahreszeit: json["jahreszeit"] == null ? undefined : json["jahreszeit"],
@@ -283,7 +329,10 @@ export function LeseZaehlungDTOFromJSONTyped(
       json["pkwEinheit"] == null
         ? undefined
         : PkwEinheitFromJSON(json["pkwEinheit"]),
-    kategorien: json["kategorien"] == null ? undefined : json["kategorien"],
+    kategorien:
+      json["kategorien"] == null
+        ? undefined
+        : (json["kategorien"] as Array<any>).map(FahrzeugFromJSON),
     knotenarme:
       json["knotenarme"] == null
         ? undefined
@@ -335,10 +384,7 @@ export function LeseZaehlungDTOToJSONTyped(
 
   return {
     id: value["id"],
-    datum:
-      value["datum"] == null
-        ? value["datum"]
-        : serializeDateTime(value["datum"]),
+    datum: value["datum"] == null ? undefined : value["datum"].toISOString(),
     jahr: value["jahr"],
     monat: value["monat"],
     jahreszeit: value["jahreszeit"],
@@ -361,7 +407,10 @@ export function LeseZaehlungDTOToJSONTyped(
     kommentar: value["kommentar"],
     schulZeiten: value["schulZeiten"],
     pkwEinheit: PkwEinheitToJSON(value["pkwEinheit"]),
-    kategorien: value["kategorien"],
+    kategorien:
+      value["kategorien"] == null
+        ? undefined
+        : (value["kategorien"] as Array<any>).map(FahrzeugToJSON),
     knotenarme:
       value["knotenarme"] == null
         ? undefined
