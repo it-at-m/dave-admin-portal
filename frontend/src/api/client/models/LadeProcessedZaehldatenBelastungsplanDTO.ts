@@ -12,6 +12,30 @@
  * Do not edit the class manually.
  */
 
+import { json } from "node:stream/consumers";
+
+import type { LadeBelastungsplanDTO } from "./LadeBelastungsplanDTO";
+import type { LadeBelastungsplanFjsDTO } from "./LadeBelastungsplanFjsDTO";
+import type { LadeBelastungsplanQjsDTO } from "./LadeBelastungsplanQjsDTO";
+import type { LadeBelastungsplanQuDTO } from "./LadeBelastungsplanQuDTO";
+
+import {
+  LadeBelastungsplanDTOFromJSONTyped,
+  LadeBelastungsplanDTOToJSON,
+} from "./LadeBelastungsplanDTO";
+import {
+  LadeBelastungsplanFjsDTOFromJSONTyped,
+  LadeBelastungsplanFjsDTOToJSON,
+} from "./LadeBelastungsplanFjsDTO";
+import {
+  LadeBelastungsplanQjsDTOFromJSONTyped,
+  LadeBelastungsplanQjsDTOToJSON,
+} from "./LadeBelastungsplanQjsDTO";
+import {
+  LadeBelastungsplanQuDTOFromJSONTyped,
+  LadeBelastungsplanQuDTOToJSON,
+} from "./LadeBelastungsplanQuDTO";
+
 /**
  * @type LadeProcessedZaehldatenBelastungsplanDTO
  *
