@@ -12,8 +12,6 @@
  * Do not edit the class manually.
  */
 
-import { json } from "node:stream/consumers";
-
 import type { LadeBelastungsplanDTO } from "./LadeBelastungsplanDTO";
 import type { LadeBelastungsplanFjsDTO } from "./LadeBelastungsplanFjsDTO";
 import type { LadeBelastungsplanQjsDTO } from "./LadeBelastungsplanQjsDTO";
@@ -117,6 +115,6 @@ export function LadeProcessedZaehldatenBelastungsplanDTOToJSONTyped(
         belastungsplanTyp: "QU",
       } as const);
     default:
-      return json;
+      return value;
   }
 }
