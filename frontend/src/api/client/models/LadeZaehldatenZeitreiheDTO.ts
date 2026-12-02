@@ -30,68 +30,46 @@ import {
 export interface LadeZaehldatenZeitreiheDTO {
   /**
    *
-   * @type {Array<string>}
-   * @memberof LadeZaehldatenZeitreiheDTO
    */
   datum: Array<string>;
   /**
    *
-   * @type {Array<string>}
-   * @memberof LadeZaehldatenZeitreiheDTO
    */
   fehlendeWerteMeldung: Array<string>;
   /**
    *
-   * @type {Array<Array<Fahrzeug>>}
-   * @memberof LadeZaehldatenZeitreiheDTO
    */
   tageswertNichtVorhanden: Array<Array<Fahrzeug>>;
   /**
    *
-   * @type {Array<number>}
-   * @memberof LadeZaehldatenZeitreiheDTO
    */
   kfz: Array<number>;
   /**
    *
-   * @type {Array<number>}
-   * @memberof LadeZaehldatenZeitreiheDTO
    */
   sv: Array<number>;
   /**
    *
-   * @type {Array<number>}
-   * @memberof LadeZaehldatenZeitreiheDTO
    */
   gv: Array<number>;
   /**
    *
-   * @type {Array<number>}
-   * @memberof LadeZaehldatenZeitreiheDTO
    */
   rad: Array<number>;
   /**
    *
-   * @type {Array<number>}
-   * @memberof LadeZaehldatenZeitreiheDTO
    */
   fuss: Array<number>;
   /**
    *
-   * @type {Array<number>}
-   * @memberof LadeZaehldatenZeitreiheDTO
    */
   svAnteilInProzent: Array<number>;
   /**
    *
-   * @type {Array<number>}
-   * @memberof LadeZaehldatenZeitreiheDTO
    */
   gvAnteilInProzent: Array<number>;
   /**
    *
-   * @type {Array<number>}
-   * @memberof LadeZaehldatenZeitreiheDTO
    */
   gesamt: Array<number>;
 }
