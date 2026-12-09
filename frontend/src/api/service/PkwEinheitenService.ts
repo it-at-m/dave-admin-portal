@@ -1,4 +1,4 @@
-import type { PkwEinheitDTO } from "@/api/client";
+import type { PkwEinheitDto } from "@/api/client";
 
 import { PkwEinheitControllerApi } from "@/api/client";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
@@ -11,7 +11,7 @@ export default class PkwEinheitenService {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  static getPkweinheiten(): Promise<PkwEinheitDTO> {
+  static getPkweinheiten(): Promise<PkwEinheitDto> {
     return handleOpenApiError(
       this.API.getLatestPkwEinheiten().then((response) =>
         this.mapToPkwEinheit(response)
@@ -20,7 +20,7 @@ export default class PkwEinheitenService {
     );
   }
 
-  private static mapToPkwEinheit(dto: PkwEinheitDTO): PkwEinheitDTO {
+  private static mapToPkwEinheit(dto: PkwEinheitDto): PkwEinheitDto {
     return {
       pkw: dto.pkw || 0,
       lkw: dto.lkw || 0,

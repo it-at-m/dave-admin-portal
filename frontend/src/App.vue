@@ -93,7 +93,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ConfigurationDTO } from "@/api/client";
+import type { ConfigurationDto } from "@/api/client";
 
 import { computed, ref } from "vue";
 import { useRoute } from "vue-router";
@@ -155,7 +155,7 @@ function created() {
       backendVersion.value = "error";
     });
   ConfigurationService.getConfiguration().then(
-    (configuration: ConfigurationDTO) => {
+    (configuration: ConfigurationDto) => {
       configurationStore.setConfiguration(configuration);
     }
   );

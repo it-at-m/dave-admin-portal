@@ -150,9 +150,9 @@
 
 <script setup lang="ts">
 import type {
-  BackendIdDTO,
+  BackendIdDto,
   GeoPoint,
-  NextZaehlstellennummerDTO,
+  NextZaehlstellennummerDto,
 } from "@/api/client";
 
 import { LatLng } from "leaflet";
@@ -192,7 +192,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emits = defineEmits<{
   (e: "cancel"): void;
-  (e: "saved", payload: BackendIdDTO): void;
+  (e: "saved", payload: BackendIdDto): void;
 }>();
 
 onMounted(() => {
@@ -266,7 +266,7 @@ function setNextZaehlstellennummerToZaehlstelleWhenBezirkAndViertelIsSet(): void
       idStartsWith,
       zaehlstelle.value.stadtbezirkNummer
     )
-      .then((result: NextZaehlstellennummerDTO) => {
+      .then((result: NextZaehlstellennummerDto) => {
         zaehlstelle.value.nummer = result.nummer;
         laufendeNummer.value = result.nummer;
       })

@@ -1,4 +1,4 @@
-import type { ResetAuffaelligkeitenDTO } from "@/api/client";
+import type { ResetAuffaelligkeitenDto } from "@/api/client";
 
 import { AdministrationControllerApi } from "@/api/client";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
@@ -12,11 +12,11 @@ export default class AdministrationService {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  static resetAuffaelligerTag(data: ResetAuffaelligkeitenDTO): Promise<void> {
+  static resetAuffaelligerTag(data: ResetAuffaelligkeitenDto): Promise<void> {
     const dateUtils = useDateUtils();
     return handleOpenApiError(
       this.API.resetUnauffaelligerTag({
-        resetAuffaelligkeitenDTO: data,
+        resetAuffaelligkeitenDto: data,
       }).then((response) => response),
       `Beim Aktualisieren der Auffälligkeiten für den ${dateUtils.getShortVersionOfDate(data.startDateToReset)} ist ein Fehler aufgetreten.`
     );

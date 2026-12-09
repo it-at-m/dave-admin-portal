@@ -1,10 +1,10 @@
 import type {
-  BackendIdDTO,
-  BearbeiteVerkehrsbeziehungDTO,
-  BearbeiteZaehlstelleDTO,
-  BearbeiteZaehlungDTO,
-  LadeZaehlstelleWithUnreadMessageDTO,
-  NextZaehlstellennummerDTO,
+  BackendIdDto,
+  BearbeiteVerkehrsbeziehungDto,
+  BearbeiteZaehlstelleDto,
+  BearbeiteZaehlungDto,
+  LadeZaehlstelleWithUnreadMessageDto,
+  NextZaehlstellennummerDto,
 } from "@/api/client";
 import type BaseEntity from "@/types/common/BaseEntity";
 import type Zaehlstelle from "@/types/zaehlstelle/Zaehlstelle";
@@ -25,17 +25,17 @@ export default class ZaehlstellenService {
   static getNextZaehlstellennummer(
     id: string,
     stadtbezirksnummer: number
-  ): Promise<NextZaehlstellennummerDTO> {
+  ): Promise<NextZaehlstellennummerDto> {
     return handleOpenApiError(
       this.API.getNextCurrentNumber({ id, stadtbezirksnummer }),
       "Beim Holen der nächsten Zählstellennummer ist ein Fehler aufgetreten."
     );
   }
 
-  static saveZaehlstelle(data: Zaehlstelle): Promise<BackendIdDTO> {
+  static saveZaehlstelle(data: Zaehlstelle): Promise<BackendIdDto> {
     return handleOpenApiError(
       this.API.saveZaehlstelle({
-        bearbeiteZaehlstelleDTO: this.mapToBearbeiteZaehlstelleDTO(data),
+        bearbeiteZaehlstelleDto: this.mapToBearbeiteZaehlstelleDTO(data),
       }),
       "Beim Importieren der Daten ist ein Fehler aufgetreten. Bitte Daten kontrollieren."
     );
@@ -63,7 +63,7 @@ export default class ZaehlstellenService {
 
   private static mapToBearbeiteZaehlstelleDTO(
     obj: Zaehlstelle
-  ): BearbeiteZaehlstelleDTO {
+  ): BearbeiteZaehlstelleDto {
     return {
       id: obj.id,
       nummer: obj.nummer,
@@ -89,7 +89,7 @@ export default class ZaehlstellenService {
 
   private static mapToBearbeiteVerkehrsbeziehungen(
     obj: Zaehlung
-  ): BearbeiteVerkehrsbeziehungDTO[] {
+  ): BearbeiteVerkehrsbeziehungDto[] {
     return obj.verkehrsbeziehungen.map(
       ({
         id,
@@ -117,7 +117,7 @@ export default class ZaehlstellenService {
   }
 
   private static mapToVerkehrsbeziehungen(
-    dtos: BearbeiteVerkehrsbeziehungDTO[],
+    dtos: BearbeiteVerkehrsbeziehungDto[],
     kreisverkehr: boolean
   ): Verkehrsbeziehung[] {
     return dtos.map(
@@ -172,7 +172,7 @@ export default class ZaehlstellenService {
   }
 
   private static mapFromLadeZaehlstelleWithUnreadMessageDTO(
-    dto: LadeZaehlstelleWithUnreadMessageDTO
+    dto: LadeZaehlstelleWithUnreadMessageDto
   ): Zaehlstelle {
     return {
       ...this.mapToBaseEntity(dto.id),
@@ -202,7 +202,7 @@ export default class ZaehlstellenService {
     };
   }
 
-  private static mapToZaehlstelle(dto: BearbeiteZaehlstelleDTO): Zaehlstelle {
+  private static mapToZaehlstelle(dto: BearbeiteZaehlstelleDto): Zaehlstelle {
     return {
       ...this.mapToBaseEntity(dto.id),
       nummer: dto.nummer ?? "",
@@ -221,7 +221,7 @@ export default class ZaehlstellenService {
     };
   }
 
-  private static mapFromBearbeiteZaehlung(dto: BearbeiteZaehlungDTO): Zaehlung {
+  private static mapFromBearbeiteZaehlung(dto: BearbeiteZaehlungDto): Zaehlung {
     return {
       ...this.mapToBaseEntity(dto.id),
       datum: dto.datum?.toISOString().substring(0, 10) ?? "",
@@ -282,7 +282,7 @@ export default class ZaehlstellenService {
     };
   }
 
-  private static mapToZaehlung(obj: Zaehlung): BearbeiteZaehlungDTO {
+  private static mapToZaehlung(obj: Zaehlung): BearbeiteZaehlungDto {
     return {
       id: obj.id,
       datum: new Date(obj.datum),
@@ -295,7 +295,7 @@ export default class ZaehlstellenService {
       kreuzungsname: obj.kreuzungsname,
       sonderzaehlung: obj.sonderzaehlung,
       kreisverkehr: obj.kreisverkehr,
-      kategorien: obj.kategorien as BearbeiteZaehlungDTO["kategorien"],
+      kategorien: obj.kategorien as BearbeiteZaehlungDto["kategorien"],
       zaehlsituation: obj.zaehlsituation,
       zaehlsituationErweitert: obj.zaehlsituationErweitert,
       zaehlIntervall: obj.zaehlIntervall,

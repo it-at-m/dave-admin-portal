@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import type { InfoMessageDTO } from "@/api/client";
+import type { InfoMessageDto } from "@/api/client";
 
 import { first } from "lodash";
 import { computed, onMounted, ref } from "vue";
@@ -53,9 +53,9 @@ const snackbarStore = useSnackbarStore();
 
 const showHistory = ref(false);
 
-const activeInfoMessage = ref({} as InfoMessageDTO);
+const activeInfoMessage = ref({} as InfoMessageDto);
 
-const inactiveInfoMessages = ref<Array<InfoMessageDTO>>([]);
+const inactiveInfoMessages = ref<Array<InfoMessageDto>>([]);
 
 onMounted(() => {
   loadInfoMessages();
@@ -63,7 +63,7 @@ onMounted(() => {
 
 function loadInfoMessages() {
   InfoMessageService.getAllInfoMessages()
-    .then((infoMessages: Array<InfoMessageDTO>) => {
+    .then((infoMessages: Array<InfoMessageDto>) => {
       setActiveInfoMessage(infoMessages);
       setInactiveInfoMessages(infoMessages);
     })
@@ -72,7 +72,7 @@ function loadInfoMessages() {
 
 function save(): void {
   InfoMessageService.save(activeInfoMessage.value)
-    .then((infoMessages: Array<InfoMessageDTO>) => {
+    .then((infoMessages: Array<InfoMessageDto>) => {
       setActiveInfoMessage(infoMessages);
       setInactiveInfoMessages(infoMessages);
       snackbarStore.showSuccess("Die Infonachricht wurde gespeichert.");
@@ -91,11 +91,11 @@ function deactivateInfoMessage(): void {
     });
 }
 
-function setInactiveInfoMessages(infoMessages: Array<InfoMessageDTO>): void {
+function setInactiveInfoMessages(infoMessages: Array<InfoMessageDto>): void {
   inactiveInfoMessages.value = infoMessages.filter((value) => !value.aktiv);
 }
 
-function setActiveInfoMessage(infoMessages: Array<InfoMessageDTO>) {
+function setActiveInfoMessage(infoMessages: Array<InfoMessageDto>) {
   const firstActiveMessage = first(infoMessages.filter((value) => value.aktiv));
   if (firstActiveMessage) {
     activeInfoMessage.value = firstActiveMessage;

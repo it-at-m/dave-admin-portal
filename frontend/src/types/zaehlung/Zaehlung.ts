@@ -1,4 +1,4 @@
-import type { GeoPoint, Knotenarm, PkwEinheitDTO } from "@/api/client";
+import type { GeoPoint, Knotenarm, PkwEinheitDto } from "@/api/client";
 import type BaseEntity from "@/types/common/BaseEntity";
 import type Fahrzeug from "@/types/enum/Fahrzeug";
 import type Laengsverkehr from "@/types/zaehlung/Laengsverkehr";
@@ -33,7 +33,7 @@ export default interface Zaehlung extends BaseEntity {
   querungsverkehr: Querungsverkehr[];
   verkehrsbeziehungen: Verkehrsbeziehung[];
   kategorien: Array<Fahrzeug>;
-  pkwEinheit: PkwEinheitDTO;
+  pkwEinheit: PkwEinheitDto;
   customSuchwoerter: string[];
   unreadMessagesMobilitaetsreferat: boolean;
   monat: string;

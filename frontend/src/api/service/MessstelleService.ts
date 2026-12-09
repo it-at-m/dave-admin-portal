@@ -1,9 +1,9 @@
 import type {
-  EditMessfaehigkeitDTO as ApiEditMessfaehigkeitDTO,
-  EditMessquerschnittDTO as ApiEditMessquerschnittDTO,
-  BackendIdDTO,
-  EditMessstelleDTO,
-  MessstelleOverviewDTO,
+  EditMessfaehigkeitDto as ApiEditMessfaehigkeitDto,
+  EditMessquerschnittDto as ApiEditMessquerschnittDto,
+  BackendIdDto,
+  EditMessstelleDto,
+  MessstelleOverviewDto,
 } from "@/api/client";
 import type MessfaehigkeitEdit from "@/types/messstelle/MessfaehigkeitEdit";
 import type MessquerschnittEdit from "@/types/messstelle/MessquerschnittEdit";
@@ -11,7 +11,7 @@ import type MessstelleEdit from "@/types/messstelle/MessstelleEdit";
 
 import {
   MessstelleControllerApi,
-  MessstelleKarteDTOStatusEnum,
+  MessstelleKarteDtoStatusEnum,
   Verkehrsart,
 } from "@/api/client";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
@@ -47,23 +47,23 @@ export default class MessstelleService {
     );
   }
 
-  static getAllMessstellenForOverview(): Promise<Array<MessstelleOverviewDTO>> {
+  static getAllMessstellenForOverview(): Promise<Array<MessstelleOverviewDto>> {
     return handleOpenApiError(
       this.API.getAllMessstellenForOverview().then((response) => response),
       "Beim Laden aller offenen Messstellen ist ein Fehler aufgetreten."
     );
   }
 
-  static saveMessstelle(data: MessstelleEdit): Promise<BackendIdDTO> {
+  static saveMessstelle(data: MessstelleEdit): Promise<BackendIdDto> {
     return handleOpenApiError(
       this.API.updateMessstelle({
-        editMessstelleDTO: mapToEditMessstelleDTO(data),
+        editMessstelleDto: mapToEditMessstelleDTO(data),
       }).then((response) => response),
       "Beim Aktualisieren der Daten ist ein Fehler aufgetreten. Bitte Daten kontrollieren."
     );
   }
 
-  private static mapToMessstelleEdit(dto: EditMessstelleDTO): MessstelleEdit {
+  private static mapToMessstelleEdit(dto: EditMessstelleDto): MessstelleEdit {
     return {
       ...mapToMessstelleBasis(dto),
       bemerkung: dto.bemerkung ?? "",
@@ -114,7 +114,7 @@ export default class MessstelleService {
 }
 
 function mapToMessstelleBasis(
-  dto: EditMessstelleDTO | MessstelleOverviewDTO
+  dto: EditMessstelleDto | MessstelleOverviewDto
 ): MessstelleBasis {
   return {
     id: dto.id ?? "",
@@ -124,7 +124,7 @@ function mapToMessstelleBasis(
     name: dto.name ?? "",
     status:
       (dto.status as MessstelleEdit["status"]) ??
-      MessstelleKarteDTOStatusEnum.Unbekannt,
+      MessstelleKarteDtoStatusEnum.Unbekannt,
     stadtbezirk: dto.stadtbezirk ?? "",
     stadtbezirkNummer: dto.stadtbezirkNummer?.toString() ?? "",
     geprueft: dto.geprueft ?? false,
@@ -132,7 +132,7 @@ function mapToMessstelleBasis(
   };
 }
 
-function mapToEditMessstelleDTO(data: MessstelleEdit): EditMessstelleDTO {
+function mapToEditMessstelleDTO(data: MessstelleEdit): EditMessstelleDto {
   return {
     id: data.id,
     mstId: data.mstId,
@@ -146,7 +146,7 @@ function mapToEditMessstelleDTO(data: MessstelleEdit): EditMessstelleDTO {
     realisierungsdatum: data.realisierungsdatum,
     abbaudatum: data.abbaudatum,
     datumLetztePlausibleMessung: data.datumLetztePlausibleMessung,
-    fahrzeugklasse: data.fahrzeugklasse as EditMessstelleDTO["fahrzeugklasse"],
+    fahrzeugklasse: data.fahrzeugklasse as EditMessstelleDto["fahrzeugklasse"],
     detektierteVerkehrsart: data.detektierteVerkehrsart,
     hersteller: data.hersteller,
     longitude: data.longitude,
@@ -157,7 +157,7 @@ function mapToEditMessstelleDTO(data: MessstelleEdit): EditMessstelleDTO {
     standort: data.standort,
     customSuchwoerter: data.customSuchwoerter,
     messquerschnitte: data.messquerschnitte.map(
-      (messquerschnitt): ApiEditMessquerschnittDTO => ({
+      (messquerschnitt): ApiEditMessquerschnittDto => ({
         id: messquerschnitt.id,
         mqId: messquerschnitt.mqId,
         longitude: messquerschnitt.longitude,
@@ -174,13 +174,13 @@ function mapToEditMessstelleDTO(data: MessstelleEdit): EditMessstelleDTO {
       })
     ),
     messfaehigkeiten: data.messfaehigkeiten.map(
-      (messfaehigkeit): ApiEditMessfaehigkeitDTO => ({
+      (messfaehigkeit): ApiEditMessfaehigkeitDto => ({
         gueltigAb: messfaehigkeit.gueltigAb,
         gueltigBis: messfaehigkeit.gueltigBis,
         intervall:
-          messfaehigkeit.intervall as ApiEditMessfaehigkeitDTO["intervall"],
+          messfaehigkeit.intervall as ApiEditMessfaehigkeitDto["intervall"],
         fahrzeugklasse:
-          messfaehigkeit.fahrzeugklasse as ApiEditMessfaehigkeitDTO["fahrzeugklasse"],
+          messfaehigkeit.fahrzeugklasse as ApiEditMessfaehigkeitDto["fahrzeugklasse"],
       })
     ),
     lageplanVorhanden: data.lageplanVorhanden,

@@ -72,12 +72,12 @@
 
 <script setup lang="ts">
 import type {
-  BackendIdDTO,
-  ErhebungsstelleKarteDTO,
-  MessstelleKarteDTO,
-  MessstelleTooltipDTO,
-  ZaehlstelleKarteDTO,
-  ZaehlstelleTooltipDTO,
+  BackendIdDto,
+  ErhebungsstelleKarteDto,
+  MessstelleKarteDto,
+  MessstelleTooltipDto,
+  ZaehlstelleKarteDto,
+  ZaehlstelleTooltipDto,
 } from "@/api/client";
 import type { LeafletMouseEvent } from "leaflet";
 
@@ -86,7 +86,7 @@ import { cloneDeep } from "lodash";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 
-import { MessstelleKarteDTOStatusEnum } from "@/api/client";
+import { MessstelleKarteDtoStatusEnum } from "@/api/client";
 import SucheService from "@/api/service/SucheService";
 import markerIconDiamondOrange from "@/assets/cards-diamond-orange.png";
 import markerIconDiamondRed from "@/assets/cards-diamond-red.png";
@@ -315,7 +315,7 @@ function resetBooleans() {
  * Beendet nach dem Speichern den Anlegen-Modus, schließt den Dialog
  * und navigiert zur neu angelegten Zählstelle.
  */
-function reloadDataAndCloseDialog(backendIdDTO: BackendIdDTO) {
+function reloadDataAndCloseDialog(backendIdDTO: BackendIdDto) {
   resetBooleans();
   closeDialog();
   routeToZaehlstelle(backendIdDTO.id);
@@ -393,17 +393,17 @@ function setMarkerToMap() {
     spiderfyOnMaxZoom: false,
     chunkedLoading: true,
   });
-  const erhebungsstellenKarte: Array<ErhebungsstelleKarteDTO> =
+  const erhebungsstellenKarte: Array<ErhebungsstelleKarteDto> =
     searchResult.value;
   const markers: Array<Marker> = [];
   erhebungsstellenKarte.forEach((erhebungsstelleKarte) => {
     if (erhebungsstelleKarte.type != "messstelle") {
       markers.push(
-        createMarkerForZaehlstelle(erhebungsstelleKarte as ZaehlstelleKarteDTO)
+        createMarkerForZaehlstelle(erhebungsstelleKarte as ZaehlstelleKarteDto)
       );
     } else {
       markers.push(
-        createMarkerForMessstelle(erhebungsstelleKarte as MessstelleKarteDTO)
+        createMarkerForMessstelle(erhebungsstelleKarte as MessstelleKarteDto)
       );
     }
   });
@@ -477,7 +477,7 @@ function routeToMessstelle(id: string) {
 /**
  * Erstellt Leaflet-Koordinaten aus den Positionsdaten einer Erhebungsstelle.
  */
-function createLatLng(anzeigeKarte: ErhebungsstelleKarteDTO): LatLng {
+function createLatLng(anzeigeKarte: ErhebungsstelleKarteDto): LatLng {
   return latLng(anzeigeKarte.latitude, anzeigeKarte.longitude);
 }
 
@@ -486,14 +486,14 @@ function createLatLng(anzeigeKarte: ErhebungsstelleKarteDTO): LatLng {
  * Ein Klick öffnet die zugehörige Zählstelle.
  */
 function createMarkerForZaehlstelle(
-  zaehlstelleKarte: ZaehlstelleKarteDTO
+  zaehlstelleKarte: ZaehlstelleKarteDto
 ): Marker {
   const marker: Marker = new Marker(
     createLatLng(zaehlstelleKarte),
     markerOptionsZaehlstelle(zaehlstelleKarte)
   );
   marker.bindTooltip(
-    createTooltipZaehlstelle(zaehlstelleKarte.tooltip as ZaehlstelleTooltipDTO),
+    createTooltipZaehlstelle(zaehlstelleKarte.tooltip as ZaehlstelleTooltipDto),
     {
       direction: "top",
       offset: [-14, 0],
@@ -512,14 +512,14 @@ function createMarkerForZaehlstelle(
  * Icon. Ein Klick öffnet die zugehörige Messstelle.
  */
 function createMarkerForMessstelle(
-  messstelleKarteDto: MessstelleKarteDTO
+  messstelleKarteDto: MessstelleKarteDto
 ): Marker {
   const marker: Marker = new Marker(
     createLatLng(messstelleKarteDto),
     markerOptionsMessstelle(messstelleKarteDto)
   );
   marker.bindTooltip(
-    createTooltipMessstelle(messstelleKarteDto.tooltip as MessstelleTooltipDTO),
+    createTooltipMessstelle(messstelleKarteDto.tooltip as MessstelleTooltipDto),
     {
       direction: "top",
       offset: [0, -25],
@@ -542,7 +542,7 @@ function createMarkerForMessstelle(
  *  - datumLetzteZaehlung
  */
 function createTooltipZaehlstelle(
-  tooltipDto: ZaehlstelleTooltipDTO
+  tooltipDto: ZaehlstelleTooltipDto
 ): HTMLElement {
   const tooltip = document.createElement("div");
   if (!tooltipDto) {
@@ -602,7 +602,7 @@ function createTooltipZaehlstelle(
  * einer Messstelle.
  */
 function createTooltipMessstelle(
-  tooltipDto: MessstelleTooltipDTO
+  tooltipDto: MessstelleTooltipDto
 ): HTMLElement {
   const tooltip = document.createElement("div");
   if (!tooltipDto) {
@@ -665,7 +665,7 @@ function createTooltipMessstelle(
 /**
  * Setzt die Optionen bezüglich verwendetes Icon für den Zaehlstellenmarker.
  */
-function markerOptionsZaehlstelle(zaehlstelleKarte: ZaehlstelleKarteDTO) {
+function markerOptionsZaehlstelle(zaehlstelleKarte: ZaehlstelleKarteDto) {
   if (props.zaehlstelleId) {
     if (props.zaehlstelleId === zaehlstelleKarte.id) {
       const defaultIcon = new Icon.Default();
@@ -681,9 +681,9 @@ function markerOptionsZaehlstelle(zaehlstelleKarte: ZaehlstelleKarteDTO) {
 /**
  * Setzt die Optionen bezüglich verwendetes Icon für den Messstellenmarker.
  */
-function markerOptionsMessstelle(messstelleKarte: MessstelleKarteDTO) {
+function markerOptionsMessstelle(messstelleKarte: MessstelleKarteDto) {
   const isMessstelleInPlanung =
-    messstelleKarte.status === MessstelleKarteDTOStatusEnum.InPlanung;
+    messstelleKarte.status === MessstelleKarteDtoStatusEnum.InPlanung;
   const defaultIcon = new Icon({
     iconUrl: isMessstelleInPlanung
       ? markerIconDiamondOrange

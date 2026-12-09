@@ -260,11 +260,11 @@
 
 <script setup lang="ts">
 import type {
-  BackendIdDTO,
-  DienstleisterDTO,
+  BackendIdDto,
+  DienstleisterDto,
   GeoPoint,
-  HochrechnungsfaktorDTO,
-  UpdateStatusDTO,
+  HochrechnungsfaktorDto,
+  UpdateStatusDto,
 } from "@/api/client";
 import type Laengsverkehr from "@/types/zaehlung/Laengsverkehr";
 import type Querungsverkehr from "@/types/zaehlung/Querungsverkehr";
@@ -311,7 +311,7 @@ const emits = defineEmits<{
   (e: "openZaehlungDialog", zaehlung: Zaehlung): void;
   (e: "openZaehlungDatenportal", zaehlungId: string): void;
   (e: "openChatDialog", zaehlung: Zaehlung): void;
-  (e: "saved", payload: BackendIdDTO): void;
+  (e: "saved", payload: BackendIdDto): void;
 }>();
 
 const snackbarStore = useSnackbarStore();
@@ -402,9 +402,9 @@ const showButtonDienstleisterKorrigieren = computed(() => {
   );
 });
 
-function zaehlungBeauftragen(dienstleister: DienstleisterDTO) {
+function zaehlungBeauftragen(dienstleister: DienstleisterDto) {
   loading.value = true;
-  const update: UpdateStatusDTO = {} as UpdateStatusDTO;
+  const update: UpdateStatusDto = {} as UpdateStatusDto;
   update.zaehlungId = zaehlung.value.id;
   update.status = Status.INSTRUCTED;
   update.dienstleisterkennung = dienstleister.kennung;
@@ -451,7 +451,7 @@ function deleteZaehlung() {
 
 function zaehlungFreigeben() {
   loading.value = true;
-  const update: UpdateStatusDTO = {} as UpdateStatusDTO;
+  const update: UpdateStatusDto = {} as UpdateStatusDto;
   update.zaehlungId = zaehlung.value.id;
   update.status = Status.ACTIVE;
   ZaehlungService.updateStatus(update)
@@ -469,7 +469,7 @@ function zaehlungFreigeben() {
 
 function zaehlungKorrigieren() {
   loading.value = true;
-  const update: UpdateStatusDTO = {} as UpdateStatusDTO;
+  const update: UpdateStatusDto = {} as UpdateStatusDto;
   update.zaehlungId = zaehlung.value.id;
   update.status = Status.CORRECTION;
   ZaehlungService.updateStatus(update)
@@ -524,7 +524,7 @@ function zaehlungKopieren() {
             gv: 0,
             active: true,
             defaultFaktor: false,
-          } as HochrechnungsfaktorDTO;
+          } as HochrechnungsfaktorDto;
         }
       });
     }
@@ -566,7 +566,7 @@ function zaehlungKopieren() {
   }
 
   ZaehlungService.saveZaehlung(zaehlungCopy, properties.zaehlstelleId)
-    .then((backendIdDTO: BackendIdDTO) => {
+    .then((backendIdDTO: BackendIdDto) => {
       snackbarStore.showInfo(`Die Zählung vom ${datum.value} wurde kopiert.`);
       emits("saved", backendIdDTO);
     })
@@ -581,7 +581,7 @@ function openChatDialog() {
   emits("openChatDialog", zaehlung.value);
 }
 
-function dienstleisterKorrigieren(dienstleister: DienstleisterDTO) {
+function dienstleisterKorrigieren(dienstleister: DienstleisterDto) {
   loading.value = true;
   ZaehlungService.updateDienstleisterkennung(zaehlung.value.id, dienstleister)
     .then((backendIdDTO) => {

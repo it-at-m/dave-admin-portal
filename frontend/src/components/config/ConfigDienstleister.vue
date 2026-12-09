@@ -330,7 +330,7 @@
 </template>
 
 <script setup lang="ts">
-import type { DienstleisterDTO, EmailAddressDTO } from "@/api/client";
+import type { DienstleisterDto, EmailAddressDto } from "@/api/client";
 
 import { cloneDeep, isEmpty } from "lodash";
 import { computed, onMounted, ref, watch } from "vue";
@@ -352,7 +352,7 @@ const daveUtils = useDaveUtils();
 const editDiensteiserDialogHeight = 480;
 
 // Dienstleister
-const dienstleister = ref<Array<DienstleisterDTO>>([]);
+const dienstleister = ref<Array<DienstleisterDto>>([]);
 const dienstleisterIsLoading = ref(false);
 const showDeleteDienstleisterDialog = ref(false);
 const showEditDiensleisterDialog = ref(false);
@@ -375,7 +375,7 @@ const editMailIndex = ref(-1);
 const editEmailaddress = ref(
   DefaultObjectCreator.createDefaultEmailaddressDTO()
 );
-const emailaddresses = ref<Array<EmailAddressDTO>>([]);
+const emailaddresses = ref<Array<EmailAddressDto>>([]);
 
 // E-Mail
 
@@ -453,7 +453,7 @@ const dialogiconDienstleister = computed(() => {
 function loadAllDienstleister() {
   dienstleisterIsLoading.value = true;
   DienstleisterService.getAll()
-    .then((dienstleisterDTOS: Array<DienstleisterDTO>) => {
+    .then((dienstleisterDTOS: Array<DienstleisterDto>) => {
       dienstleister.value = dienstleisterDTOS;
     })
     .catch((error) => snackbarStore.showApiError(error))
@@ -467,7 +467,7 @@ function loadAllDienstleister() {
     öffnet den Edit-Dialog des Dienstleisters und
     lädt die entsprechenden Daten.
   */
-function editDienstleister(dienstleisterParam: DienstleisterDTO) {
+function editDienstleister(dienstleisterParam: DienstleisterDto) {
   editDienstleisterIndex.value =
     dienstleister.value.indexOf(dienstleisterParam);
   dienstleisterToEdit.value = cloneDeep(dienstleisterParam);
@@ -477,7 +477,7 @@ function editDienstleister(dienstleisterParam: DienstleisterDTO) {
 
   resetEmailFields();
   dienstleisterParam.emailAddresses.forEach((value) => {
-    const dto: EmailAddressDTO = {} as EmailAddressDTO;
+    const dto: EmailAddressDto = {} as EmailAddressDto;
     dto.emailAddress = value;
     emailaddresses.value.push(dto);
     mailaddressesForDuplicateCheck.value.add(value);
@@ -575,7 +575,7 @@ function saveEditDienstleisterDialog() {
  *
  * @param dienstleisterToDelete das Item was gelöscht werden soll.
  */
-function deleteDienstleister(dienstleisterToDelete: DienstleisterDTO) {
+function deleteDienstleister(dienstleisterToDelete: DienstleisterDto) {
   editDienstleisterIndex.value = dienstleister.value.indexOf(
     dienstleisterToDelete
   );
@@ -624,7 +624,7 @@ function closeDeleteDienstleisterDialog() {
 function initDataStructureForInputValidation(): void {
   dienstleisterKennungen.value.clear();
   dienstleisterNamen.value.clear();
-  dienstleister.value.forEach((dienstleister2: DienstleisterDTO) => {
+  dienstleister.value.forEach((dienstleister2: DienstleisterDto) => {
     dienstleisterNamen.value.add(dienstleister2.name);
     dienstleisterKennungen.value.add(dienstleister2.kennung);
   });
@@ -743,7 +743,7 @@ function closeEditMailDialog() {
  *
  * @param item das Item was gelöscht werden soll.
  */
-function deleteMail(item: EmailAddressDTO) {
+function deleteMail(item: EmailAddressDto) {
   editMailIndex.value = emailaddresses.value.indexOf(item);
   editEmailaddress.value = cloneDeep(item);
   showDeleteMailDialog.value = true;
@@ -784,7 +784,7 @@ function closeMailDelete() {
  * Öffnet den Dialog zum Ändern eines items.
  * @param emailaddressDTO zum Ändern.
  */
-function editMail(emailaddressDTO: EmailAddressDTO) {
+function editMail(emailaddressDTO: EmailAddressDto) {
   editMailIndex.value = emailaddresses.value.indexOf(emailaddressDTO);
   editEmailaddress.value = cloneDeep(emailaddressDTO);
   mailaddressesForDuplicateCheck.value.delete(emailaddressDTO.emailAddress);

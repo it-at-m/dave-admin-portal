@@ -29,7 +29,7 @@
 </template>
 
 <script setup lang="ts">
-import type { BackendIdDTO } from "@/api/client";
+import type { BackendIdDto } from "@/api/client";
 
 import { LatLng } from "leaflet";
 import { computed } from "vue";
@@ -48,7 +48,7 @@ const showDialogModel = computed(() => {
 
 const emits = defineEmits<{
   (e: "cancel"): void;
-  (e: "saved", payload: BackendIdDTO): void;
+  (e: "saved", payload: BackendIdDto): void;
 }>();
 const DIALOG_TITLE = "Neue Zählstelle anlegen";
 
@@ -56,7 +56,7 @@ function cancelCreate(): void {
   emits("cancel");
 }
 
-function saved(backendIdDTO: BackendIdDTO): void {
+function saved(backendIdDTO: BackendIdDto): void {
   emits("saved", backendIdDTO);
 }
 </script>

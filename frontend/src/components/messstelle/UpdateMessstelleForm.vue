@@ -102,7 +102,7 @@ import { isEmpty, isNil } from "lodash";
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 
-import { MessstelleKarteDTOStatusEnum } from "@/api/client";
+import { MessstelleKarteDtoStatusEnum } from "@/api/client";
 import MessstelleService from "@/api/service/MessstelleService";
 import MessfaehigkeitForm from "@/components/messstelle/MessfaehigkeitForm.vue";
 import MessquerschnittForm from "@/components/messstelle/MessquerschnittForm.vue";
@@ -137,7 +137,7 @@ const TAB_MESSFAEHIGKEIT = 2;
 const TAB_STANDORT = 3;
 
 const isMessstelleReadonly = computed(() => {
-  return messstelle.value.status === MessstelleKarteDTOStatusEnum.InPlanung;
+  return messstelle.value.status === MessstelleKarteDtoStatusEnum.InPlanung;
 });
 /**
  * Berechnet die Höhe der Fläche unter den Tabs in "vh"

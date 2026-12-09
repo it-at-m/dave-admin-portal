@@ -1,9 +1,9 @@
 import type {
-  BackendIdDTO,
-  BearbeiteZaehlungDTO,
-  DienstleisterDTO,
-  OpenZaehlungDTO,
-  UpdateStatusDTO,
+  BackendIdDto,
+  BearbeiteZaehlungDto,
+  DienstleisterDto,
+  OpenZaehlungDto,
+  UpdateStatusDto,
 } from "@/api/client";
 import type OpenZaehlung from "@/types/zaehlung/OpenZaehlung";
 import type Zaehlung from "@/types/zaehlung/Zaehlung";
@@ -22,11 +22,11 @@ export default class ZaehlungService {
   static saveZaehlung(
     data: Zaehlung,
     zaehlstelleId: string
-  ): Promise<BackendIdDTO> {
+  ): Promise<BackendIdDto> {
     return handleOpenApiError(
       this.API.saveZaehlung({
         zaehlstelleId,
-        bearbeiteZaehlungDTO: mapToBearbeiteZaehlungDTO(data),
+        bearbeiteZaehlungDto: mapToBearbeiteZaehlungDTO(data),
       }).then((response) => response),
       "Beim Speichern der Zählung ist ein Fehler aufgetreten. Bitte Daten kontrollieren."
     );
@@ -42,10 +42,10 @@ export default class ZaehlungService {
     );
   }
 
-  static updateStatus(data: UpdateStatusDTO): Promise<BackendIdDTO> {
+  static updateStatus(data: UpdateStatusDto): Promise<BackendIdDto> {
     return handleOpenApiError(
       this.API.updateStatus({
-        updateStatusDTO: {
+        updateStatusDto: {
           zaehlungId: data.zaehlungId,
           status: data.status,
           dienstleisterkennung: data.dienstleisterkennung,
@@ -66,18 +66,18 @@ export default class ZaehlungService {
 
   static updateDienstleisterkennung(
     zaehlungId: string,
-    dienstleister: DienstleisterDTO
-  ): Promise<BackendIdDTO> {
+    dienstleister: DienstleisterDto
+  ): Promise<BackendIdDto> {
     return handleOpenApiError(
       this.API.updateDienstleisterkennung({
         zaehlungId,
-        dienstleisterDTO: dienstleister,
+        dienstleisterDto: dienstleister,
       }).then((response) => response),
       "Beim Aktualisieren des zugewiesenen Dienstleisters ist ein Fehler aufgetreten."
     );
   }
 
-  private static mapToOpenZaehlung(dto: OpenZaehlungDTO): OpenZaehlung {
+  private static mapToOpenZaehlung(dto: OpenZaehlungDto): OpenZaehlung {
     return {
       id: dto.id ?? "",
       entityVersion: 0,
@@ -95,7 +95,7 @@ export default class ZaehlungService {
   }
 }
 
-function mapToBearbeiteZaehlungDTO(obj: Zaehlung): BearbeiteZaehlungDTO {
+function mapToBearbeiteZaehlungDTO(obj: Zaehlung): BearbeiteZaehlungDto {
   return {
     id: obj.id,
     datum: new Date(obj.datum),
@@ -108,7 +108,7 @@ function mapToBearbeiteZaehlungDTO(obj: Zaehlung): BearbeiteZaehlungDTO {
     kreuzungsname: obj.kreuzungsname,
     sonderzaehlung: obj.sonderzaehlung,
     kreisverkehr: obj.kreisverkehr,
-    kategorien: obj.kategorien as BearbeiteZaehlungDTO["kategorien"],
+    kategorien: obj.kategorien as BearbeiteZaehlungDto["kategorien"],
     zaehlsituation: obj.zaehlsituation,
     zaehlsituationErweitert: obj.zaehlsituationErweitert,
     zaehlIntervall: obj.zaehlIntervall,

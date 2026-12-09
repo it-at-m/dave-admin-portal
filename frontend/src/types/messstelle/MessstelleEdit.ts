@@ -1,4 +1,4 @@
-import type { MessstelleKarteDTOStatusEnum, Verkehrsart } from "@/api/client";
+import type { MessstelleKarteDtoStatusEnum, Verkehrsart } from "@/api/client";
 import type BaseEntity from "@/types/common/BaseEntity";
 import type MessfaehigkeitEdit from "@/types/messstelle/MessfaehigkeitEdit";
 import type MessquerschnittEdit from "@/types/messstelle/MessquerschnittEdit";
@@ -6,7 +6,7 @@ import type MessquerschnittEdit from "@/types/messstelle/MessquerschnittEdit";
 export default interface MessstelleEdit extends BaseEntity {
   mstId: string;
   name: string;
-  status: MessstelleKarteDTOStatusEnum;
+  status: MessstelleKarteDtoStatusEnum;
   stadtbezirk: string;
   stadtbezirkNummer: string;
   bemerkung: string;

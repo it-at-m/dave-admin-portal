@@ -83,7 +83,7 @@
 </template>
 
 <script setup lang="ts">
-import type { DienstleisterDTO } from "@/api/client";
+import type { DienstleisterDto } from "@/api/client";
 
 import { isEmpty } from "lodash";
 import { computed, ref, watch } from "vue";
@@ -104,8 +104,8 @@ const showDialog = defineModel<boolean>({
 });
 const emits = defineEmits<{
   (e: "cancel"): void;
-  (e: "beauftragen", payload: DienstleisterDTO): void;
-  (e: "korrigieren", payload: DienstleisterDTO): void;
+  (e: "beauftragen", payload: DienstleisterDto): void;
+  (e: "korrigieren", payload: DienstleisterDto): void;
 }>();
 
 const snackbarStore = useSnackbarStore();
@@ -113,8 +113,8 @@ const daveUtils = useDaveUtils();
 
 const filterDienstleister = ref("");
 const dienstleisterIsLoading = ref(false);
-const dienstleister = ref<Array<DienstleisterDTO>>([]);
-const selectedDienstleister = ref<Array<DienstleisterDTO>>([]);
+const dienstleister = ref<Array<DienstleisterDto>>([]);
+const selectedDienstleister = ref<Array<DienstleisterDto>>([]);
 
 watch(
   () => showDialog.value,
@@ -161,7 +161,7 @@ function loadAllActiveDienstleister() {
   dienstleister.value = [];
   dienstleisterIsLoading.value = true;
   DienstleisterService.getAllActive()
-    .then((dienstleisterDTOS: Array<DienstleisterDTO>) => {
+    .then((dienstleisterDTOS: Array<DienstleisterDto>) => {
       dienstleister.value = dienstleisterDTOS;
       if (!isEmpty(props.dienstleisterkennung)) {
         selectedDienstleister.value = dienstleister.value.filter(

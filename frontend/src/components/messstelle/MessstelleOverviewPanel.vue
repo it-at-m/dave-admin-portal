@@ -39,7 +39,7 @@
 </template>
 
 <script setup lang="ts">
-import type { MessstelleOverviewDTO } from "@/api/client";
+import type { MessstelleOverviewDto } from "@/api/client";
 
 import { useRouter } from "vue-router";
 
@@ -47,17 +47,17 @@ interface Props {
   header: string;
   icon: string;
   color: string;
-  messstellen: Array<MessstelleOverviewDTO>;
+  messstellen: Array<MessstelleOverviewDto>;
 }
 
 defineProps<Props>();
 const router = useRouter();
 
-function getItemTitle(messstelle: MessstelleOverviewDTO): string {
+function getItemTitle(messstelle: MessstelleOverviewDto): string {
   return `${messstelle.mstId}, ${messstelle.name}, Stadtbezirk ${messstelle.stadtbezirkNummer}, ${messstelle.stadtbezirk}`;
 }
 
-function openMessstelle(messstelle: MessstelleOverviewDTO): void {
+function openMessstelle(messstelle: MessstelleOverviewDto): void {
   router.push(`/messstelle/${messstelle.id}`);
 }
 </script>
