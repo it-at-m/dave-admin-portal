@@ -13,39 +13,39 @@
  */
 
 import type {
-  ErhebungsstelleKarteDTO,
-  SearchAndFilterOptionsDTO,
-  SucheComplexSuggestsDTO,
+  ErhebungsstelleKarteDto,
+  SearchAndFilterOptionsDto,
+  SucheComplexSuggestsDto,
 } from "../models/index";
 
 import {
-  ErhebungsstelleKarteDTOFromJSON,
-  ErhebungsstelleKarteDTOToJSON,
-  SearchAndFilterOptionsDTOFromJSON,
-  SearchAndFilterOptionsDTOToJSON,
-  SucheComplexSuggestsDTOFromJSON,
-  SucheComplexSuggestsDTOToJSON,
+  ErhebungsstelleKarteDtoFromJSON,
+  ErhebungsstelleKarteDtoToJSON,
+  SearchAndFilterOptionsDtoFromJSON,
+  SearchAndFilterOptionsDtoToJSON,
+  SucheComplexSuggestsDtoFromJSON,
+  SucheComplexSuggestsDtoToJSON,
 } from "../models/index";
 import * as runtime from "../runtime";
 
 export interface SearchErhebungsstelleForKarteRequest {
   query: string;
-  searchAndFilterOptionsDTO: SearchAndFilterOptionsDTO;
+  searchAndFilterOptionsDto: SearchAndFilterOptionsDto;
 }
 
 export interface SearchErhebungsstellenForKarteDatenportalRequest {
   query: string;
-  searchAndFilterOptionsDTO: SearchAndFilterOptionsDTO;
+  searchAndFilterOptionsDto: SearchAndFilterOptionsDto;
 }
 
 export interface SuggestRequest {
   query: string;
-  searchAndFilterOptionsDTO: SearchAndFilterOptionsDTO;
+  searchAndFilterOptionsDto: SearchAndFilterOptionsDto;
 }
 
 export interface SuggestDatenportalRequest {
   query: string;
-  searchAndFilterOptionsDTO: SearchAndFilterOptionsDTO;
+  searchAndFilterOptionsDto: SearchAndFilterOptionsDto;
 }
 
 /**
@@ -57,7 +57,7 @@ export class SucheControllerApi extends runtime.BaseAPI {
   async searchErhebungsstelleForKarteRaw(
     requestParameters: SearchErhebungsstelleForKarteRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Set<ErhebungsstelleKarteDTO>>> {
+  ): Promise<runtime.ApiResponse<Set<ErhebungsstelleKarteDto>>> {
     if (requestParameters["query"] == null) {
       throw new runtime.RequiredError(
         "query",
@@ -65,10 +65,10 @@ export class SucheControllerApi extends runtime.BaseAPI {
       );
     }
 
-    if (requestParameters["searchAndFilterOptionsDTO"] == null) {
+    if (requestParameters["searchAndFilterOptionsDto"] == null) {
       throw new runtime.RequiredError(
-        "searchAndFilterOptionsDTO",
-        'Required parameter "searchAndFilterOptionsDTO" was null or undefined when calling searchErhebungsstelleForKarte().'
+        "searchAndFilterOptionsDto",
+        'Required parameter "searchAndFilterOptionsDto" was null or undefined when calling searchErhebungsstelleForKarte().'
       );
     }
 
@@ -90,8 +90,8 @@ export class SucheControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: SearchAndFilterOptionsDTOToJSON(
-          requestParameters["searchAndFilterOptionsDTO"]
+        body: SearchAndFilterOptionsDtoToJSON(
+          requestParameters["searchAndFilterOptionsDto"]
         ),
       },
       initOverrides
@@ -99,7 +99,7 @@ export class SucheControllerApi extends runtime.BaseAPI {
 
     return new runtime.JSONApiResponse(
       response,
-      (jsonValue) => new Set(jsonValue.map(ErhebungsstelleKarteDTOFromJSON))
+      (jsonValue) => new Set(jsonValue.map(ErhebungsstelleKarteDtoFromJSON))
     );
   }
 
@@ -108,7 +108,7 @@ export class SucheControllerApi extends runtime.BaseAPI {
   async searchErhebungsstelleForKarte(
     requestParameters: SearchErhebungsstelleForKarteRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Set<ErhebungsstelleKarteDTO>> {
+  ): Promise<Set<ErhebungsstelleKarteDto>> {
     const response = await this.searchErhebungsstelleForKarteRaw(
       requestParameters,
       initOverrides
@@ -121,7 +121,7 @@ export class SucheControllerApi extends runtime.BaseAPI {
   async searchErhebungsstellenForKarteDatenportalRaw(
     requestParameters: SearchErhebungsstellenForKarteDatenportalRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Set<ErhebungsstelleKarteDTO>>> {
+  ): Promise<runtime.ApiResponse<Set<ErhebungsstelleKarteDto>>> {
     if (requestParameters["query"] == null) {
       throw new runtime.RequiredError(
         "query",
@@ -129,10 +129,10 @@ export class SucheControllerApi extends runtime.BaseAPI {
       );
     }
 
-    if (requestParameters["searchAndFilterOptionsDTO"] == null) {
+    if (requestParameters["searchAndFilterOptionsDto"] == null) {
       throw new runtime.RequiredError(
-        "searchAndFilterOptionsDTO",
-        'Required parameter "searchAndFilterOptionsDTO" was null or undefined when calling searchErhebungsstellenForKarteDatenportal().'
+        "searchAndFilterOptionsDto",
+        'Required parameter "searchAndFilterOptionsDto" was null or undefined when calling searchErhebungsstellenForKarteDatenportal().'
       );
     }
 
@@ -154,8 +154,8 @@ export class SucheControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: SearchAndFilterOptionsDTOToJSON(
-          requestParameters["searchAndFilterOptionsDTO"]
+        body: SearchAndFilterOptionsDtoToJSON(
+          requestParameters["searchAndFilterOptionsDto"]
         ),
       },
       initOverrides
@@ -163,7 +163,7 @@ export class SucheControllerApi extends runtime.BaseAPI {
 
     return new runtime.JSONApiResponse(
       response,
-      (jsonValue) => new Set(jsonValue.map(ErhebungsstelleKarteDTOFromJSON))
+      (jsonValue) => new Set(jsonValue.map(ErhebungsstelleKarteDtoFromJSON))
     );
   }
 
@@ -172,7 +172,7 @@ export class SucheControllerApi extends runtime.BaseAPI {
   async searchErhebungsstellenForKarteDatenportal(
     requestParameters: SearchErhebungsstellenForKarteDatenportalRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Set<ErhebungsstelleKarteDTO>> {
+  ): Promise<Set<ErhebungsstelleKarteDto>> {
     const response = await this.searchErhebungsstellenForKarteDatenportalRaw(
       requestParameters,
       initOverrides
@@ -185,7 +185,7 @@ export class SucheControllerApi extends runtime.BaseAPI {
   async suggestRaw(
     requestParameters: SuggestRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<SucheComplexSuggestsDTO>> {
+  ): Promise<runtime.ApiResponse<SucheComplexSuggestsDto>> {
     if (requestParameters["query"] == null) {
       throw new runtime.RequiredError(
         "query",
@@ -193,10 +193,10 @@ export class SucheControllerApi extends runtime.BaseAPI {
       );
     }
 
-    if (requestParameters["searchAndFilterOptionsDTO"] == null) {
+    if (requestParameters["searchAndFilterOptionsDto"] == null) {
       throw new runtime.RequiredError(
-        "searchAndFilterOptionsDTO",
-        'Required parameter "searchAndFilterOptionsDTO" was null or undefined when calling suggest().'
+        "searchAndFilterOptionsDto",
+        'Required parameter "searchAndFilterOptionsDto" was null or undefined when calling suggest().'
       );
     }
 
@@ -218,15 +218,15 @@ export class SucheControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: SearchAndFilterOptionsDTOToJSON(
-          requestParameters["searchAndFilterOptionsDTO"]
+        body: SearchAndFilterOptionsDtoToJSON(
+          requestParameters["searchAndFilterOptionsDto"]
         ),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      SucheComplexSuggestsDTOFromJSON(jsonValue)
+      SucheComplexSuggestsDtoFromJSON(jsonValue)
     );
   }
 
@@ -235,7 +235,7 @@ export class SucheControllerApi extends runtime.BaseAPI {
   async suggest(
     requestParameters: SuggestRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<SucheComplexSuggestsDTO> {
+  ): Promise<SucheComplexSuggestsDto> {
     const response = await this.suggestRaw(requestParameters, initOverrides);
     return await response.value();
   }
@@ -245,7 +245,7 @@ export class SucheControllerApi extends runtime.BaseAPI {
   async suggestDatenportalRaw(
     requestParameters: SuggestDatenportalRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<SucheComplexSuggestsDTO>> {
+  ): Promise<runtime.ApiResponse<SucheComplexSuggestsDto>> {
     if (requestParameters["query"] == null) {
       throw new runtime.RequiredError(
         "query",
@@ -253,10 +253,10 @@ export class SucheControllerApi extends runtime.BaseAPI {
       );
     }
 
-    if (requestParameters["searchAndFilterOptionsDTO"] == null) {
+    if (requestParameters["searchAndFilterOptionsDto"] == null) {
       throw new runtime.RequiredError(
-        "searchAndFilterOptionsDTO",
-        'Required parameter "searchAndFilterOptionsDTO" was null or undefined when calling suggestDatenportal().'
+        "searchAndFilterOptionsDto",
+        'Required parameter "searchAndFilterOptionsDto" was null or undefined when calling suggestDatenportal().'
       );
     }
 
@@ -278,15 +278,15 @@ export class SucheControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: SearchAndFilterOptionsDTOToJSON(
-          requestParameters["searchAndFilterOptionsDTO"]
+        body: SearchAndFilterOptionsDtoToJSON(
+          requestParameters["searchAndFilterOptionsDto"]
         ),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      SucheComplexSuggestsDTOFromJSON(jsonValue)
+      SucheComplexSuggestsDtoFromJSON(jsonValue)
     );
   }
 
@@ -295,7 +295,7 @@ export class SucheControllerApi extends runtime.BaseAPI {
   async suggestDatenportal(
     requestParameters: SuggestDatenportalRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<SucheComplexSuggestsDTO> {
+  ): Promise<SucheComplexSuggestsDto> {
     const response = await this.suggestDatenportalRaw(
       requestParameters,
       initOverrides

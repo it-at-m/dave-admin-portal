@@ -12,11 +12,11 @@
  * Do not edit the class manually.
  */
 
-import type { ConfigurationDTO } from "../models/index";
+import type { ConfigurationDto } from "../models/index";
 
 import {
-  ConfigurationDTOFromJSON,
-  ConfigurationDTOToJSON,
+  ConfigurationDtoFromJSON,
+  ConfigurationDtoToJSON,
 } from "../models/index";
 import * as runtime from "../runtime";
 
@@ -28,7 +28,7 @@ export class ConfigurationControllerApi extends runtime.BaseAPI {
    */
   async getConfigurationRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<ConfigurationDTO>> {
+  ): Promise<runtime.ApiResponse<ConfigurationDto>> {
     const queryParameters: any = {};
 
     const headerParameters: runtime.HTTPHeaders = {};
@@ -46,7 +46,7 @@ export class ConfigurationControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      ConfigurationDTOFromJSON(jsonValue)
+      ConfigurationDtoFromJSON(jsonValue)
     );
   }
 
@@ -54,7 +54,7 @@ export class ConfigurationControllerApi extends runtime.BaseAPI {
    */
   async getConfiguration(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<ConfigurationDTO> {
+  ): Promise<ConfigurationDto> {
     const response = await this.getConfigurationRaw(initOverrides);
     return await response.value();
   }

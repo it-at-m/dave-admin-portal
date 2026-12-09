@@ -13,27 +13,27 @@
  */
 
 import type {
-  BackendIdDTO,
-  BearbeiteZaehlungDTO,
-  DienstleisterDTO,
-  ExternalZaehlungDTO,
-  OpenZaehlungDTO,
-  UpdateStatusDTO,
+  BackendIdDto,
+  BearbeiteZaehlungDto,
+  DienstleisterDto,
+  ExternalZaehlungDto,
+  OpenZaehlungDto,
+  UpdateStatusDto,
 } from "../models/index";
 
 import {
-  BackendIdDTOFromJSON,
-  BackendIdDTOToJSON,
-  BearbeiteZaehlungDTOFromJSON,
-  BearbeiteZaehlungDTOToJSON,
-  DienstleisterDTOFromJSON,
-  DienstleisterDTOToJSON,
-  ExternalZaehlungDTOFromJSON,
-  ExternalZaehlungDTOToJSON,
-  OpenZaehlungDTOFromJSON,
-  OpenZaehlungDTOToJSON,
-  UpdateStatusDTOFromJSON,
-  UpdateStatusDTOToJSON,
+  BackendIdDtoFromJSON,
+  BackendIdDtoToJSON,
+  BearbeiteZaehlungDtoFromJSON,
+  BearbeiteZaehlungDtoToJSON,
+  DienstleisterDtoFromJSON,
+  DienstleisterDtoToJSON,
+  ExternalZaehlungDtoFromJSON,
+  ExternalZaehlungDtoToJSON,
+  OpenZaehlungDtoFromJSON,
+  OpenZaehlungDtoToJSON,
+  UpdateStatusDtoFromJSON,
+  UpdateStatusDtoToJSON,
 } from "../models/index";
 import * as runtime from "../runtime";
 
@@ -42,21 +42,21 @@ export interface DeleteZaehlungRequest {
 }
 
 export interface SaveExternalZaehlungRequest {
-  externalZaehlungDTO: ExternalZaehlungDTO;
+  externalZaehlungDto: ExternalZaehlungDto;
 }
 
 export interface SaveZaehlungRequest {
   zaehlstelleId: string;
-  bearbeiteZaehlungDTO: BearbeiteZaehlungDTO;
+  bearbeiteZaehlungDto: BearbeiteZaehlungDto;
 }
 
 export interface UpdateDienstleisterkennungRequest {
   zaehlungId: string;
-  dienstleisterDTO: DienstleisterDTO;
+  dienstleisterDto: DienstleisterDto;
 }
 
 export interface UpdateStatusRequest {
-  updateStatusDTO: UpdateStatusDTO;
+  updateStatusDto: UpdateStatusDto;
 }
 
 /**
@@ -120,7 +120,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
    */
   async getZaehlungenForExternalRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<ExternalZaehlungDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<ExternalZaehlungDto>>> {
     const queryParameters: any = {};
 
     const headerParameters: runtime.HTTPHeaders = {};
@@ -138,7 +138,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(ExternalZaehlungDTOFromJSON)
+      jsonValue.map(ExternalZaehlungDtoFromJSON)
     );
   }
 
@@ -146,7 +146,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
    */
   async getZaehlungenForExternal(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<ExternalZaehlungDTO>> {
+  ): Promise<Array<ExternalZaehlungDto>> {
     const response = await this.getZaehlungenForExternalRaw(initOverrides);
     return await response.value();
   }
@@ -155,7 +155,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
    */
   async loadAllOpenZaehlungenRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<OpenZaehlungDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<OpenZaehlungDto>>> {
     const queryParameters: any = {};
 
     const headerParameters: runtime.HTTPHeaders = {};
@@ -173,7 +173,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(OpenZaehlungDTOFromJSON)
+      jsonValue.map(OpenZaehlungDtoFromJSON)
     );
   }
 
@@ -181,7 +181,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
    */
   async loadAllOpenZaehlungen(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<OpenZaehlungDTO>> {
+  ): Promise<Array<OpenZaehlungDto>> {
     const response = await this.loadAllOpenZaehlungenRaw(initOverrides);
     return await response.value();
   }
@@ -191,11 +191,11 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
   async saveExternalZaehlungRaw(
     requestParameters: SaveExternalZaehlungRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<BackendIdDTO>> {
-    if (requestParameters["externalZaehlungDTO"] == null) {
+  ): Promise<runtime.ApiResponse<BackendIdDto>> {
+    if (requestParameters["externalZaehlungDto"] == null) {
       throw new runtime.RequiredError(
-        "externalZaehlungDTO",
-        'Required parameter "externalZaehlungDTO" was null or undefined when calling saveExternalZaehlung().'
+        "externalZaehlungDto",
+        'Required parameter "externalZaehlungDto" was null or undefined when calling saveExternalZaehlung().'
       );
     }
 
@@ -213,15 +213,15 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: ExternalZaehlungDTOToJSON(
-          requestParameters["externalZaehlungDTO"]
+        body: ExternalZaehlungDtoToJSON(
+          requestParameters["externalZaehlungDto"]
         ),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      BackendIdDTOFromJSON(jsonValue)
+      BackendIdDtoFromJSON(jsonValue)
     );
   }
 
@@ -230,7 +230,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
   async saveExternalZaehlung(
     requestParameters: SaveExternalZaehlungRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<BackendIdDTO> {
+  ): Promise<BackendIdDto> {
     const response = await this.saveExternalZaehlungRaw(
       requestParameters,
       initOverrides
@@ -243,7 +243,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
   async saveZaehlungRaw(
     requestParameters: SaveZaehlungRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<BackendIdDTO>> {
+  ): Promise<runtime.ApiResponse<BackendIdDto>> {
     if (requestParameters["zaehlstelleId"] == null) {
       throw new runtime.RequiredError(
         "zaehlstelleId",
@@ -251,10 +251,10 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
       );
     }
 
-    if (requestParameters["bearbeiteZaehlungDTO"] == null) {
+    if (requestParameters["bearbeiteZaehlungDto"] == null) {
       throw new runtime.RequiredError(
-        "bearbeiteZaehlungDTO",
-        'Required parameter "bearbeiteZaehlungDTO" was null or undefined when calling saveZaehlung().'
+        "bearbeiteZaehlungDto",
+        'Required parameter "bearbeiteZaehlungDto" was null or undefined when calling saveZaehlung().'
       );
     }
 
@@ -276,15 +276,15 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: BearbeiteZaehlungDTOToJSON(
-          requestParameters["bearbeiteZaehlungDTO"]
+        body: BearbeiteZaehlungDtoToJSON(
+          requestParameters["bearbeiteZaehlungDto"]
         ),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      BackendIdDTOFromJSON(jsonValue)
+      BackendIdDtoFromJSON(jsonValue)
     );
   }
 
@@ -293,7 +293,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
   async saveZaehlung(
     requestParameters: SaveZaehlungRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<BackendIdDTO> {
+  ): Promise<BackendIdDto> {
     const response = await this.saveZaehlungRaw(
       requestParameters,
       initOverrides
@@ -306,7 +306,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
   async updateDienstleisterkennungRaw(
     requestParameters: UpdateDienstleisterkennungRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<BackendIdDTO>> {
+  ): Promise<runtime.ApiResponse<BackendIdDto>> {
     if (requestParameters["zaehlungId"] == null) {
       throw new runtime.RequiredError(
         "zaehlungId",
@@ -314,10 +314,10 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
       );
     }
 
-    if (requestParameters["dienstleisterDTO"] == null) {
+    if (requestParameters["dienstleisterDto"] == null) {
       throw new runtime.RequiredError(
-        "dienstleisterDTO",
-        'Required parameter "dienstleisterDTO" was null or undefined when calling updateDienstleisterkennung().'
+        "dienstleisterDto",
+        'Required parameter "dienstleisterDto" was null or undefined when calling updateDienstleisterkennung().'
       );
     }
 
@@ -339,13 +339,13 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: DienstleisterDTOToJSON(requestParameters["dienstleisterDTO"]),
+        body: DienstleisterDtoToJSON(requestParameters["dienstleisterDto"]),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      BackendIdDTOFromJSON(jsonValue)
+      BackendIdDtoFromJSON(jsonValue)
     );
   }
 
@@ -354,7 +354,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
   async updateDienstleisterkennung(
     requestParameters: UpdateDienstleisterkennungRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<BackendIdDTO> {
+  ): Promise<BackendIdDto> {
     const response = await this.updateDienstleisterkennungRaw(
       requestParameters,
       initOverrides
@@ -367,11 +367,11 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
   async updateStatusRaw(
     requestParameters: UpdateStatusRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<BackendIdDTO>> {
-    if (requestParameters["updateStatusDTO"] == null) {
+  ): Promise<runtime.ApiResponse<BackendIdDto>> {
+    if (requestParameters["updateStatusDto"] == null) {
       throw new runtime.RequiredError(
-        "updateStatusDTO",
-        'Required parameter "updateStatusDTO" was null or undefined when calling updateStatus().'
+        "updateStatusDto",
+        'Required parameter "updateStatusDto" was null or undefined when calling updateStatus().'
       );
     }
 
@@ -389,13 +389,13 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: UpdateStatusDTOToJSON(requestParameters["updateStatusDTO"]),
+        body: UpdateStatusDtoToJSON(requestParameters["updateStatusDto"]),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      BackendIdDTOFromJSON(jsonValue)
+      BackendIdDtoFromJSON(jsonValue)
     );
   }
 
@@ -404,7 +404,7 @@ export class ZaehlungControllerApi extends runtime.BaseAPI {
   async updateStatus(
     requestParameters: UpdateStatusRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<BackendIdDTO> {
+  ): Promise<BackendIdDto> {
     const response = await this.updateStatusRaw(
       requestParameters,
       initOverrides

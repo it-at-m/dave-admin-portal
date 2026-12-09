@@ -13,23 +13,23 @@
  */
 
 import type {
-  AuswertungMessstelleWithFileDTO,
-  MessstelleAuswertungDTO,
-  MessstelleAuswertungOptionsDTO,
+  AuswertungMessstelleWithFileDto,
+  MessstelleAuswertungDto,
+  MessstelleAuswertungOptionsDto,
 } from "../models/index";
 
 import {
-  AuswertungMessstelleWithFileDTOFromJSON,
-  AuswertungMessstelleWithFileDTOToJSON,
-  MessstelleAuswertungDTOFromJSON,
-  MessstelleAuswertungDTOToJSON,
-  MessstelleAuswertungOptionsDTOFromJSON,
-  MessstelleAuswertungOptionsDTOToJSON,
+  AuswertungMessstelleWithFileDtoFromJSON,
+  AuswertungMessstelleWithFileDtoToJSON,
+  MessstelleAuswertungDtoFromJSON,
+  MessstelleAuswertungDtoToJSON,
+  MessstelleAuswertungOptionsDtoFromJSON,
+  MessstelleAuswertungOptionsDtoToJSON,
 } from "../models/index";
 import * as runtime from "../runtime";
 
 export interface GetAuswertungMessstelleRequest {
-  messstelleAuswertungOptionsDTO: MessstelleAuswertungOptionsDTO;
+  messstelleAuswertungOptionsDto: MessstelleAuswertungOptionsDto;
 }
 
 /**
@@ -40,7 +40,7 @@ export class AuswertungControllerApi extends runtime.BaseAPI {
    */
   async getAllVisibleMessstellenRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<MessstelleAuswertungDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<MessstelleAuswertungDto>>> {
     const queryParameters: any = {};
 
     const headerParameters: runtime.HTTPHeaders = {};
@@ -58,7 +58,7 @@ export class AuswertungControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(MessstelleAuswertungDTOFromJSON)
+      jsonValue.map(MessstelleAuswertungDtoFromJSON)
     );
   }
 
@@ -66,7 +66,7 @@ export class AuswertungControllerApi extends runtime.BaseAPI {
    */
   async getAllVisibleMessstellen(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<MessstelleAuswertungDTO>> {
+  ): Promise<Array<MessstelleAuswertungDto>> {
     const response = await this.getAllVisibleMessstellenRaw(initOverrides);
     return await response.value();
   }
@@ -76,11 +76,11 @@ export class AuswertungControllerApi extends runtime.BaseAPI {
   async getAuswertungMessstelleRaw(
     requestParameters: GetAuswertungMessstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<AuswertungMessstelleWithFileDTO>> {
-    if (requestParameters["messstelleAuswertungOptionsDTO"] == null) {
+  ): Promise<runtime.ApiResponse<AuswertungMessstelleWithFileDto>> {
+    if (requestParameters["messstelleAuswertungOptionsDto"] == null) {
       throw new runtime.RequiredError(
-        "messstelleAuswertungOptionsDTO",
-        'Required parameter "messstelleAuswertungOptionsDTO" was null or undefined when calling getAuswertungMessstelle().'
+        "messstelleAuswertungOptionsDto",
+        'Required parameter "messstelleAuswertungOptionsDto" was null or undefined when calling getAuswertungMessstelle().'
       );
     }
 
@@ -98,15 +98,15 @@ export class AuswertungControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: MessstelleAuswertungOptionsDTOToJSON(
-          requestParameters["messstelleAuswertungOptionsDTO"]
+        body: MessstelleAuswertungOptionsDtoToJSON(
+          requestParameters["messstelleAuswertungOptionsDto"]
         ),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      AuswertungMessstelleWithFileDTOFromJSON(jsonValue)
+      AuswertungMessstelleWithFileDtoFromJSON(jsonValue)
     );
   }
 
@@ -115,7 +115,7 @@ export class AuswertungControllerApi extends runtime.BaseAPI {
   async getAuswertungMessstelle(
     requestParameters: GetAuswertungMessstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<AuswertungMessstelleWithFileDTO> {
+  ): Promise<AuswertungMessstelleWithFileDto> {
     const response = await this.getAuswertungMessstelleRaw(
       requestParameters,
       initOverrides

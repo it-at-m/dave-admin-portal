@@ -13,21 +13,21 @@
  */
 
 import type {
-  BackendIdDTO,
-  EditMessstelleDTO,
-  MessstelleOverviewDTO,
-  ReadMessstelleInfoDTO,
+  BackendIdDto,
+  EditMessstelleDto,
+  MessstelleOverviewDto,
+  ReadMessstelleInfoDto,
 } from "../models/index";
 
 import {
-  BackendIdDTOFromJSON,
-  BackendIdDTOToJSON,
-  EditMessstelleDTOFromJSON,
-  EditMessstelleDTOToJSON,
-  MessstelleOverviewDTOFromJSON,
-  MessstelleOverviewDTOToJSON,
-  ReadMessstelleInfoDTOFromJSON,
-  ReadMessstelleInfoDTOToJSON,
+  BackendIdDtoFromJSON,
+  BackendIdDtoToJSON,
+  EditMessstelleDtoFromJSON,
+  EditMessstelleDtoToJSON,
+  MessstelleOverviewDtoFromJSON,
+  MessstelleOverviewDtoToJSON,
+  ReadMessstelleInfoDtoFromJSON,
+  ReadMessstelleInfoDtoToJSON,
 } from "../models/index";
 import * as runtime from "../runtime";
 
@@ -44,7 +44,7 @@ export interface ReadMessstelleInfoByMstIdRequest {
 }
 
 export interface UpdateMessstelleRequest {
-  editMessstelleDTO: EditMessstelleDTO;
+  editMessstelleDto: EditMessstelleDto;
 }
 
 /**
@@ -55,7 +55,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
    */
   async getAllMessstellenForOverviewRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<MessstelleOverviewDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<MessstelleOverviewDto>>> {
     const queryParameters: any = {};
 
     const headerParameters: runtime.HTTPHeaders = {};
@@ -73,7 +73,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(MessstelleOverviewDTOFromJSON)
+      jsonValue.map(MessstelleOverviewDtoFromJSON)
     );
   }
 
@@ -81,7 +81,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
    */
   async getAllMessstellenForOverview(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<MessstelleOverviewDTO>> {
+  ): Promise<Array<MessstelleOverviewDto>> {
     const response = await this.getAllMessstellenForOverviewRaw(initOverrides);
     return await response.value();
   }
@@ -91,7 +91,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async getBearbeiteMessstelleRaw(
     requestParameters: GetBearbeiteMessstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<EditMessstelleDTO>> {
+  ): Promise<runtime.ApiResponse<EditMessstelleDto>> {
     if (requestParameters["id"] == null) {
       throw new runtime.RequiredError(
         "id",
@@ -120,7 +120,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      EditMessstelleDTOFromJSON(jsonValue)
+      EditMessstelleDtoFromJSON(jsonValue)
     );
   }
 
@@ -129,7 +129,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async getBearbeiteMessstelle(
     requestParameters: GetBearbeiteMessstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<EditMessstelleDTO> {
+  ): Promise<EditMessstelleDto> {
     const response = await this.getBearbeiteMessstelleRaw(
       requestParameters,
       initOverrides
@@ -142,7 +142,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async readMessstelleInfoByIdRaw(
     requestParameters: ReadMessstelleInfoByIdRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<ReadMessstelleInfoDTO>> {
+  ): Promise<runtime.ApiResponse<ReadMessstelleInfoDto>> {
     if (requestParameters["id"] == null) {
       throw new runtime.RequiredError(
         "id",
@@ -171,7 +171,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      ReadMessstelleInfoDTOFromJSON(jsonValue)
+      ReadMessstelleInfoDtoFromJSON(jsonValue)
     );
   }
 
@@ -180,7 +180,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async readMessstelleInfoById(
     requestParameters: ReadMessstelleInfoByIdRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<ReadMessstelleInfoDTO> {
+  ): Promise<ReadMessstelleInfoDto> {
     const response = await this.readMessstelleInfoByIdRaw(
       requestParameters,
       initOverrides
@@ -193,7 +193,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async readMessstelleInfoByMstIdRaw(
     requestParameters: ReadMessstelleInfoByMstIdRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<ReadMessstelleInfoDTO>> {
+  ): Promise<runtime.ApiResponse<ReadMessstelleInfoDto>> {
     if (requestParameters["mstid"] == null) {
       throw new runtime.RequiredError(
         "mstid",
@@ -222,7 +222,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      ReadMessstelleInfoDTOFromJSON(jsonValue)
+      ReadMessstelleInfoDtoFromJSON(jsonValue)
     );
   }
 
@@ -231,7 +231,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async readMessstelleInfoByMstId(
     requestParameters: ReadMessstelleInfoByMstIdRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<ReadMessstelleInfoDTO> {
+  ): Promise<ReadMessstelleInfoDto> {
     const response = await this.readMessstelleInfoByMstIdRaw(
       requestParameters,
       initOverrides
@@ -244,11 +244,11 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async updateMessstelleRaw(
     requestParameters: UpdateMessstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<BackendIdDTO>> {
-    if (requestParameters["editMessstelleDTO"] == null) {
+  ): Promise<runtime.ApiResponse<BackendIdDto>> {
+    if (requestParameters["editMessstelleDto"] == null) {
       throw new runtime.RequiredError(
-        "editMessstelleDTO",
-        'Required parameter "editMessstelleDTO" was null or undefined when calling updateMessstelle().'
+        "editMessstelleDto",
+        'Required parameter "editMessstelleDto" was null or undefined when calling updateMessstelle().'
       );
     }
 
@@ -266,13 +266,13 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
         method: "PATCH",
         headers: headerParameters,
         query: queryParameters,
-        body: EditMessstelleDTOToJSON(requestParameters["editMessstelleDTO"]),
+        body: EditMessstelleDtoToJSON(requestParameters["editMessstelleDto"]),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      BackendIdDTOFromJSON(jsonValue)
+      BackendIdDtoFromJSON(jsonValue)
     );
   }
 
@@ -281,7 +281,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
   async updateMessstelle(
     requestParameters: UpdateMessstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<BackendIdDTO> {
+  ): Promise<BackendIdDto> {
     const response = await this.updateMessstelleRaw(
       requestParameters,
       initOverrides

@@ -12,9 +12,9 @@
  * Do not edit the class manually.
  */
 
-import type { PkwEinheitDTO } from "../models/index";
+import type { PkwEinheitDto } from "../models/index";
 
-import { PkwEinheitDTOFromJSON, PkwEinheitDTOToJSON } from "../models/index";
+import { PkwEinheitDtoFromJSON, PkwEinheitDtoToJSON } from "../models/index";
 import * as runtime from "../runtime";
 
 /**
@@ -25,7 +25,7 @@ export class PkwEinheitControllerApi extends runtime.BaseAPI {
    */
   async getLatestPkwEinheitenRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<PkwEinheitDTO>> {
+  ): Promise<runtime.ApiResponse<PkwEinheitDto>> {
     const queryParameters: any = {};
 
     const headerParameters: runtime.HTTPHeaders = {};
@@ -43,7 +43,7 @@ export class PkwEinheitControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      PkwEinheitDTOFromJSON(jsonValue)
+      PkwEinheitDtoFromJSON(jsonValue)
     );
   }
 
@@ -51,7 +51,7 @@ export class PkwEinheitControllerApi extends runtime.BaseAPI {
    */
   async getLatestPkwEinheiten(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<PkwEinheitDTO> {
+  ): Promise<PkwEinheitDto> {
     const response = await this.getLatestPkwEinheitenRaw(initOverrides);
     return await response.value();
   }

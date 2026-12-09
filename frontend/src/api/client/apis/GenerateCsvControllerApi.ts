@@ -12,26 +12,26 @@
  * Do not edit the class manually.
  */
 
-import type { CsvDTO, MessstelleOptionsDTO, OptionsDTO } from "../models/index";
+import type { CsvDto, MessstelleOptionsDto, OptionsDto } from "../models/index";
 
 import {
-  CsvDTOFromJSON,
-  CsvDTOToJSON,
-  MessstelleOptionsDTOFromJSON,
-  MessstelleOptionsDTOToJSON,
-  OptionsDTOFromJSON,
-  OptionsDTOToJSON,
+  CsvDtoFromJSON,
+  CsvDtoToJSON,
+  MessstelleOptionsDtoFromJSON,
+  MessstelleOptionsDtoToJSON,
+  OptionsDtoFromJSON,
+  OptionsDtoToJSON,
 } from "../models/index";
 import * as runtime from "../runtime";
 
 export interface GenerateCSVRequest {
   zaehlungId: string;
-  optionsDTO: OptionsDTO;
+  optionsDto: OptionsDto;
 }
 
 export interface GenerateCSVMessstelleRequest {
   messstelleId: string;
-  messstelleOptionsDTO: MessstelleOptionsDTO;
+  messstelleOptionsDto: MessstelleOptionsDto;
 }
 
 /**
@@ -43,7 +43,7 @@ export class GenerateCsvControllerApi extends runtime.BaseAPI {
   async generateCSVRaw(
     requestParameters: GenerateCSVRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<CsvDTO>> {
+  ): Promise<runtime.ApiResponse<CsvDto>> {
     if (requestParameters["zaehlungId"] == null) {
       throw new runtime.RequiredError(
         "zaehlungId",
@@ -51,10 +51,10 @@ export class GenerateCsvControllerApi extends runtime.BaseAPI {
       );
     }
 
-    if (requestParameters["optionsDTO"] == null) {
+    if (requestParameters["optionsDto"] == null) {
       throw new runtime.RequiredError(
-        "optionsDTO",
-        'Required parameter "optionsDTO" was null or undefined when calling generateCSV().'
+        "optionsDto",
+        'Required parameter "optionsDto" was null or undefined when calling generateCSV().'
       );
     }
 
@@ -76,13 +76,13 @@ export class GenerateCsvControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: OptionsDTOToJSON(requestParameters["optionsDTO"]),
+        body: OptionsDtoToJSON(requestParameters["optionsDto"]),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      CsvDTOFromJSON(jsonValue)
+      CsvDtoFromJSON(jsonValue)
     );
   }
 
@@ -91,7 +91,7 @@ export class GenerateCsvControllerApi extends runtime.BaseAPI {
   async generateCSV(
     requestParameters: GenerateCSVRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<CsvDTO> {
+  ): Promise<CsvDto> {
     const response = await this.generateCSVRaw(
       requestParameters,
       initOverrides
@@ -104,7 +104,7 @@ export class GenerateCsvControllerApi extends runtime.BaseAPI {
   async generateCSVMessstelleRaw(
     requestParameters: GenerateCSVMessstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<CsvDTO>> {
+  ): Promise<runtime.ApiResponse<CsvDto>> {
     if (requestParameters["messstelleId"] == null) {
       throw new runtime.RequiredError(
         "messstelleId",
@@ -112,10 +112,10 @@ export class GenerateCsvControllerApi extends runtime.BaseAPI {
       );
     }
 
-    if (requestParameters["messstelleOptionsDTO"] == null) {
+    if (requestParameters["messstelleOptionsDto"] == null) {
       throw new runtime.RequiredError(
-        "messstelleOptionsDTO",
-        'Required parameter "messstelleOptionsDTO" was null or undefined when calling generateCSVMessstelle().'
+        "messstelleOptionsDto",
+        'Required parameter "messstelleOptionsDto" was null or undefined when calling generateCSVMessstelle().'
       );
     }
 
@@ -137,15 +137,15 @@ export class GenerateCsvControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: MessstelleOptionsDTOToJSON(
-          requestParameters["messstelleOptionsDTO"]
+        body: MessstelleOptionsDtoToJSON(
+          requestParameters["messstelleOptionsDto"]
         ),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      CsvDTOFromJSON(jsonValue)
+      CsvDtoFromJSON(jsonValue)
     );
   }
 
@@ -154,7 +154,7 @@ export class GenerateCsvControllerApi extends runtime.BaseAPI {
   async generateCSVMessstelle(
     requestParameters: GenerateCSVMessstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<CsvDTO> {
+  ): Promise<CsvDto> {
     const response = await this.generateCSVMessstelleRaw(
       requestParameters,
       initOverrides

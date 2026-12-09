@@ -12,11 +12,11 @@
  * Do not edit the class manually.
  */
 
-import type { EmailAddressDTO } from "../models/index";
+import type { EmailAddressDto } from "../models/index";
 
 import {
-  EmailAddressDTOFromJSON,
-  EmailAddressDTOToJSON,
+  EmailAddressDtoFromJSON,
+  EmailAddressDtoToJSON,
 } from "../models/index";
 import * as runtime from "../runtime";
 
@@ -25,11 +25,11 @@ export interface DeleteEmailaddressRequest {
 }
 
 export interface SaveEmailAddressRequest {
-  emailAddressDTO: EmailAddressDTO;
+  emailAddressDto: EmailAddressDto;
 }
 
 export interface SaveEmailAddress1Request {
-  emailAddressDTO: EmailAddressDTO;
+  emailAddressDto: EmailAddressDto;
 }
 
 /**
@@ -85,7 +85,7 @@ export class EmailAddressControllerApi extends runtime.BaseAPI {
    */
   async getEmailAddressesRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<EmailAddressDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<EmailAddressDto>>> {
     const queryParameters: any = {};
 
     const headerParameters: runtime.HTTPHeaders = {};
@@ -103,7 +103,7 @@ export class EmailAddressControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(EmailAddressDTOFromJSON)
+      jsonValue.map(EmailAddressDtoFromJSON)
     );
   }
 
@@ -111,7 +111,7 @@ export class EmailAddressControllerApi extends runtime.BaseAPI {
    */
   async getEmailAddresses(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<EmailAddressDTO>> {
+  ): Promise<Array<EmailAddressDto>> {
     const response = await this.getEmailAddressesRaw(initOverrides);
     return await response.value();
   }
@@ -121,11 +121,11 @@ export class EmailAddressControllerApi extends runtime.BaseAPI {
   async saveEmailAddressRaw(
     requestParameters: SaveEmailAddressRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<EmailAddressDTO>> {
-    if (requestParameters["emailAddressDTO"] == null) {
+  ): Promise<runtime.ApiResponse<EmailAddressDto>> {
+    if (requestParameters["emailAddressDto"] == null) {
       throw new runtime.RequiredError(
-        "emailAddressDTO",
-        'Required parameter "emailAddressDTO" was null or undefined when calling saveEmailAddress().'
+        "emailAddressDto",
+        'Required parameter "emailAddressDto" was null or undefined when calling saveEmailAddress().'
       );
     }
 
@@ -143,13 +143,13 @@ export class EmailAddressControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: EmailAddressDTOToJSON(requestParameters["emailAddressDTO"]),
+        body: EmailAddressDtoToJSON(requestParameters["emailAddressDto"]),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      EmailAddressDTOFromJSON(jsonValue)
+      EmailAddressDtoFromJSON(jsonValue)
     );
   }
 
@@ -158,7 +158,7 @@ export class EmailAddressControllerApi extends runtime.BaseAPI {
   async saveEmailAddress(
     requestParameters: SaveEmailAddressRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<EmailAddressDTO> {
+  ): Promise<EmailAddressDto> {
     const response = await this.saveEmailAddressRaw(
       requestParameters,
       initOverrides
@@ -171,11 +171,11 @@ export class EmailAddressControllerApi extends runtime.BaseAPI {
   async saveEmailAddress1Raw(
     requestParameters: SaveEmailAddress1Request,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<EmailAddressDTO>> {
-    if (requestParameters["emailAddressDTO"] == null) {
+  ): Promise<runtime.ApiResponse<EmailAddressDto>> {
+    if (requestParameters["emailAddressDto"] == null) {
       throw new runtime.RequiredError(
-        "emailAddressDTO",
-        'Required parameter "emailAddressDTO" was null or undefined when calling saveEmailAddress1().'
+        "emailAddressDto",
+        'Required parameter "emailAddressDto" was null or undefined when calling saveEmailAddress1().'
       );
     }
 
@@ -193,13 +193,13 @@ export class EmailAddressControllerApi extends runtime.BaseAPI {
         method: "PUT",
         headers: headerParameters,
         query: queryParameters,
-        body: EmailAddressDTOToJSON(requestParameters["emailAddressDTO"]),
+        body: EmailAddressDtoToJSON(requestParameters["emailAddressDto"]),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      EmailAddressDTOFromJSON(jsonValue)
+      EmailAddressDtoFromJSON(jsonValue)
     );
   }
 
@@ -208,7 +208,7 @@ export class EmailAddressControllerApi extends runtime.BaseAPI {
   async saveEmailAddress1(
     requestParameters: SaveEmailAddress1Request,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<EmailAddressDTO> {
+  ): Promise<EmailAddressDto> {
     const response = await this.saveEmailAddress1Raw(
       requestParameters,
       initOverrides

@@ -13,20 +13,20 @@
  */
 
 import type {
-  LadeAuswertungSpitzenstundeDTO,
-  LadeAuswertungVisumDTO,
-  LadeAuswertungZaehlstelleKoordinateDTO,
+  LadeAuswertungSpitzenstundeDto,
+  LadeAuswertungVisumDto,
+  LadeAuswertungZaehlstelleKoordinateDto,
   Zaehlart,
   Zeitblock,
 } from "../models/index";
 
 import {
-  LadeAuswertungSpitzenstundeDTOFromJSON,
-  LadeAuswertungSpitzenstundeDTOToJSON,
-  LadeAuswertungVisumDTOFromJSON,
-  LadeAuswertungVisumDTOToJSON,
-  LadeAuswertungZaehlstelleKoordinateDTOFromJSON,
-  LadeAuswertungZaehlstelleKoordinateDTOToJSON,
+  LadeAuswertungSpitzenstundeDtoFromJSON,
+  LadeAuswertungSpitzenstundeDtoToJSON,
+  LadeAuswertungVisumDtoFromJSON,
+  LadeAuswertungVisumDtoToJSON,
+  LadeAuswertungZaehlstelleKoordinateDtoFromJSON,
+  LadeAuswertungZaehlstelleKoordinateDtoToJSON,
   ZaehlartFromJSON,
   ZaehlartToJSON,
   ZeitblockFromJSON,
@@ -56,7 +56,7 @@ export class EaiControllerApi extends runtime.BaseAPI {
   async ladeAuswertungSpitzenstundeRaw(
     requestParameters: LadeAuswertungSpitzenstundeRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<LadeAuswertungSpitzenstundeDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<LadeAuswertungSpitzenstundeDto>>> {
     if (requestParameters["zaehlstelleNummer"] == null) {
       throw new runtime.RequiredError(
         "zaehlstelleNummer",
@@ -132,7 +132,7 @@ export class EaiControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(LadeAuswertungSpitzenstundeDTOFromJSON)
+      jsonValue.map(LadeAuswertungSpitzenstundeDtoFromJSON)
     );
   }
 
@@ -141,7 +141,7 @@ export class EaiControllerApi extends runtime.BaseAPI {
   async ladeAuswertungSpitzenstunde(
     requestParameters: LadeAuswertungSpitzenstundeRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<LadeAuswertungSpitzenstundeDTO>> {
+  ): Promise<Array<LadeAuswertungSpitzenstundeDto>> {
     const response = await this.ladeAuswertungSpitzenstundeRaw(
       requestParameters,
       initOverrides
@@ -154,7 +154,7 @@ export class EaiControllerApi extends runtime.BaseAPI {
   async ladeAuswertungVisumRaw(
     requestParameters: LadeAuswertungVisumRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<LadeAuswertungVisumDTO>> {
+  ): Promise<runtime.ApiResponse<LadeAuswertungVisumDto>> {
     if (requestParameters["jahr"] == null) {
       throw new runtime.RequiredError(
         "jahr",
@@ -194,7 +194,7 @@ export class EaiControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      LadeAuswertungVisumDTOFromJSON(jsonValue)
+      LadeAuswertungVisumDtoFromJSON(jsonValue)
     );
   }
 
@@ -203,7 +203,7 @@ export class EaiControllerApi extends runtime.BaseAPI {
   async ladeAuswertungVisum(
     requestParameters: LadeAuswertungVisumRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<LadeAuswertungVisumDTO> {
+  ): Promise<LadeAuswertungVisumDto> {
     const response = await this.ladeAuswertungVisumRaw(
       requestParameters,
       initOverrides
@@ -216,7 +216,7 @@ export class EaiControllerApi extends runtime.BaseAPI {
   async ladeAuswertungZaehlstellenKoordinateRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<
-    runtime.ApiResponse<Array<LadeAuswertungZaehlstelleKoordinateDTO>>
+    runtime.ApiResponse<Array<LadeAuswertungZaehlstelleKoordinateDto>>
   > {
     const queryParameters: any = {};
 
@@ -235,7 +235,7 @@ export class EaiControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(LadeAuswertungZaehlstelleKoordinateDTOFromJSON)
+      jsonValue.map(LadeAuswertungZaehlstelleKoordinateDtoFromJSON)
     );
   }
 
@@ -243,7 +243,7 @@ export class EaiControllerApi extends runtime.BaseAPI {
    */
   async ladeAuswertungZaehlstellenKoordinate(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<LadeAuswertungZaehlstelleKoordinateDTO>> {
+  ): Promise<Array<LadeAuswertungZaehlstelleKoordinateDto>> {
     const response =
       await this.ladeAuswertungZaehlstellenKoordinateRaw(initOverrides);
     return await response.value();

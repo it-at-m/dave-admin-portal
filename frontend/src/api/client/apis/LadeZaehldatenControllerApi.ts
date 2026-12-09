@@ -12,19 +12,19 @@
  * Do not edit the class manually.
  */
 
-import type { LadeProcessedZaehldatenDTO, OptionsDTO } from "../models/index";
+import type { LadeProcessedZaehldatenDto, OptionsDto } from "../models/index";
 
 import {
-  LadeProcessedZaehldatenDTOFromJSON,
-  LadeProcessedZaehldatenDTOToJSON,
-  OptionsDTOFromJSON,
-  OptionsDTOToJSON,
+  LadeProcessedZaehldatenDtoFromJSON,
+  LadeProcessedZaehldatenDtoToJSON,
+  OptionsDtoFromJSON,
+  OptionsDtoToJSON,
 } from "../models/index";
 import * as runtime from "../runtime";
 
 export interface LadeZaehldatenProcessedRequest {
   zaehlungId: string;
-  optionsDTO: OptionsDTO;
+  optionsDto: OptionsDto;
 }
 
 /**
@@ -36,7 +36,7 @@ export class LadeZaehldatenControllerApi extends runtime.BaseAPI {
   async ladeZaehldatenProcessedRaw(
     requestParameters: LadeZaehldatenProcessedRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<LadeProcessedZaehldatenDTO>> {
+  ): Promise<runtime.ApiResponse<LadeProcessedZaehldatenDto>> {
     if (requestParameters["zaehlungId"] == null) {
       throw new runtime.RequiredError(
         "zaehlungId",
@@ -44,10 +44,10 @@ export class LadeZaehldatenControllerApi extends runtime.BaseAPI {
       );
     }
 
-    if (requestParameters["optionsDTO"] == null) {
+    if (requestParameters["optionsDto"] == null) {
       throw new runtime.RequiredError(
-        "optionsDTO",
-        'Required parameter "optionsDTO" was null or undefined when calling ladeZaehldatenProcessed().'
+        "optionsDto",
+        'Required parameter "optionsDto" was null or undefined when calling ladeZaehldatenProcessed().'
       );
     }
 
@@ -69,13 +69,13 @@ export class LadeZaehldatenControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: OptionsDTOToJSON(requestParameters["optionsDTO"]),
+        body: OptionsDtoToJSON(requestParameters["optionsDto"]),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      LadeProcessedZaehldatenDTOFromJSON(jsonValue)
+      LadeProcessedZaehldatenDtoFromJSON(jsonValue)
     );
   }
 
@@ -84,7 +84,7 @@ export class LadeZaehldatenControllerApi extends runtime.BaseAPI {
   async ladeZaehldatenProcessed(
     requestParameters: LadeZaehldatenProcessedRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<LadeProcessedZaehldatenDTO> {
+  ): Promise<LadeProcessedZaehldatenDto> {
     const response = await this.ladeZaehldatenProcessedRaw(
       requestParameters,
       initOverrides

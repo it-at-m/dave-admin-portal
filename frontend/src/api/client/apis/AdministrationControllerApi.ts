@@ -12,16 +12,16 @@
  * Do not edit the class manually.
  */
 
-import type { ResetAuffaelligkeitenDTO } from "../models/index";
+import type { ResetAuffaelligkeitenDto } from "../models/index";
 
 import {
-  ResetAuffaelligkeitenDTOFromJSON,
-  ResetAuffaelligkeitenDTOToJSON,
+  ResetAuffaelligkeitenDtoFromJSON,
+  ResetAuffaelligkeitenDtoToJSON,
 } from "../models/index";
 import * as runtime from "../runtime";
 
 export interface ResetUnauffaelligerTagRequest {
-  resetAuffaelligkeitenDTO: ResetAuffaelligkeitenDTO;
+  resetAuffaelligkeitenDto: ResetAuffaelligkeitenDto;
 }
 
 /**
@@ -34,10 +34,10 @@ export class AdministrationControllerApi extends runtime.BaseAPI {
     requestParameters: ResetUnauffaelligerTagRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
   ): Promise<runtime.ApiResponse<void>> {
-    if (requestParameters["resetAuffaelligkeitenDTO"] == null) {
+    if (requestParameters["resetAuffaelligkeitenDto"] == null) {
       throw new runtime.RequiredError(
-        "resetAuffaelligkeitenDTO",
-        'Required parameter "resetAuffaelligkeitenDTO" was null or undefined when calling resetUnauffaelligerTag().'
+        "resetAuffaelligkeitenDto",
+        'Required parameter "resetAuffaelligkeitenDto" was null or undefined when calling resetUnauffaelligerTag().'
       );
     }
 
@@ -55,8 +55,8 @@ export class AdministrationControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: ResetAuffaelligkeitenDTOToJSON(
-          requestParameters["resetAuffaelligkeitenDTO"]
+        body: ResetAuffaelligkeitenDtoToJSON(
+          requestParameters["resetAuffaelligkeitenDto"]
         ),
       },
       initOverrides

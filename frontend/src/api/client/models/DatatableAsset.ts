@@ -14,7 +14,7 @@
 
 import type { BaseAsset } from "./BaseAsset";
 import type { DatentabellePdfZaehldaten } from "./DatentabellePdfZaehldaten";
-import type { OptionsDTO } from "./OptionsDTO";
+import type { OptionsDto } from "./OptionsDto";
 
 import { mapValues } from "../runtime";
 import {
@@ -30,11 +30,11 @@ import {
   DatentabellePdfZaehldatenToJSONTyped,
 } from "./DatentabellePdfZaehldaten";
 import {
-  OptionsDTOFromJSON,
-  OptionsDTOFromJSONTyped,
-  OptionsDTOToJSON,
-  OptionsDTOToJSONTyped,
-} from "./OptionsDTO";
+  OptionsDtoFromJSON,
+  OptionsDtoFromJSONTyped,
+  OptionsDtoToJSON,
+  OptionsDtoToJSONTyped,
+} from "./OptionsDto";
 
 /**
  *
@@ -62,10 +62,10 @@ export interface DatatableAsset extends BaseAsset {
   text?: string;
   /**
    *
-   * @type {OptionsDTO}
+   * @type {OptionsDto}
    * @memberof DatatableAsset
    */
-  options?: OptionsDTO;
+  options?: OptionsDto;
   /**
    *
    * @type {string}
@@ -104,7 +104,7 @@ export function DatatableAssetFromJSONTyped(
       json["randomTableId"] == null ? undefined : json["randomTableId"],
     text: json["text"] == null ? undefined : json["text"],
     options:
-      json["options"] == null ? undefined : OptionsDTOFromJSON(json["options"]),
+      json["options"] == null ? undefined : OptionsDtoFromJSON(json["options"]),
     zaehlungId: json["zaehlungId"] == null ? undefined : json["zaehlungId"],
   };
 }
@@ -128,7 +128,7 @@ export function DatatableAssetToJSONTyped(
     ),
     randomTableId: value["randomTableId"],
     text: value["text"],
-    options: OptionsDTOToJSON(value["options"]),
+    options: OptionsDtoToJSON(value["options"]),
     zaehlungId: value["zaehlungId"],
   };
 }

@@ -13,24 +13,24 @@
  */
 
 import type {
-  BackendIdDTO,
-  BearbeiteZaehlstelleDTO,
-  LadeZaehlstelleWithUnreadMessageDTO,
-  LeseZaehlstelleDTO,
-  NextZaehlstellennummerDTO,
+  BackendIdDto,
+  BearbeiteZaehlstelleDto,
+  LadeZaehlstelleWithUnreadMessageDto,
+  LeseZaehlstelleDto,
+  NextZaehlstellennummerDto,
 } from "../models/index";
 
 import {
-  BackendIdDTOFromJSON,
-  BackendIdDTOToJSON,
-  BearbeiteZaehlstelleDTOFromJSON,
-  BearbeiteZaehlstelleDTOToJSON,
-  LadeZaehlstelleWithUnreadMessageDTOFromJSON,
-  LadeZaehlstelleWithUnreadMessageDTOToJSON,
-  LeseZaehlstelleDTOFromJSON,
-  LeseZaehlstelleDTOToJSON,
-  NextZaehlstellennummerDTOFromJSON,
-  NextZaehlstellennummerDTOToJSON,
+  BackendIdDtoFromJSON,
+  BackendIdDtoToJSON,
+  BearbeiteZaehlstelleDtoFromJSON,
+  BearbeiteZaehlstelleDtoToJSON,
+  LadeZaehlstelleWithUnreadMessageDtoFromJSON,
+  LadeZaehlstelleWithUnreadMessageDtoToJSON,
+  LeseZaehlstelleDtoFromJSON,
+  LeseZaehlstelleDtoToJSON,
+  NextZaehlstellennummerDtoFromJSON,
+  NextZaehlstellennummerDtoToJSON,
 } from "../models/index";
 import * as runtime from "../runtime";
 
@@ -48,7 +48,7 @@ export interface GetZaehlstelleHeaderRequest {
 }
 
 export interface SaveZaehlstelleRequest {
-  bearbeiteZaehlstelleDTO: BearbeiteZaehlstelleDTO;
+  bearbeiteZaehlstelleDto: BearbeiteZaehlstelleDto;
 }
 
 /**
@@ -60,7 +60,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
   async getEditZaehlstelleRaw(
     requestParameters: GetEditZaehlstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<BearbeiteZaehlstelleDTO>> {
+  ): Promise<runtime.ApiResponse<BearbeiteZaehlstelleDto>> {
     if (requestParameters["id"] == null) {
       throw new runtime.RequiredError(
         "id",
@@ -89,7 +89,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      BearbeiteZaehlstelleDTOFromJSON(jsonValue)
+      BearbeiteZaehlstelleDtoFromJSON(jsonValue)
     );
   }
 
@@ -98,7 +98,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
   async getEditZaehlstelle(
     requestParameters: GetEditZaehlstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<BearbeiteZaehlstelleDTO> {
+  ): Promise<BearbeiteZaehlstelleDto> {
     const response = await this.getEditZaehlstelleRaw(
       requestParameters,
       initOverrides
@@ -111,7 +111,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
   async getNextCurrentNumberRaw(
     requestParameters: GetNextCurrentNumberRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<NextZaehlstellennummerDTO>> {
+  ): Promise<runtime.ApiResponse<NextZaehlstellennummerDto>> {
     if (requestParameters["id"] == null) {
       throw new runtime.RequiredError(
         "id",
@@ -152,7 +152,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      NextZaehlstellennummerDTOFromJSON(jsonValue)
+      NextZaehlstellennummerDtoFromJSON(jsonValue)
     );
   }
 
@@ -161,7 +161,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
   async getNextCurrentNumber(
     requestParameters: GetNextCurrentNumberRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<NextZaehlstellennummerDTO> {
+  ): Promise<NextZaehlstellennummerDto> {
     const response = await this.getNextCurrentNumberRaw(
       requestParameters,
       initOverrides
@@ -174,7 +174,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
   async getZaehlstelleHeaderRaw(
     requestParameters: GetZaehlstelleHeaderRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<LeseZaehlstelleDTO>> {
+  ): Promise<runtime.ApiResponse<LeseZaehlstelleDto>> {
     if (requestParameters["id"] == null) {
       throw new runtime.RequiredError(
         "id",
@@ -203,7 +203,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      LeseZaehlstelleDTOFromJSON(jsonValue)
+      LeseZaehlstelleDtoFromJSON(jsonValue)
     );
   }
 
@@ -212,7 +212,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
   async getZaehlstelleHeader(
     requestParameters: GetZaehlstelleHeaderRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<LeseZaehlstelleDTO> {
+  ): Promise<LeseZaehlstelleDto> {
     const response = await this.getZaehlstelleHeaderRaw(
       requestParameters,
       initOverrides
@@ -224,7 +224,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
    */
   async getZaehlstellenWithUnreadMessagesRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<LadeZaehlstelleWithUnreadMessageDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<LadeZaehlstelleWithUnreadMessageDto>>> {
     const queryParameters: any = {};
 
     const headerParameters: runtime.HTTPHeaders = {};
@@ -242,7 +242,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(LadeZaehlstelleWithUnreadMessageDTOFromJSON)
+      jsonValue.map(LadeZaehlstelleWithUnreadMessageDtoFromJSON)
     );
   }
 
@@ -250,7 +250,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
    */
   async getZaehlstellenWithUnreadMessages(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<LadeZaehlstelleWithUnreadMessageDTO>> {
+  ): Promise<Array<LadeZaehlstelleWithUnreadMessageDto>> {
     const response =
       await this.getZaehlstellenWithUnreadMessagesRaw(initOverrides);
     return await response.value();
@@ -261,11 +261,11 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
   async saveZaehlstelleRaw(
     requestParameters: SaveZaehlstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<BackendIdDTO>> {
-    if (requestParameters["bearbeiteZaehlstelleDTO"] == null) {
+  ): Promise<runtime.ApiResponse<BackendIdDto>> {
+    if (requestParameters["bearbeiteZaehlstelleDto"] == null) {
       throw new runtime.RequiredError(
-        "bearbeiteZaehlstelleDTO",
-        'Required parameter "bearbeiteZaehlstelleDTO" was null or undefined when calling saveZaehlstelle().'
+        "bearbeiteZaehlstelleDto",
+        'Required parameter "bearbeiteZaehlstelleDto" was null or undefined when calling saveZaehlstelle().'
       );
     }
 
@@ -283,15 +283,15 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: BearbeiteZaehlstelleDTOToJSON(
-          requestParameters["bearbeiteZaehlstelleDTO"]
+        body: BearbeiteZaehlstelleDtoToJSON(
+          requestParameters["bearbeiteZaehlstelleDto"]
         ),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      BackendIdDTOFromJSON(jsonValue)
+      BackendIdDtoFromJSON(jsonValue)
     );
   }
 
@@ -300,7 +300,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
   async saveZaehlstelle(
     requestParameters: SaveZaehlstelleRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<BackendIdDTO> {
+  ): Promise<BackendIdDto> {
     const response = await this.saveZaehlstelleRaw(
       requestParameters,
       initOverrides

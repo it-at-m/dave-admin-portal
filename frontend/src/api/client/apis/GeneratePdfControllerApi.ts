@@ -16,8 +16,8 @@ import type {
   GenerateMessstellePdfRequest,
   GeneratePdfReportRequestAssetsInner,
   GenerateZaehlungPdfRequest,
-  LadeZaehldatenSteplineDTO,
-  MessstelleAuswertungOptionsDTO,
+  LadeZaehldatenStepLineDto,
+  MessstelleAuswertungOptionsDto,
 } from "../models/index";
 
 import {
@@ -27,10 +27,10 @@ import {
   GeneratePdfReportRequestAssetsInnerToJSON,
   GenerateZaehlungPdfRequestFromJSON,
   GenerateZaehlungPdfRequestToJSON,
-  LadeZaehldatenSteplineDTOFromJSON,
-  LadeZaehldatenSteplineDTOToJSON,
-  MessstelleAuswertungOptionsDTOFromJSON,
-  MessstelleAuswertungOptionsDTOToJSON,
+  LadeZaehldatenStepLineDtoFromJSON,
+  LadeZaehldatenStepLineDtoToJSON,
+  MessstelleAuswertungOptionsDtoFromJSON,
+  MessstelleAuswertungOptionsDtoToJSON,
 } from "../models/index";
 import * as runtime from "../runtime";
 
@@ -42,8 +42,8 @@ export interface GenerateMessstellePdfOperationRequest {
 
 export interface GeneratePdfAuswertungRequest {
   department: string;
-  options: MessstelleAuswertungOptionsDTO;
-  auswertung: LadeZaehldatenSteplineDTO;
+  options: MessstelleAuswertungOptionsDto;
+  auswertung: LadeZaehldatenStepLineDto;
   chartAsBase64Png?: string;
 }
 

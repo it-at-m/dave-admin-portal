@@ -12,11 +12,11 @@
  * Do not edit the class manually.
  */
 
-import type { HochrechnungsfaktorDTO } from "../models/index";
+import type { HochrechnungsfaktorDto } from "../models/index";
 
 import {
-  HochrechnungsfaktorDTOFromJSON,
-  HochrechnungsfaktorDTOToJSON,
+  HochrechnungsfaktorDtoFromJSON,
+  HochrechnungsfaktorDtoToJSON,
 } from "../models/index";
 import * as runtime from "../runtime";
 
@@ -25,11 +25,11 @@ export interface DeleteHochrechnungsfaktorRequest {
 }
 
 export interface SaveHochrechnungsfaktorRequest {
-  hochrechnungsfaktorDTO: HochrechnungsfaktorDTO;
+  hochrechnungsfaktorDto: HochrechnungsfaktorDto;
 }
 
 export interface SaveHochrechnungsfaktor1Request {
-  hochrechnungsfaktorDTO: HochrechnungsfaktorDTO;
+  hochrechnungsfaktorDto: HochrechnungsfaktorDto;
 }
 
 /**
@@ -85,7 +85,7 @@ export class HochrechnungsfaktorControllerApi extends runtime.BaseAPI {
    */
   async getAllHochrechnungsfaktorenRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<HochrechnungsfaktorDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<HochrechnungsfaktorDto>>> {
     const queryParameters: any = {};
 
     const headerParameters: runtime.HTTPHeaders = {};
@@ -103,7 +103,7 @@ export class HochrechnungsfaktorControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(HochrechnungsfaktorDTOFromJSON)
+      jsonValue.map(HochrechnungsfaktorDtoFromJSON)
     );
   }
 
@@ -111,7 +111,7 @@ export class HochrechnungsfaktorControllerApi extends runtime.BaseAPI {
    */
   async getAllHochrechnungsfaktoren(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<HochrechnungsfaktorDTO>> {
+  ): Promise<Array<HochrechnungsfaktorDto>> {
     const response = await this.getAllHochrechnungsfaktorenRaw(initOverrides);
     return await response.value();
   }
@@ -121,11 +121,11 @@ export class HochrechnungsfaktorControllerApi extends runtime.BaseAPI {
   async saveHochrechnungsfaktorRaw(
     requestParameters: SaveHochrechnungsfaktorRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<HochrechnungsfaktorDTO>> {
-    if (requestParameters["hochrechnungsfaktorDTO"] == null) {
+  ): Promise<runtime.ApiResponse<HochrechnungsfaktorDto>> {
+    if (requestParameters["hochrechnungsfaktorDto"] == null) {
       throw new runtime.RequiredError(
-        "hochrechnungsfaktorDTO",
-        'Required parameter "hochrechnungsfaktorDTO" was null or undefined when calling saveHochrechnungsfaktor().'
+        "hochrechnungsfaktorDto",
+        'Required parameter "hochrechnungsfaktorDto" was null or undefined when calling saveHochrechnungsfaktor().'
       );
     }
 
@@ -143,15 +143,15 @@ export class HochrechnungsfaktorControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: HochrechnungsfaktorDTOToJSON(
-          requestParameters["hochrechnungsfaktorDTO"]
+        body: HochrechnungsfaktorDtoToJSON(
+          requestParameters["hochrechnungsfaktorDto"]
         ),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      HochrechnungsfaktorDTOFromJSON(jsonValue)
+      HochrechnungsfaktorDtoFromJSON(jsonValue)
     );
   }
 
@@ -160,7 +160,7 @@ export class HochrechnungsfaktorControllerApi extends runtime.BaseAPI {
   async saveHochrechnungsfaktor(
     requestParameters: SaveHochrechnungsfaktorRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<HochrechnungsfaktorDTO> {
+  ): Promise<HochrechnungsfaktorDto> {
     const response = await this.saveHochrechnungsfaktorRaw(
       requestParameters,
       initOverrides
@@ -173,11 +173,11 @@ export class HochrechnungsfaktorControllerApi extends runtime.BaseAPI {
   async saveHochrechnungsfaktor1Raw(
     requestParameters: SaveHochrechnungsfaktor1Request,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<HochrechnungsfaktorDTO>> {
-    if (requestParameters["hochrechnungsfaktorDTO"] == null) {
+  ): Promise<runtime.ApiResponse<HochrechnungsfaktorDto>> {
+    if (requestParameters["hochrechnungsfaktorDto"] == null) {
       throw new runtime.RequiredError(
-        "hochrechnungsfaktorDTO",
-        'Required parameter "hochrechnungsfaktorDTO" was null or undefined when calling saveHochrechnungsfaktor1().'
+        "hochrechnungsfaktorDto",
+        'Required parameter "hochrechnungsfaktorDto" was null or undefined when calling saveHochrechnungsfaktor1().'
       );
     }
 
@@ -195,15 +195,15 @@ export class HochrechnungsfaktorControllerApi extends runtime.BaseAPI {
         method: "PUT",
         headers: headerParameters,
         query: queryParameters,
-        body: HochrechnungsfaktorDTOToJSON(
-          requestParameters["hochrechnungsfaktorDTO"]
+        body: HochrechnungsfaktorDtoToJSON(
+          requestParameters["hochrechnungsfaktorDto"]
         ),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      HochrechnungsfaktorDTOFromJSON(jsonValue)
+      HochrechnungsfaktorDtoFromJSON(jsonValue)
     );
   }
 
@@ -212,7 +212,7 @@ export class HochrechnungsfaktorControllerApi extends runtime.BaseAPI {
   async saveHochrechnungsfaktor1(
     requestParameters: SaveHochrechnungsfaktor1Request,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<HochrechnungsfaktorDTO> {
+  ): Promise<HochrechnungsfaktorDto> {
     const response = await this.saveHochrechnungsfaktor1Raw(
       requestParameters,
       initOverrides

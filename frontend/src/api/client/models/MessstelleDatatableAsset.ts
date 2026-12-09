@@ -14,7 +14,7 @@
 
 import type { BaseAsset } from "./BaseAsset";
 import type { DatentabellePdfZaehldaten } from "./DatentabellePdfZaehldaten";
-import type { MessstelleOptionsDTO } from "./MessstelleOptionsDTO";
+import type { MessstelleOptionsDto } from "./MessstelleOptionsDto";
 
 import { mapValues } from "../runtime";
 import {
@@ -30,11 +30,11 @@ import {
   DatentabellePdfZaehldatenToJSONTyped,
 } from "./DatentabellePdfZaehldaten";
 import {
-  MessstelleOptionsDTOFromJSON,
-  MessstelleOptionsDTOFromJSONTyped,
-  MessstelleOptionsDTOToJSON,
-  MessstelleOptionsDTOToJSONTyped,
-} from "./MessstelleOptionsDTO";
+  MessstelleOptionsDtoFromJSON,
+  MessstelleOptionsDtoFromJSONTyped,
+  MessstelleOptionsDtoToJSON,
+  MessstelleOptionsDtoToJSONTyped,
+} from "./MessstelleOptionsDto";
 
 /**
  *
@@ -62,10 +62,10 @@ export interface MessstelleDatatableAsset extends BaseAsset {
   text?: string;
   /**
    *
-   * @type {MessstelleOptionsDTO}
+   * @type {MessstelleOptionsDto}
    * @memberof MessstelleDatatableAsset
    */
-  options?: MessstelleOptionsDTO;
+  options?: MessstelleOptionsDto;
   /**
    *
    * @type {string}
@@ -108,7 +108,7 @@ export function MessstelleDatatableAssetFromJSONTyped(
     options:
       json["options"] == null
         ? undefined
-        : MessstelleOptionsDTOFromJSON(json["options"]),
+        : MessstelleOptionsDtoFromJSON(json["options"]),
     mstId: json["mstId"] == null ? undefined : json["mstId"],
   };
 }
@@ -134,7 +134,7 @@ export function MessstelleDatatableAssetToJSONTyped(
     ),
     randomTableId: value["randomTableId"],
     text: value["text"],
-    options: MessstelleOptionsDTOToJSON(value["options"]),
+    options: MessstelleOptionsDtoToJSON(value["options"]),
     mstId: value["mstId"],
   };
 }

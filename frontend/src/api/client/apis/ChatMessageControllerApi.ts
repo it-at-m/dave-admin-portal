@@ -12,9 +12,9 @@
  * Do not edit the class manually.
  */
 
-import type { ChatMessageDTO } from "../models/index";
+import type { ChatMessageDto } from "../models/index";
 
-import { ChatMessageDTOFromJSON, ChatMessageDTOToJSON } from "../models/index";
+import { ChatMessageDtoFromJSON, ChatMessageDtoToJSON } from "../models/index";
 import * as runtime from "../runtime";
 
 export interface GetAllChatMessagesByZaehlungIdRequest {
@@ -22,7 +22,7 @@ export interface GetAllChatMessagesByZaehlungIdRequest {
 }
 
 export interface SaveChatMessageRequest {
-  chatMessageDTO: ChatMessageDTO;
+  chatMessageDto: ChatMessageDto;
 }
 
 export interface UpdateUnreadMessagesRequest {
@@ -39,7 +39,7 @@ export class ChatMessageControllerApi extends runtime.BaseAPI {
   async getAllChatMessagesByZaehlungIdRaw(
     requestParameters: GetAllChatMessagesByZaehlungIdRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<ChatMessageDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<ChatMessageDto>>> {
     if (requestParameters["zaehlungId"] == null) {
       throw new runtime.RequiredError(
         "zaehlungId",
@@ -68,7 +68,7 @@ export class ChatMessageControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(ChatMessageDTOFromJSON)
+      jsonValue.map(ChatMessageDtoFromJSON)
     );
   }
 
@@ -77,7 +77,7 @@ export class ChatMessageControllerApi extends runtime.BaseAPI {
   async getAllChatMessagesByZaehlungId(
     requestParameters: GetAllChatMessagesByZaehlungIdRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<ChatMessageDTO>> {
+  ): Promise<Array<ChatMessageDto>> {
     const response = await this.getAllChatMessagesByZaehlungIdRaw(
       requestParameters,
       initOverrides
@@ -90,11 +90,11 @@ export class ChatMessageControllerApi extends runtime.BaseAPI {
   async saveChatMessageRaw(
     requestParameters: SaveChatMessageRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<ChatMessageDTO>> {
-    if (requestParameters["chatMessageDTO"] == null) {
+  ): Promise<runtime.ApiResponse<ChatMessageDto>> {
+    if (requestParameters["chatMessageDto"] == null) {
       throw new runtime.RequiredError(
-        "chatMessageDTO",
-        'Required parameter "chatMessageDTO" was null or undefined when calling saveChatMessage().'
+        "chatMessageDto",
+        'Required parameter "chatMessageDto" was null or undefined when calling saveChatMessage().'
       );
     }
 
@@ -112,13 +112,13 @@ export class ChatMessageControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: ChatMessageDTOToJSON(requestParameters["chatMessageDTO"]),
+        body: ChatMessageDtoToJSON(requestParameters["chatMessageDto"]),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      ChatMessageDTOFromJSON(jsonValue)
+      ChatMessageDtoFromJSON(jsonValue)
     );
   }
 
@@ -127,7 +127,7 @@ export class ChatMessageControllerApi extends runtime.BaseAPI {
   async saveChatMessage(
     requestParameters: SaveChatMessageRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<ChatMessageDTO> {
+  ): Promise<ChatMessageDto> {
     const response = await this.saveChatMessageRaw(
       requestParameters,
       initOverrides

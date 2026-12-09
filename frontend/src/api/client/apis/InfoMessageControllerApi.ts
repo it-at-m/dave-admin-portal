@@ -12,13 +12,13 @@
  * Do not edit the class manually.
  */
 
-import type { InfoMessageDTO } from "../models/index";
+import type { InfoMessageDto } from "../models/index";
 
-import { InfoMessageDTOFromJSON, InfoMessageDTOToJSON } from "../models/index";
+import { InfoMessageDtoFromJSON, InfoMessageDtoToJSON } from "../models/index";
 import * as runtime from "../runtime";
 
 export interface SaveInfoMessageRequest {
-  infoMessageDTO: InfoMessageDTO;
+  infoMessageDto: InfoMessageDto;
 }
 
 /**
@@ -29,7 +29,7 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
    */
   async getActiveInfoMessageRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<InfoMessageDTO>> {
+  ): Promise<runtime.ApiResponse<InfoMessageDto>> {
     const queryParameters: any = {};
 
     const headerParameters: runtime.HTTPHeaders = {};
@@ -47,7 +47,7 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      InfoMessageDTOFromJSON(jsonValue)
+      InfoMessageDtoFromJSON(jsonValue)
     );
   }
 
@@ -55,7 +55,7 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
    */
   async getActiveInfoMessage(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<InfoMessageDTO> {
+  ): Promise<InfoMessageDto> {
     const response = await this.getActiveInfoMessageRaw(initOverrides);
     return await response.value();
   }
@@ -64,7 +64,7 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
    */
   async getAllInfoMessagesRaw(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<InfoMessageDTO>>> {
+  ): Promise<runtime.ApiResponse<Array<InfoMessageDto>>> {
     const queryParameters: any = {};
 
     const headerParameters: runtime.HTTPHeaders = {};
@@ -82,7 +82,7 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(InfoMessageDTOFromJSON)
+      jsonValue.map(InfoMessageDtoFromJSON)
     );
   }
 
@@ -90,7 +90,7 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
    */
   async getAllInfoMessages(
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<InfoMessageDTO>> {
+  ): Promise<Array<InfoMessageDto>> {
     const response = await this.getAllInfoMessagesRaw(initOverrides);
     return await response.value();
   }
@@ -100,11 +100,11 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
   async saveInfoMessageRaw(
     requestParameters: SaveInfoMessageRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<runtime.ApiResponse<Array<InfoMessageDTO>>> {
-    if (requestParameters["infoMessageDTO"] == null) {
+  ): Promise<runtime.ApiResponse<Array<InfoMessageDto>>> {
+    if (requestParameters["infoMessageDto"] == null) {
       throw new runtime.RequiredError(
-        "infoMessageDTO",
-        'Required parameter "infoMessageDTO" was null or undefined when calling saveInfoMessage().'
+        "infoMessageDto",
+        'Required parameter "infoMessageDto" was null or undefined when calling saveInfoMessage().'
       );
     }
 
@@ -122,13 +122,13 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
         method: "POST",
         headers: headerParameters,
         query: queryParameters,
-        body: InfoMessageDTOToJSON(requestParameters["infoMessageDTO"]),
+        body: InfoMessageDtoToJSON(requestParameters["infoMessageDto"]),
       },
       initOverrides
     );
 
     return new runtime.JSONApiResponse(response, (jsonValue) =>
-      jsonValue.map(InfoMessageDTOFromJSON)
+      jsonValue.map(InfoMessageDtoFromJSON)
     );
   }
 
@@ -137,7 +137,7 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
   async saveInfoMessage(
     requestParameters: SaveInfoMessageRequest,
     initOverrides?: RequestInit | runtime.InitOverrideFunction
-  ): Promise<Array<InfoMessageDTO>> {
+  ): Promise<Array<InfoMessageDto>> {
     const response = await this.saveInfoMessageRaw(
       requestParameters,
       initOverrides
