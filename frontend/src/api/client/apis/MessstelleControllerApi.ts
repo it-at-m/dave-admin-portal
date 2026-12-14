@@ -60,7 +60,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/messstelle/loadAllMessstellenForOverview`;
+    let urlPath = `/messstelle/load-all-messstellen-for-overview`;
 
     const response = await this.request(
       {
@@ -158,7 +158,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/messstelle/info/byId`;
+    let urlPath = `/messstelle/info/by-id`;
 
     const response = await this.request(
       {
@@ -209,7 +209,7 @@ export class MessstelleControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/messstelle/info/ByMstId`;
+    let urlPath = `/messstelle/info/by-mst-id`;
 
     const response = await this.request(
       {

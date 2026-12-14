@@ -76,7 +76,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/zaehlstelle/editZaehlstelle`;
+    let urlPath = `/zaehlstelle/edit-zaehlstelle`;
 
     const response = await this.request(
       {
@@ -139,7 +139,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/zaehlstelle/nextZaehlstellennummer`;
+    let urlPath = `/zaehlstelle/next-zaehlstellennummer`;
 
     const response = await this.request(
       {
@@ -190,7 +190,7 @@ export class ZaehlstelleControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/zaehlstelle/byId`;
+    let urlPath = `/zaehlstelle/by-id`;
 
     const response = await this.request(
       {

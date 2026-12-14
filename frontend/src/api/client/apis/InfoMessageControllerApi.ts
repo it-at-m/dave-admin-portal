@@ -34,7 +34,7 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/infomessage/active`;
+    let urlPath = `/info-message/active`;
 
     const response = await this.request(
       {
@@ -69,7 +69,7 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/infomessage/all`;
+    let urlPath = `/info-message/all`;
 
     const response = await this.request(
       {
@@ -114,7 +114,7 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
 
     headerParameters["Content-Type"] = "application/json";
 
-    let urlPath = `/infomessage/save`;
+    let urlPath = `/info-message/save`;
 
     const response = await this.request(
       {
@@ -154,7 +154,7 @@ export class InfoMessageControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/infomessage/set-all-inactive`;
+    let urlPath = `/info-message/set-all-inactive`;
 
     const response = await this.request(
       {

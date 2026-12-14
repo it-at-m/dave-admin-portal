@@ -55,7 +55,7 @@ export class ChatMessageControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/chat-message/allChatMessagesByZaehlungId`;
+    let urlPath = `/chat-message/all-chat-messages-by-zaehlung-id`;
 
     const response = await this.request(
       {
@@ -168,7 +168,7 @@ export class ChatMessageControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/chat-message/updateUnreadMessages`;
+    let urlPath = `/chat-message/update-unread-messages`;
 
     const response = await this.request(
       {

@@ -90,7 +90,7 @@ export class HochrechnungsfaktorControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/hochrechnungsfaktor/getAll`;
+    let urlPath = `/hochrechnungsfaktor/get-all`;
 
     const response = await this.request(
       {

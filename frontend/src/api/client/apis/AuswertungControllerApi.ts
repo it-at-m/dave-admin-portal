@@ -45,7 +45,7 @@ export class AuswertungControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/auswertung/messstelle/getAllVisibleMessstellen`;
+    let urlPath = `/auswertung/messstelle/get-all-visible-messstellen`;
 
     const response = await this.request(
       {

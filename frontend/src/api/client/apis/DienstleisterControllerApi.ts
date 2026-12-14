@@ -90,7 +90,7 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/dienstleister/getAllActive`;
+    let urlPath = `/dienstleister/get-all-active`;
 
     const response = await this.request(
       {
@@ -125,7 +125,7 @@ export class DienstleisterControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/dienstleister/getAll`;
+    let urlPath = `/dienstleister/get-all`;
 
     const response = await this.request(
       {

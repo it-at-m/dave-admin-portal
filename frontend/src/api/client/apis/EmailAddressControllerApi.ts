@@ -90,7 +90,7 @@ export class EmailAddressControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    let urlPath = `/email-address/emailAddresses`;
+    let urlPath = `/email-address/email-addresses`;
 
     const response = await this.request(
       {
