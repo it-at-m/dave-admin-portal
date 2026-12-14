@@ -220,7 +220,7 @@ const hochrechnungsfaktorStore = useHochrechnungsfaktorStore();
 const route = useRoute();
 const display = useDisplay();
 
-const zaehlstelle = ref(DefaultObjectCreator.createDefaultZaehlstelleDTO());
+const zaehlstelle = ref(DefaultObjectCreator.createDefaultZaehlstelle());
 const zaehlungen = ref([] as Array<Zaehlung>);
 const showUpdateZaehlstelleDialog = ref(false);
 const showZaehlungDialog = ref(false);
@@ -230,14 +230,14 @@ const speedDialOpen = ref(false);
 const query = ref("");
 const showtooltip = ref(false);
 
-const zaehlung = ref<Zaehlung>(createDefaultZaehlungDTO());
+const zaehlung = ref<Zaehlung>(createDefaultZaehlung());
 
 /**
  * Die Daten zur Zählstelle und der ausgewählten Zählung wird über die
  * API geladen.
  */
 onMounted(() => {
-  zaehlung.value = createDefaultZaehlungDTO();
+  zaehlung.value = createDefaultZaehlung();
   loadZaehlstelle(true);
   loadHochrechnungsfaktoren();
   loadPkwEinheiten();
@@ -336,8 +336,8 @@ function editZaehlstelle() {
   showUpdateZaehlstelleDialog.value = true;
 }
 
-function createDefaultZaehlungDTO(): Zaehlung {
-  const zaehlung: Zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+function createDefaultZaehlung(): Zaehlung {
+  const zaehlung: Zaehlung = DefaultObjectCreator.createDefaultZaehlung();
   zaehlung.punkt = cloneDeep(zaehlstelle.value.punkt);
   zaehlung.zaehlIntervall = 15;
   const time = new Date().toLocaleTimeString(navigator.language, {
@@ -408,7 +408,7 @@ function openZaehlungDialog(zaehlungToEdit: Zaehlung) {
 }
 
 function createZaehlung() {
-  zaehlung.value = createDefaultZaehlungDTO();
+  zaehlung.value = createDefaultZaehlung();
   showZaehlungDialog.value = true;
 }
 

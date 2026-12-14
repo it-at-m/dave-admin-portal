@@ -171,7 +171,7 @@ const filterEmailaddress = ref("");
 const editIndex = ref(-1);
 const mailaddressesForDuplicateCheck = ref<Set<string>>(new Set<string>());
 const editEmailaddress = ref(
-  DefaultObjectCreator.createDefaultEmailaddressDTO()
+  DefaultObjectCreator.createDefaultEmailAddressDto()
 );
 const emailaddresses = ref<Array<EmailAddressDto>>([]);
 
@@ -186,7 +186,7 @@ function loadMobilitaetsreferatEmailAddress() {
       emailaddresses.value = [];
       mailaddressesForDuplicateCheck.value = new Set<string>();
       editEmailaddress.value =
-        DefaultObjectCreator.createDefaultEmailaddressDTO();
+        DefaultObjectCreator.createDefaultEmailAddressDto();
       if (!isNull(result) && result.length > 0) {
         emailaddresses.value = cloneDeep(result);
         emailaddresses.value.forEach((value) => {
@@ -239,7 +239,7 @@ function deleteItemConfirm() {
 function closeDelete() {
   showDeleteDialog.value = false;
   editIndex.value = -1;
-  editEmailaddress.value = DefaultObjectCreator.createDefaultEmailaddressDTO();
+  editEmailaddress.value = DefaultObjectCreator.createDefaultEmailAddressDto();
 }
 
 // Editieren/Speichern
@@ -300,7 +300,7 @@ function saveEditItemDialog() {
 function closeEditItemDialog() {
   showEditDialog.value = false;
   editIndex.value = -1;
-  editEmailaddress.value = DefaultObjectCreator.createDefaultEmailaddressDTO();
+  editEmailaddress.value = DefaultObjectCreator.createDefaultEmailAddressDto();
 }
 
 // Von der Sheet-Height alles abziehen, was nicht die Tabelle ist

@@ -119,7 +119,7 @@ const lastSuggestQuery = ref("");
 const showtooltip = ref(false);
 const searchAndFilterDialogOpen = ref(false);
 const searchAndFilterOptions = ref(
-  DefaultObjectCreator.createDefaultSearchAndFilterOptionsDTO()
+  DefaultObjectCreator.createDefaultSearchAndFilterOptionsDto()
 );
 
 const route = useRoute();
@@ -335,7 +335,7 @@ function handleAdoptSearchAndFilterOptions(): void {
 
 function handleResetSearchAndFilterOptions(): void {
   searchAndFilterOptions.value =
-    DefaultObjectCreator.createDefaultSearchAndFilterOptionsDTO();
+    DefaultObjectCreator.createDefaultSearchAndFilterOptionsDto();
   handleAdoptSearchAndFilterOptions();
 }
 

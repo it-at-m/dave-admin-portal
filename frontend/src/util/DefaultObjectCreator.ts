@@ -42,7 +42,7 @@ export default class DefaultObjectCreator {
     );
   }
 
-  public static createDefaultZaehlungDTO(): Zaehlung {
+  public static createDefaultZaehlung(): Zaehlung {
     const zaehlung: Zaehlung = {} as Zaehlung;
     zaehlung.customSuchwoerter = [];
     zaehlung.knotenarme = [];
@@ -58,14 +58,14 @@ export default class DefaultObjectCreator {
     return zaehlung;
   }
 
-  public static createDefaultZaehlstelleDTO(): Zaehlstelle {
+  public static createDefaultZaehlstelle(): Zaehlstelle {
     const zaehlstelle: Zaehlstelle = {} as Zaehlstelle;
     zaehlstelle.sichtbarDatenportal = true;
     zaehlstelle.customSuchwoerter = [];
     return zaehlstelle;
   }
 
-  public static createDefaultMessstelleEditDTO(): MessstelleEdit {
+  public static createDefaultMessstelleEdit(): MessstelleEdit {
     const messstelle: MessstelleEdit = {} as MessstelleEdit;
     messstelle.sichtbarDatenportal = false;
     messstelle.lageplanVorhanden = false;
@@ -75,7 +75,7 @@ export default class DefaultObjectCreator {
     return messstelle;
   }
 
-  public static createDefaultHochrechnungsfaktor(): HochrechnungsfaktorDto {
+  public static createDefaultHochrechnungsfaktorDto(): HochrechnungsfaktorDto {
     const faktor: HochrechnungsfaktorDto = {} as HochrechnungsfaktorDto;
     faktor.matrix = "";
     faktor.kfz = 1;
@@ -86,23 +86,23 @@ export default class DefaultObjectCreator {
     return faktor;
   }
 
-  public static createDefaulDienstleisterDTO(): DienstleisterDto {
-    const dienstleisterDTO: DienstleisterDto = {} as DienstleisterDto;
-    dienstleisterDTO.name = "";
-    dienstleisterDTO.kennung = "";
-    dienstleisterDTO.emailAddresses = [];
-    dienstleisterDTO.active = false;
-    dienstleisterDTO.erasable = true;
-    return dienstleisterDTO;
+  public static createDefaultDienstleisterDto(): DienstleisterDto {
+    const dienstleisterDto: DienstleisterDto = {} as DienstleisterDto;
+    dienstleisterDto.name = "";
+    dienstleisterDto.kennung = "";
+    dienstleisterDto.emailAddresses = [];
+    dienstleisterDto.active = false;
+    dienstleisterDto.erasable = true;
+    return dienstleisterDto;
   }
 
-  public static createDefaultEmailaddressDTO(): EmailAddressDto {
-    const emailaddressDTO: EmailAddressDto = {} as EmailAddressDto;
-    emailaddressDTO.emailAddress = "";
-    return emailaddressDTO;
+  public static createDefaultEmailAddressDto(): EmailAddressDto {
+    const emailaddressDto: EmailAddressDto = {} as EmailAddressDto;
+    emailaddressDto.emailAddress = "";
+    return emailaddressDto;
   }
 
-  public static createDefaultSearchAndFilterOptionsDTO(): SearchAndFilterOptionsDto {
+  public static createDefaultSearchAndFilterOptionsDto(): SearchAndFilterOptionsDto {
     return {
       searchInMessstellen: true,
       searchInZaehlstellen: true,
@@ -114,20 +114,20 @@ export default class DefaultObjectCreator {
     } as SearchAndFilterOptionsDto;
   }
 
-  public static createDefaultConfigurationDTO(): ConfigurationDto {
+  public static createDefaultConfigurationDto(): ConfigurationDto {
     return {
-      zaehlstelle: this.createDefaultZaehlstelleConfigurationDTO(),
-      tenant: this.createDefaultTenantConfigurationDTO(),
+      zaehlstelle: this.createDefaultZaehlstelleConfigurationDto(),
+      tenant: this.createDefaultTenantConfigurationDto(),
     };
   }
 
-  public static createDefaultZaehlstelleConfigurationDTO(): ZaehlstelleConfigurationDto {
+  public static createDefaultZaehlstelleConfigurationDto(): ZaehlstelleConfigurationDto {
     return {
       automaticNumberAssignment: true,
     };
   }
 
-  public static createDefaultMapConfigurationDTO(): MapConfigurationDto {
+  public static createDefaultMapConfigurationDto(): MapConfigurationDto {
     return {
       // München Zentrum
       lat: "48.137227",
@@ -138,10 +138,10 @@ export default class DefaultObjectCreator {
     };
   }
 
-  public static createDefaultTenantConfigurationDTO(): TenantConfigurationDto {
+  public static createDefaultTenantConfigurationDto(): TenantConfigurationDto {
     return {
       datenportalHeader: "",
-      mapConfiguration: this.createDefaultMapConfigurationDTO(),
+      mapConfiguration: this.createDefaultMapConfigurationDto(),
     };
   }
 }

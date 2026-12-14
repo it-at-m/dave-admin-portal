@@ -10,7 +10,7 @@ describe("ValidationUtils.ts", () => {
   it("validateKnotenLageForm", () => {
     const validationUtils = useValidationUtils();
 
-    const zaehlung = DefaultObjectCreator.createDefaultZaehlungDTO();
+    const zaehlung = DefaultObjectCreator.createDefaultZaehlung();
 
     // Fall !QJS
     zaehlung.zaehlart = Zaehlart.N;

@@ -174,7 +174,7 @@ const configurationStore = useConfigurationStore();
 const validationUtils = useValidationUtils();
 const validZaehlstelle = ref(false);
 
-const zaehlstelle = ref(DefaultObjectCreator.createDefaultZaehlstelleDTO());
+const zaehlstelle = ref(DefaultObjectCreator.createDefaultZaehlstelle());
 
 const stadtbezirksviertelModel = ref<string | undefined>(undefined);
 const laufendeNummer = ref("");
@@ -196,7 +196,7 @@ const emits = defineEmits<{
 }>();
 
 onMounted(() => {
-  zaehlstelle.value = DefaultObjectCreator.createDefaultZaehlstelleDTO();
+  zaehlstelle.value = DefaultObjectCreator.createDefaultZaehlstelle();
   validZaehlstelle.value = false;
 });
 
@@ -309,7 +309,7 @@ function cancel(): void {
 }
 
 function resetZaehlstelle() {
-  zaehlstelle.value = DefaultObjectCreator.createDefaultZaehlstelleDTO();
+  zaehlstelle.value = DefaultObjectCreator.createDefaultZaehlstelle();
   stadtbezirksviertelModel.value = undefined;
   laufendeNummer.value = "";
   suchwoerter.value = [];

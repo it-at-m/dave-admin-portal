@@ -258,7 +258,7 @@ const defaultFaktorPerMatrix = ref<Map<string, boolean>>(
 );
 const hochrechnungsfaktoren = ref<Array<HochrechnungsfaktorDto>>([]);
 const editHochrechnungsfaktor = ref(
-  DefaultObjectCreator.createDefaultHochrechnungsfaktor()
+  DefaultObjectCreator.createDefaultHochrechnungsfaktorDto()
 );
 const editIndex = ref(-1);
 const showEditDialog = ref(false);
@@ -332,7 +332,7 @@ const header = [
 onMounted(() => {
   getAllHochrechnungsfaktoren();
   editHochrechnungsfaktor.value =
-    DefaultObjectCreator.createDefaultHochrechnungsfaktor();
+    DefaultObjectCreator.createDefaultHochrechnungsfaktorDto();
 });
 
 watch(
@@ -341,7 +341,7 @@ watch(
     if (!showEditDialog.value) {
       initDataStructureForInputValidation();
       editHochrechnungsfaktor.value =
-        DefaultObjectCreator.createDefaultHochrechnungsfaktor();
+        DefaultObjectCreator.createDefaultHochrechnungsfaktorDto();
     }
   },
   { immediate: true }
@@ -422,7 +422,7 @@ function closeDelete() {
   showDeleteDialog.value = false;
   editIndex.value = -1;
   editHochrechnungsfaktor.value =
-    DefaultObjectCreator.createDefaultHochrechnungsfaktor();
+    DefaultObjectCreator.createDefaultHochrechnungsfaktorDto();
 }
 
 // Editieren/Speichern
@@ -489,7 +489,7 @@ function closeEditItemDialog() {
   showEditDialog.value = false;
   editIndex.value = -1;
   editHochrechnungsfaktor.value =
-    DefaultObjectCreator.createDefaultHochrechnungsfaktor();
+    DefaultObjectCreator.createDefaultHochrechnungsfaktorDto();
 }
 
 /**

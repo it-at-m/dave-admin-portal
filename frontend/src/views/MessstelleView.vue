@@ -64,7 +64,7 @@ import { useDaveUtils } from "@/util/DaveUtils";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
 const messstelle = ref<MessstelleEdit>(
-  DefaultObjectCreator.createDefaultMessstelleEditDTO()
+  DefaultObjectCreator.createDefaultMessstelleEdit()
 );
 const route = useRoute();
 const daveUtils = useDaveUtils();

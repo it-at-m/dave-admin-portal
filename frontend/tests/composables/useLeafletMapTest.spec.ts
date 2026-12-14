@@ -106,7 +106,7 @@ describe("useLeafletMap", () => {
     configuredBaseLayers: LayerDto[] = baseLayers,
     configuredOverlayLayers: LayerDto[] = overlayLayers
   ) {
-    const configuration = DefaultObjectCreator.createDefaultConfigurationDTO();
+    const configuration = DefaultObjectCreator.createDefaultConfigurationDto();
     configuration.tenant.mapConfiguration.baseLayers = configuredBaseLayers;
     configuration.tenant.mapConfiguration.overlayLayers =
       configuredOverlayLayers;

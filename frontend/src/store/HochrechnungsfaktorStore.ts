@@ -20,7 +20,7 @@ export const useHochrechnungsfaktorStore = defineStore(
     });
     const getStandardHochrechnungsfaktor = computed(() => {
       let standardFaktor: HochrechnungsfaktorDto =
-        DefaultObjectCreator.createDefaultHochrechnungsfaktor();
+        DefaultObjectCreator.createDefaultHochrechnungsfaktorDto();
       hochrechnungsfaktoren.value.forEach((faktor: HochrechnungsfaktorDto) => {
         if (faktor.defaultFaktor) {
           standardFaktor = faktor;

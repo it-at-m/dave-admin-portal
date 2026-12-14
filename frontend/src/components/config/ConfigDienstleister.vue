@@ -358,7 +358,7 @@ const showDeleteDienstleisterDialog = ref(false);
 const showEditDiensleisterDialog = ref(false);
 const filterDienstleister = ref("");
 const dienstleisterToEdit = ref(
-  DefaultObjectCreator.createDefaulDienstleisterDTO()
+  DefaultObjectCreator.createDefaultDienstleisterDto()
 );
 const editDienstleisterIndex = ref(-1);
 /* Zur Prüfung ob der Dienstleistername bereits vergeben ist. */
@@ -373,7 +373,7 @@ const showDeleteMailDialog = ref(false);
 const showEditMailDialog = ref(false);
 const editMailIndex = ref(-1);
 const editEmailaddress = ref(
-  DefaultObjectCreator.createDefaultEmailaddressDTO()
+  DefaultObjectCreator.createDefaultEmailAddressDto()
 );
 const emailaddresses = ref<Array<EmailAddressDto>>([]);
 
@@ -390,7 +390,7 @@ watch(
     if (!showEditDiensleisterDialog.value) {
       initDataStructureForInputValidation();
       dienstleisterToEdit.value =
-        DefaultObjectCreator.createDefaulDienstleisterDTO();
+        DefaultObjectCreator.createDefaultDienstleisterDto();
     }
   },
   { immediate: true }
@@ -513,7 +513,7 @@ function closeEditDienstleisterDialog() {
   showEditDiensleisterDialog.value = false;
   editDienstleisterIndex.value = -1;
   dienstleisterToEdit.value =
-    DefaultObjectCreator.createDefaulDienstleisterDTO();
+    DefaultObjectCreator.createDefaultDienstleisterDto();
   resetEmailFields();
 }
 
@@ -613,7 +613,7 @@ function closeDeleteDienstleisterDialog() {
   showDeleteDienstleisterDialog.value = false;
   editDienstleisterIndex.value = -1;
   dienstleisterToEdit.value =
-    DefaultObjectCreator.createDefaulDienstleisterDTO();
+    DefaultObjectCreator.createDefaultDienstleisterDto();
   resetEmailFields();
 }
 
@@ -733,7 +733,7 @@ function saveEditMailDialog() {
 function closeEditMailDialog() {
   showEditMailDialog.value = false;
   editMailIndex.value = -1;
-  editEmailaddress.value = DefaultObjectCreator.createDefaultEmailaddressDTO();
+  editEmailaddress.value = DefaultObjectCreator.createDefaultEmailAddressDto();
 }
 
 // Löschen
@@ -777,7 +777,7 @@ function deleteMailConfirm() {
 function closeMailDelete() {
   showDeleteMailDialog.value = false;
   editMailIndex.value = -1;
-  editEmailaddress.value = DefaultObjectCreator.createDefaultEmailaddressDTO();
+  editEmailaddress.value = DefaultObjectCreator.createDefaultEmailAddressDto();
 }
 
 /**
