@@ -44,6 +44,8 @@ export default class HochrechnungsfaktorService {
     return handleOpenApiError(
       this.API.saveHochrechnungsfaktor({
         hochrechnungsfaktorDto: {
+          id: data.id,
+          entityVersion: data.entityVersion,
           matrix: data.matrix,
           kfz: data.kfz,
           sv: data.sv,

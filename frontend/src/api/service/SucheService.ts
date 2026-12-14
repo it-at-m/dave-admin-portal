@@ -33,7 +33,7 @@ export default class SucheService {
     searchAndFilterOptions: SearchAndFilterOptionsDto
   ): Promise<Array<ErhebungsstelleKarteDto>> {
     return handleOpenApiError(
-      this.API.searchErhebungsstelleForMap({
+      this.API.searchErhebungsstelleForKarte({
         query,
         searchAndFilterOptionsDto: searchAndFilterOptions,
       }).then((response) => Array.from(response)),

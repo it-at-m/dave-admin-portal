@@ -190,9 +190,16 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
     if (requestParameters["options"] != null) {
       formParams.append(
         "options",
-        new Blob([JSON.stringify(stringToJSON(requestParameters["options"]))], {
-          type: "application/json",
-        })
+        new Blob(
+          [
+            JSON.stringify(
+              MessstelleAuswertungOptionsDTOToJSON(requestParameters["options"])
+            ),
+          ],
+          {
+            type: "application/json",
+          }
+        )
       );
     }
 
@@ -200,7 +207,11 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
       formParams.append(
         "auswertung",
         new Blob(
-          [JSON.stringify(stringToJSON(requestParameters["auswertung"]))],
+          [
+            JSON.stringify(
+              LadeZaehldatenSteplineDTOToJSON(requestParameters["auswertung"])
+            ),
+          ],
           { type: "application/json" }
         )
       );
