@@ -12,6 +12,28 @@
  * Do not edit the class manually.
  */
 
+import type { LadeBelastungsplanDTO } from "./LadeBelastungsplanDTO";
+import type { LadeBelastungsplanFjsDTO } from "./LadeBelastungsplanFjsDTO";
+import type { LadeBelastungsplanQjsDTO } from "./LadeBelastungsplanQjsDTO";
+import type { LadeBelastungsplanQuDTO } from "./LadeBelastungsplanQuDTO";
+
+import {
+  LadeBelastungsplanDTOFromJSONTyped,
+  LadeBelastungsplanDTOToJSON,
+} from "./LadeBelastungsplanDTO";
+import {
+  LadeBelastungsplanFjsDTOFromJSONTyped,
+  LadeBelastungsplanFjsDTOToJSON,
+} from "./LadeBelastungsplanFjsDTO";
+import {
+  LadeBelastungsplanQjsDTOFromJSONTyped,
+  LadeBelastungsplanQjsDTOToJSON,
+} from "./LadeBelastungsplanQjsDTO";
+import {
+  LadeBelastungsplanQuDTOFromJSONTyped,
+  LadeBelastungsplanQuDTOToJSON,
+} from "./LadeBelastungsplanQuDTO";
+
 /**
  * @type LadeProcessedZaehldatenBelastungsplanDTO
  *
@@ -93,6 +115,6 @@ export function LadeProcessedZaehldatenBelastungsplanDTOToJSONTyped(
         belastungsplanTyp: "QU",
       } as const);
     default:
-      return json;
+      return value;
   }
 }
