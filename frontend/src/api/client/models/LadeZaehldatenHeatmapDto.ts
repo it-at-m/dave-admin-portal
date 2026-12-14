@@ -55,13 +55,13 @@ export interface LadeZaehldatenHeatmapDto {
    * @type {Array<string>}
    * @memberof LadeZaehldatenHeatmapDto
    */
-  xaxisDataSecondChart?: Array<string>;
+  xaxisDataFirstChart: Array<string>;
   /**
    *
    * @type {Array<string>}
    * @memberof LadeZaehldatenHeatmapDto
    */
-  xaxisDataFirstChart: Array<string>;
+  xaxisDataSecondChart?: Array<string>;
 }
 
 /**
@@ -108,11 +108,11 @@ export function LadeZaehldatenHeatmapDtoFromJSONTyped(
       json["seriesEntriesSecondChart"] == null
         ? undefined
         : json["seriesEntriesSecondChart"],
+    xaxisDataFirstChart: json["xaxisDataFirstChart"],
     xaxisDataSecondChart:
       json["xaxisDataSecondChart"] == null
         ? undefined
         : json["xaxisDataSecondChart"],
-    xaxisDataFirstChart: json["xaxisDataFirstChart"],
   };
 }
 
@@ -136,7 +136,7 @@ export function LadeZaehldatenHeatmapDtoToJSONTyped(
     rangeMax: value["rangeMax"],
     seriesEntriesFirstChart: value["seriesEntriesFirstChart"],
     seriesEntriesSecondChart: value["seriesEntriesSecondChart"],
-    xaxisDataSecondChart: value["xaxisDataSecondChart"],
     xaxisDataFirstChart: value["xaxisDataFirstChart"],
+    xaxisDataSecondChart: value["xaxisDataSecondChart"],
   };
 }

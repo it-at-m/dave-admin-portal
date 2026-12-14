@@ -193,7 +193,7 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
         new Blob(
           [
             JSON.stringify(
-              MessstelleAuswertungOptionsDTOToJSON(requestParameters["options"])
+              MessstelleAuswertungOptionsDtoToJSON(requestParameters["options"])
             ),
           ],
           {
@@ -209,7 +209,7 @@ export class GeneratePdfControllerApi extends runtime.BaseAPI {
         new Blob(
           [
             JSON.stringify(
-              LadeZaehldatenSteplineDTOToJSON(requestParameters["auswertung"])
+              LadeZaehldatenStepLineDtoToJSON(requestParameters["auswertung"])
             ),
           ],
           { type: "application/json" }

@@ -63,13 +63,13 @@ export interface LadeZaehldatenStepLineDto {
    * @type {Array<string>}
    * @memberof LadeZaehldatenStepLineDto
    */
-  xaxisDataSecondChart?: Array<string>;
+  xaxisDataFirstChart: Array<string>;
   /**
    *
    * @type {Array<string>}
    * @memberof LadeZaehldatenStepLineDto
    */
-  xaxisDataFirstChart: Array<string>;
+  xaxisDataSecondChart?: Array<string>;
 }
 
 /**
@@ -121,11 +121,11 @@ export function LadeZaehldatenStepLineDtoFromJSONTyped(
         : (json["seriesEntriesSecondChart"] as Array<any>).map(
             LadeZaehldatenStepLineDtoSeriesEntriesFirstChartInnerFromJSON
           ),
+    xaxisDataFirstChart: json["xaxisDataFirstChart"],
     xaxisDataSecondChart:
       json["xaxisDataSecondChart"] == null
         ? undefined
         : json["xaxisDataSecondChart"],
-    xaxisDataFirstChart: json["xaxisDataFirstChart"],
   };
 }
 
@@ -156,7 +156,7 @@ export function LadeZaehldatenStepLineDtoToJSONTyped(
         : (value["seriesEntriesSecondChart"] as Array<any>).map(
             LadeZaehldatenStepLineDtoSeriesEntriesFirstChartInnerToJSON
           ),
-    xaxisDataSecondChart: value["xaxisDataSecondChart"],
     xaxisDataFirstChart: value["xaxisDataFirstChart"],
+    xaxisDataSecondChart: value["xaxisDataSecondChart"],
   };
 }
