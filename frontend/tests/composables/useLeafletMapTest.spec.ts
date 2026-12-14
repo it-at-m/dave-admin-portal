@@ -1,4 +1,4 @@
-import type { LayerDTO } from "@/api/client";
+import type { LayerDto } from "@/api/client";
 import type { UseLeafletMapOptions } from "@/composables/useLeafletMap";
 
 import L from "leaflet";
@@ -34,7 +34,7 @@ function createLayerMock() {
 
 describe("useLeafletMap", () => {
   const center = L.latLng(48.137227, 11.575517);
-  const baseLayers: LayerDTO[] = [
+  const baseLayers: LayerDto[] = [
     {
       baseUrl: "https://example.com/base/wms",
       layerName: "stadtplan",
@@ -48,7 +48,7 @@ describe("useLeafletMap", () => {
       attribution: "Luftbild-Quelle",
     },
   ];
-  const overlayLayers: LayerDTO[] = [
+  const overlayLayers: LayerDto[] = [
     {
       baseUrl: "https://example.com/overlay/wms",
       layerName: "stadtbezirke",
@@ -103,8 +103,8 @@ describe("useLeafletMap", () => {
   }
 
   function setLayers(
-    configuredBaseLayers: LayerDTO[] = baseLayers,
-    configuredOverlayLayers: LayerDTO[] = overlayLayers
+    configuredBaseLayers: LayerDto[] = baseLayers,
+    configuredOverlayLayers: LayerDto[] = overlayLayers
   ) {
     const configuration = DefaultObjectCreator.createDefaultConfigurationDTO();
     configuration.tenant.mapConfiguration.baseLayers = configuredBaseLayers;
@@ -329,13 +329,13 @@ describe("useLeafletMap", () => {
     initMap();
     finishInitialization();
     const previousLayers = [...layers];
-    const newBaseLayer: LayerDTO = {
+    const newBaseLayer: LayerDto = {
       baseUrl: "https://example.com/new-base/wms",
       layerName: "neuer-stadtplan",
       layerNameToDisplay: "Neuer Stadtplan",
       attribution: "Neue Stadtplan-Quelle",
     };
-    const newOverlayLayer: LayerDTO = {
+    const newOverlayLayer: LayerDto = {
       baseUrl: "https://example.com/new-overlay/wms",
       layerName: "neue-stadtbezirke",
       layerNameToDisplay: "Neue Stadtbezirke",
