@@ -12,15 +12,50 @@
  * Do not edit the class manually.
  */
 
+import type { Fahrzeugklasse } from "./Fahrzeugklasse";
+import type { TagesTyp } from "./TagesTyp";
 import type { Verkehrsart } from "./Verkehrsart";
+import type { Wetter } from "./Wetter";
+import type { Zaehlart } from "./Zaehlart";
+import type { Zaehldauer } from "./Zaehldauer";
 
 import { mapValues } from "../runtime";
+import {
+  FahrzeugklasseFromJSON,
+  FahrzeugklasseFromJSONTyped,
+  FahrzeugklasseToJSON,
+  FahrzeugklasseToJSONTyped,
+} from "./Fahrzeugklasse";
+import {
+  TagesTypFromJSON,
+  TagesTypFromJSONTyped,
+  TagesTypToJSON,
+  TagesTypToJSONTyped,
+} from "./TagesTyp";
 import {
   VerkehrsartFromJSON,
   VerkehrsartFromJSONTyped,
   VerkehrsartToJSON,
   VerkehrsartToJSONTyped,
 } from "./Verkehrsart";
+import {
+  WetterFromJSON,
+  WetterFromJSONTyped,
+  WetterToJSON,
+  WetterToJSONTyped,
+} from "./Wetter";
+import {
+  ZaehlartFromJSON,
+  ZaehlartFromJSONTyped,
+  ZaehlartToJSON,
+  ZaehlartToJSONTyped,
+} from "./Zaehlart";
+import {
+  ZaehldauerFromJSON,
+  ZaehldauerFromJSONTyped,
+  ZaehldauerToJSON,
+  ZaehldauerToJSONTyped,
+} from "./Zaehldauer";
 
 /**
  *
@@ -40,6 +75,84 @@ export interface SearchAndFilterOptionsDTO {
    * @memberof SearchAndFilterOptionsDTO
    */
   searchInZaehlstellen: boolean;
+  /**
+   *
+   * @type {boolean}
+   * @memberof SearchAndFilterOptionsDTO
+   */
+  kreisverkehr: boolean;
+  /**
+   *
+   * @type {boolean}
+   * @memberof SearchAndFilterOptionsDTO
+   */
+  sonderzaehlung: boolean;
+  /**
+   *
+   * @type {Array<Zaehlart>}
+   * @memberof SearchAndFilterOptionsDTO
+   */
+  zaehlarten?: Array<Zaehlart>;
+  /**
+   *
+   * @type {Array<Zaehldauer>}
+   * @memberof SearchAndFilterOptionsDTO
+   */
+  zaehldauern?: Array<Zaehldauer>;
+  /**
+   *
+   * @type {Array<number>}
+   * @memberof SearchAndFilterOptionsDTO
+   */
+  stadtbezirkNummern?: Array<number>;
+  /**
+   *
+   * @type {Date}
+   * @memberof SearchAndFilterOptionsDTO
+   */
+  zaehldatumVon?: Date;
+  /**
+   *
+   * @type {Date}
+   * @memberof SearchAndFilterOptionsDTO
+   */
+  zaehldatumBis?: Date;
+  /**
+   *
+   * @type {Array<string>}
+   * @memberof SearchAndFilterOptionsDTO
+   */
+  zaehlJahreszeiten?: Array<string>;
+  /**
+   *
+   * @type {Array<number>}
+   * @memberof SearchAndFilterOptionsDTO
+   */
+  zaehlMonate?: Array<number>;
+  /**
+   *
+   * @type {Array<TagesTyp>}
+   * @memberof SearchAndFilterOptionsDTO
+   */
+  tagesTypen?: Array<TagesTyp>;
+  /**
+   *
+   * @type {Array<Wetter>}
+   * @memberof SearchAndFilterOptionsDTO
+   */
+  wetter?: Array<Wetter>;
+  /**
+   *
+   * @type {Array<Verkehrsart>}
+   * @memberof SearchAndFilterOptionsDTO
+   */
+  verkehrsarten?: Array<Verkehrsart>;
+  /**
+   *
+   * @type {Array<Fahrzeugklasse>}
+   * @memberof SearchAndFilterOptionsDTO
+   */
+  fahrzeugklassen?: Array<Fahrzeugklasse>;
   /**
    *
    * @type {Array<Verkehrsart>}
@@ -63,6 +176,10 @@ export function instanceOfSearchAndFilterOptionsDTO(
     !("searchInZaehlstellen" in value) ||
     value["searchInZaehlstellen"] === undefined
   )
+    return false;
+  if (!("kreisverkehr" in value) || value["kreisverkehr"] === undefined)
+    return false;
+  if (!("sonderzaehlung" in value) || value["sonderzaehlung"] === undefined)
     return false;
   if (
     !("messstelleVerkehrsart" in value) ||
@@ -88,6 +205,47 @@ export function SearchAndFilterOptionsDTOFromJSONTyped(
   return {
     searchInMessstellen: json["searchInMessstellen"],
     searchInZaehlstellen: json["searchInZaehlstellen"],
+    kreisverkehr: json["kreisverkehr"],
+    sonderzaehlung: json["sonderzaehlung"],
+    zaehlarten:
+      json["zaehlarten"] == null
+        ? undefined
+        : (json["zaehlarten"] as Array<any>).map(ZaehlartFromJSON),
+    zaehldauern:
+      json["zaehldauern"] == null
+        ? undefined
+        : (json["zaehldauern"] as Array<any>).map(ZaehldauerFromJSON),
+    stadtbezirkNummern:
+      json["stadtbezirkNummern"] == null
+        ? undefined
+        : json["stadtbezirkNummern"],
+    zaehldatumVon:
+      json["zaehldatumVon"] == null
+        ? undefined
+        : new Date(json["zaehldatumVon"]),
+    zaehldatumBis:
+      json["zaehldatumBis"] == null
+        ? undefined
+        : new Date(json["zaehldatumBis"]),
+    zaehlJahreszeiten:
+      json["zaehlJahreszeiten"] == null ? undefined : json["zaehlJahreszeiten"],
+    zaehlMonate: json["zaehlMonate"] == null ? undefined : json["zaehlMonate"],
+    tagesTypen:
+      json["tagesTypen"] == null
+        ? undefined
+        : (json["tagesTypen"] as Array<any>).map(TagesTypFromJSON),
+    wetter:
+      json["wetter"] == null
+        ? undefined
+        : (json["wetter"] as Array<any>).map(WetterFromJSON),
+    verkehrsarten:
+      json["verkehrsarten"] == null
+        ? undefined
+        : (json["verkehrsarten"] as Array<any>).map(VerkehrsartFromJSON),
+    fahrzeugklassen:
+      json["fahrzeugklassen"] == null
+        ? undefined
+        : (json["fahrzeugklassen"] as Array<any>).map(FahrzeugklasseFromJSON),
     messstelleVerkehrsart: (json["messstelleVerkehrsart"] as Array<any>).map(
       VerkehrsartFromJSON
     ),
@@ -111,6 +269,43 @@ export function SearchAndFilterOptionsDTOToJSONTyped(
   return {
     searchInMessstellen: value["searchInMessstellen"],
     searchInZaehlstellen: value["searchInZaehlstellen"],
+    kreisverkehr: value["kreisverkehr"],
+    sonderzaehlung: value["sonderzaehlung"],
+    zaehlarten:
+      value["zaehlarten"] == null
+        ? undefined
+        : (value["zaehlarten"] as Array<any>).map(ZaehlartToJSON),
+    zaehldauern:
+      value["zaehldauern"] == null
+        ? undefined
+        : (value["zaehldauern"] as Array<any>).map(ZaehldauerToJSON),
+    stadtbezirkNummern: value["stadtbezirkNummern"],
+    zaehldatumVon:
+      value["zaehldatumVon"] == null
+        ? undefined
+        : value["zaehldatumVon"].toISOString().substring(0, 10),
+    zaehldatumBis:
+      value["zaehldatumBis"] == null
+        ? undefined
+        : value["zaehldatumBis"].toISOString().substring(0, 10),
+    zaehlJahreszeiten: value["zaehlJahreszeiten"],
+    zaehlMonate: value["zaehlMonate"],
+    tagesTypen:
+      value["tagesTypen"] == null
+        ? undefined
+        : (value["tagesTypen"] as Array<any>).map(TagesTypToJSON),
+    wetter:
+      value["wetter"] == null
+        ? undefined
+        : (value["wetter"] as Array<any>).map(WetterToJSON),
+    verkehrsarten:
+      value["verkehrsarten"] == null
+        ? undefined
+        : (value["verkehrsarten"] as Array<any>).map(VerkehrsartToJSON),
+    fahrzeugklassen:
+      value["fahrzeugklassen"] == null
+        ? undefined
+        : (value["fahrzeugklassen"] as Array<any>).map(FahrzeugklasseToJSON),
     messstelleVerkehrsart: (value["messstelleVerkehrsart"] as Array<any>).map(
       VerkehrsartToJSON
     ),

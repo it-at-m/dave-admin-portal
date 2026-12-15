@@ -115,6 +115,6 @@ export function LadeProcessedZaehldatenBelastungsplanDTOToJSONTyped(
         belastungsplanTyp: "QU",
       } as const);
     default:
-      return value;
+      return json;
   }
 }
