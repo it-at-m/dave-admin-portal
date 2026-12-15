@@ -11,7 +11,7 @@ import type Zaehlstelle from "@/types/zaehlstelle/Zaehlstelle";
 import type Verkehrsbeziehung from "@/types/zaehlung/Verkehrsbeziehung";
 import type Zaehlung from "@/types/zaehlung/Zaehlung";
 
-import { ZaehlstelleControllerApi } from "@/api/client";
+import { serializeDate, ZaehlstelleControllerApi } from "@/api/client";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
 import BaseUrlProvider from "@/api/util/BaseUrlProvider";
 import { handleOpenApiError } from "@/api/util/OpenApiErrorHandler";
@@ -220,7 +220,7 @@ export default class ZaehlstellenService {
   private static mapFromBearbeiteZaehlung(dto: BearbeiteZaehlungDTO): Zaehlung {
     return {
       ...this.mapToBaseEntity(dto.id),
-      datum: dto.datum?.toISOString().substring(0, 10) ?? "",
+      datum: dto.datum ? serializeDate(dto.datum) : "",
       punkt: dto.punkt ?? { lat: dto.lat, lon: dto.lng },
       projektNummer: dto.projektNummer ?? "",
       projektName: dto.projektName ?? "",
