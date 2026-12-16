@@ -11,7 +11,7 @@ import type Zaehlstelle from "@/types/zaehlstelle/Zaehlstelle";
 import type Verkehrsbeziehung from "@/types/zaehlung/Verkehrsbeziehung";
 import type Zaehlung from "@/types/zaehlung/Zaehlung";
 
-import { ZaehlstelleControllerApi } from "@/api/client";
+import { serializeDate, ZaehlstelleControllerApi } from "@/api/client";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
 import BaseUrlProvider from "@/api/util/BaseUrlProvider";
 import { handleOpenApiError } from "@/api/util/OpenApiErrorHandler";
@@ -68,7 +68,6 @@ export default class ZaehlstellenService {
       id: obj.id,
       nummer: obj.nummer,
       stadtbezirkNummer: obj.stadtbezirkNummer,
-      stadtbezirk: obj.stadtbezirk,
       punkt: obj.punkt,
       lat: obj.lat,
       lng: obj.lng,
@@ -178,8 +177,6 @@ export default class ZaehlstellenService {
       ...this.mapToBaseEntity(dto.id),
       nummer: dto.nummer ?? "",
       name: "",
-      stadtbezirk: "",
-      stadtbezirkNummer: 0,
       punkt: { lat: dto.lat, lon: dto.lng },
       lat: dto.lat ?? 0,
       lng: dto.lng ?? 0,
@@ -207,9 +204,8 @@ export default class ZaehlstellenService {
       ...this.mapToBaseEntity(dto.id),
       nummer: dto.nummer ?? "",
       name: "",
-      stadtbezirk: dto.stadtbezirk ?? "",
       stadtbezirkNummer: dto.stadtbezirkNummer,
-      punkt: dto.punkt,
+      punkt: dto.punkt ?? {},
       lat: dto.lat,
       lng: dto.lng,
       customSuchwoerter: dto.customSuchwoerter ?? [],
@@ -224,7 +220,7 @@ export default class ZaehlstellenService {
   private static mapFromBearbeiteZaehlung(dto: BearbeiteZaehlungDTO): Zaehlung {
     return {
       ...this.mapToBaseEntity(dto.id),
-      datum: dto.datum?.toISOString().substring(0, 10) ?? "",
+      datum: dto.datum ? serializeDate(dto.datum) : "",
       punkt: dto.punkt ?? { lat: dto.lat, lon: dto.lng },
       projektNummer: dto.projektNummer ?? "",
       projektName: dto.projektName ?? "",
