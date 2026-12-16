@@ -8,7 +8,7 @@ import type {
 import type OpenZaehlung from "@/types/zaehlung/OpenZaehlung";
 import type Zaehlung from "@/types/zaehlung/Zaehlung";
 
-import { ZaehlungControllerApi } from "@/api/client";
+import { serializeDate, ZaehlungControllerApi } from "@/api/client";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
 import BaseUrlProvider from "@/api/util/BaseUrlProvider";
 import { handleOpenApiError } from "@/api/util/OpenApiErrorHandler";
@@ -84,8 +84,8 @@ export default class ZaehlungService {
       createdTime: "",
       zaehlstellenNummer: dto.zaehlstellenNummer ?? "",
       zaehlstellenId: dto.zaehlstellenId ?? "",
-      stadtbezirk: dto.stadtbezirk ?? "",
-      datum: dto.datum?.toISOString().substring(0, 10) ?? "",
+      stadtbezirkNummer: dto.stadtbezirkNummer,
+      datum: dto.datum ? serializeDate(dto.datum) : "",
       zaehlart: dto.zaehlart as OpenZaehlung["zaehlart"],
       projektNummer: dto.projektNummer ?? "",
       projektName: dto.projektName ?? "",
