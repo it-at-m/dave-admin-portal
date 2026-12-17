@@ -47,11 +47,11 @@
 </template>
 
 <script lang="ts" setup>
-import type { SearchAndFilterOptionsDTO } from "@/api/client";
+import type { SearchAndFilterOptionsDto } from "@/api/client";
 
 import PanelHeader from "@/components/common/PanelHeader.vue";
 
-const searchAndFilterOptions = defineModel<SearchAndFilterOptionsDTO>({
+const searchAndFilterOptions = defineModel<SearchAndFilterOptionsDto>({
   required: true,
 });
 </script>

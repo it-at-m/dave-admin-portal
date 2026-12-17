@@ -80,7 +80,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ResetAuffaelligkeitenDTO } from "@/api/client";
+import type { ResetAuffaelligkeitenDto } from "@/api/client";
 
 import { cloneDeep, head, isEmpty, isNil, last, toArray } from "lodash";
 import moment from "moment";
@@ -193,6 +193,6 @@ function createResetAuffaelligkeitenDTO(datesToReset: Array<Date>) {
   return {
     startDateToReset: startDate ? startDate : dateYesterday.value,
     endDateToReset: endDate ? endDate : dateYesterday.value,
-  } as ResetAuffaelligkeitenDTO;
+  } as ResetAuffaelligkeitenDto;
 }
 </script>

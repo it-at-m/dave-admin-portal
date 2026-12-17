@@ -168,7 +168,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ChatMessageDTO } from "@/api/client";
+import type { ChatMessageDto } from "@/api/client";
 import type Zaehlung from "@/types/zaehlung/Zaehlung";
 
 import { isEmpty, isNil } from "lodash";
@@ -196,7 +196,7 @@ const emits = defineEmits<{
 const DIENSTLEISTER_ID = 1;
 const MOBILITAETSREFERAT_ID = 2;
 
-const items = ref<Array<ChatMessageDTO>>([]);
+const items = ref<Array<ChatMessageDto>>([]);
 const message = ref("");
 const snackbarStore = useSnackbarStore();
 const dateUtils = useDateUtils();
@@ -216,12 +216,12 @@ const dialogtitle = computed(() => {
   return `${zaehlung.value.projektName} - ${dateUtils.getShortVersionOfDate(zaehlung.value.datum)}`;
 });
 
-function getTitle(item: ChatMessageDTO) {
+function getTitle(item: ChatMessageDto) {
   return item.participantId === DIENSTLEISTER_ID
     ? "Dienstleister"
     : "Mobilitätsreferat";
 }
-function getMessageTime(item: ChatMessageDTO) {
+function getMessageTime(item: ChatMessageDto) {
   return dateUtils.getShortVersionOfDateWithTime(item.timestamp || "");
 }
 
@@ -251,7 +251,7 @@ function sendMessage() {
     // Keine Nachricht senden, wenn kein Text eingegeben wurde
     return;
   }
-  const messageDTO: ChatMessageDTO = {} as ChatMessageDTO;
+  const messageDTO: ChatMessageDto = {} as ChatMessageDto;
   //Timestamp wird erst im Backend gesetzt (Zeitverzug ist unbedeutend)
   messageDTO.content = message.value;
   messageDTO.zaehlungId = zaehlung.value.id;

@@ -1,7 +1,7 @@
 import type {
-  ErhebungsstelleKarteDTO,
-  SearchAndFilterOptionsDTO,
-  SucheComplexSuggestsDTO,
+  ErhebungsstelleKarteDto,
+  SearchAndFilterOptionsDto,
+  SucheComplexSuggestsDto,
 } from "@/api/client";
 
 import { SucheControllerApi } from "@/api/client";
@@ -17,12 +17,12 @@ export default class SucheService {
 
   static getSuggestions(
     query: string,
-    searchAndFilterOptions: SearchAndFilterOptionsDTO
-  ): Promise<SucheComplexSuggestsDTO> {
+    searchAndFilterOptions: SearchAndFilterOptionsDto
+  ): Promise<SucheComplexSuggestsDto> {
     return handleOpenApiError(
       this.API.suggest({
         query,
-        searchAndFilterOptionsDTO: searchAndFilterOptions,
+        searchAndFilterOptionsDto: searchAndFilterOptions,
       }).then((response) => response),
       "Beim Lesen der Vorschläge ist ein Fehler aufgetreten."
     );
@@ -30,12 +30,12 @@ export default class SucheService {
 
   static searchErhebungsstelle(
     query: string,
-    searchAndFilterOptions: SearchAndFilterOptionsDTO
-  ): Promise<Array<ErhebungsstelleKarteDTO>> {
+    searchAndFilterOptions: SearchAndFilterOptionsDto
+  ): Promise<Array<ErhebungsstelleKarteDto>> {
     return handleOpenApiError(
       this.API.searchErhebungsstelleForKarte({
         query,
-        searchAndFilterOptionsDTO: searchAndFilterOptions,
+        searchAndFilterOptionsDto: searchAndFilterOptions,
       }).then((response) => Array.from(response)),
       "Beim Suchen von Zähl-/Messstellen ist ein Fehler aufgetreten."
     );

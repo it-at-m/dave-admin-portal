@@ -1,4 +1,4 @@
-import type { EmailAddressDTO } from "@/api/client";
+import type { EmailAddressDto } from "@/api/client";
 
 import { EmailAddressControllerApi } from "@/api/client";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
@@ -11,32 +11,32 @@ export default class EmailAddressService {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  static save(data: EmailAddressDTO): Promise<EmailAddressDTO> {
+  static save(data: EmailAddressDto): Promise<EmailAddressDto> {
     return handleOpenApiError(
-      this.API.saveEmailAddress({ emailAddressDTO: data }).then(
+      this.API.saveEmailAddress({ emailAddressDto: data }).then(
         (response) => response
       ),
       "Beim Speichern der Email-Adresse ist ein Fehler aufgetreten. Bitte Daten kontrollieren."
     );
   }
 
-  static update(data: EmailAddressDTO): Promise<EmailAddressDTO> {
+  static update(data: EmailAddressDto): Promise<EmailAddressDto> {
     return handleOpenApiError(
-      this.API.saveEmailAddress({ emailAddressDTO: data }).then(
+      this.API.saveEmailAddress({ emailAddressDto: data }).then(
         (response) => response
       ),
       "Beim Aktualiseren der Email-Adresse ist ein Fehler aufgetreten. Bitte Daten kontrollieren."
     );
   }
 
-  static getEmailAddresses(): Promise<Array<EmailAddressDTO>> {
+  static getEmailAddresses(): Promise<Array<EmailAddressDto>> {
     return handleOpenApiError(
       this.API.getEmailAddresses().then((response) => response),
       "Beim Laden der Email-Adressen ist ein Fehler aufgetreten."
     );
   }
 
-  static delete(data: EmailAddressDTO): Promise<void> {
+  static delete(data: EmailAddressDto): Promise<void> {
     if (!data.id) {
       throw new Error("Adresse mit leerer ID kann nicht gelöscht werden.");
     }

@@ -46,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import type { InfoMessageDTO } from "@/api/client";
+import type { InfoMessageDto } from "@/api/client";
 
 import { computed } from "vue";
 
@@ -58,14 +58,14 @@ interface Props {
 }
 const props = defineProps<Props>();
 
-const inactiveInfoMessages = defineModel<Array<InfoMessageDTO>>({
+const inactiveInfoMessages = defineModel<Array<InfoMessageDto>>({
   required: true,
 });
 
 const dateUtils = useDateUtils();
 const daveUtils = useDaveUtils();
 
-function infoMessageToDateArray(infoMessage: InfoMessageDTO): Array<string> {
+function infoMessageToDateArray(infoMessage: InfoMessageDto): Array<string> {
   const dates: Array<string> = [];
   if (infoMessage.gueltigVon) {
     dates.push(dateUtils.getShortVersionOfDate(infoMessage.gueltigVon));
@@ -76,7 +76,7 @@ function infoMessageToDateArray(infoMessage: InfoMessageDTO): Array<string> {
   return dates;
 }
 
-function computedDateFormattedForList(infoMessage: InfoMessageDTO): string {
+function computedDateFormattedForList(infoMessage: InfoMessageDto): string {
   const dates: Array<string> = infoMessageToDateArray(infoMessage);
   return createComputedDateFormatted(dates);
 }

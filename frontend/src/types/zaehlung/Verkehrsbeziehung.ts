@@ -1,4 +1,4 @@
-import type { Himmelsrichtung, HochrechnungsfaktorDTO } from "@/api/client";
+import type { Himmelsrichtung, HochrechnungsfaktorDto } from "@/api/client";
 import type BaseEntity from "@/types/common/BaseEntity";
 
 export default interface Verkehrsbeziehung extends BaseEntity {
@@ -14,7 +14,7 @@ export default interface Verkehrsbeziehung extends BaseEntity {
 
   strassenseite: Himmelsrichtung;
 
-  hochrechnungsfaktor: HochrechnungsfaktorDTO;
+  hochrechnungsfaktor: HochrechnungsfaktorDto;
 
   // nur im Frontend
   active: boolean;

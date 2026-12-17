@@ -184,7 +184,7 @@
 </template>
 
 <script setup lang="ts">
-import type { HochrechnungsfaktorDTO, PkwEinheitDTO } from "@/api/client";
+import type { HochrechnungsfaktorDto, PkwEinheitDto } from "@/api/client";
 import type Zaehlung from "@/types/zaehlung/Zaehlung";
 import type ZaehlungCardObject from "@/types/zaehlung/ZaehlungCardObject";
 
@@ -255,7 +255,7 @@ const contentHeight = computed(() => {
 
 function loadHochrechnungsfaktoren() {
   HochrechnungsfaktorService.getAllHochrechnungsfaktoren()
-    .then((faktoren: Array<HochrechnungsfaktorDTO>) => {
+    .then((faktoren: Array<HochrechnungsfaktorDto>) => {
       hochrechnungsfaktorStore.setHochrechnungsfaktoren(cloneDeep(faktoren));
     })
     .catch((error) => snackbarStore.showApiError(error));
@@ -263,7 +263,7 @@ function loadHochrechnungsfaktoren() {
 
 function loadPkwEinheiten() {
   PkwEinheitenService.getPkweinheiten()
-    .then((latest: PkwEinheitDTO) => {
+    .then((latest: PkwEinheitDto) => {
       pkweinheitStore.setPkwEinheit(cloneDeep(latest));
     })
     .catch((error) => snackbarStore.showApiError(error));

@@ -1,4 +1,4 @@
-import type { HochrechnungsfaktorDTO } from "@/api/client";
+import type { HochrechnungsfaktorDto } from "@/api/client";
 
 import { HochrechnungsfaktorControllerApi } from "@/api/client";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
@@ -11,7 +11,7 @@ export default class HochrechnungsfaktorService {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  static getAllHochrechnungsfaktoren(): Promise<Array<HochrechnungsfaktorDTO>> {
+  static getAllHochrechnungsfaktoren(): Promise<Array<HochrechnungsfaktorDto>> {
     return handleOpenApiError(
       this.API.getAllHochrechnungsfaktoren().then((response) =>
         response.map(this.mapToHochrechnungsfaktor)
@@ -21,11 +21,11 @@ export default class HochrechnungsfaktorService {
   }
 
   static postHochrechnungsfaktor(
-    data: HochrechnungsfaktorDTO
-  ): Promise<HochrechnungsfaktorDTO> {
+    data: HochrechnungsfaktorDto
+  ): Promise<HochrechnungsfaktorDto> {
     return handleOpenApiError(
       this.API.saveHochrechnungsfaktor({
-        hochrechnungsfaktorDTO: {
+        hochrechnungsfaktorDto: {
           matrix: data.matrix,
           kfz: data.kfz,
           sv: data.sv,
@@ -39,11 +39,11 @@ export default class HochrechnungsfaktorService {
   }
 
   static putHochrechnungsfaktor(
-    data: HochrechnungsfaktorDTO
-  ): Promise<HochrechnungsfaktorDTO> {
+    data: HochrechnungsfaktorDto
+  ): Promise<HochrechnungsfaktorDto> {
     return handleOpenApiError(
       this.API.saveHochrechnungsfaktor({
-        hochrechnungsfaktorDTO: {
+        hochrechnungsfaktorDto: {
           id: data.id,
           entityVersion: data.entityVersion,
           matrix: data.matrix,
@@ -59,7 +59,7 @@ export default class HochrechnungsfaktorService {
   }
 
   static deleteHochrechnungsfaktor(
-    data: HochrechnungsfaktorDTO
+    data: HochrechnungsfaktorDto
   ): Promise<void> {
     if (!data.id) {
       throw new Error(
@@ -75,8 +75,8 @@ export default class HochrechnungsfaktorService {
   }
 
   private static mapToHochrechnungsfaktor(
-    dto: HochrechnungsfaktorDTO
-  ): HochrechnungsfaktorDTO {
+    dto: HochrechnungsfaktorDto
+  ): HochrechnungsfaktorDto {
     return {
       id: dto.id ?? "",
       entityVersion: dto.entityVersion ?? 0,
