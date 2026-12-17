@@ -10730,9 +10730,11 @@
       },
       "SearchAndFilterOptionsDTO": {
         "required": [
+          "kreisverkehr",
           "messstelleVerkehrsart",
           "searchInMessstellen",
-          "searchInZaehlstellen"
+          "searchInZaehlstellen",
+          "sonderzaehlung"
         ],
         "type": "object",
         "properties": {
@@ -10741,6 +10743,46 @@
           },
           "searchInZaehlstellen": {
             "type": "boolean"
+          },
+          "kreisverkehr": { "type": "boolean" },
+          "sonderzaehlung": { "type": "boolean" },
+          "zaehlarten": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Zaehlart" }
+          },
+          "zaehldauern": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Zaehldauer" }
+          },
+          "stadtbezirkNummern": {
+            "type": "array",
+            "items": { "type": "integer", "format": "int32" }
+          },
+          "zaehldatumVon": { "type": "string", "format": "date" },
+          "zaehldatumBis": { "type": "string", "format": "date" },
+          "zaehlJahreszeiten": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "zaehlMonate": {
+            "type": "array",
+            "items": { "type": "integer", "format": "int32" }
+          },
+          "tagesTypen": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/TagesTyp" }
+          },
+          "wetter": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Wetter" }
+          },
+          "verkehrsarten": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Verkehrsart" }
+          },
+          "fahrzeugklassen": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Fahrzeugklasse" }
           },
           "messstelleVerkehrsart": {
             "type": "array",
