@@ -33,7 +33,7 @@ import zaehldauer16h from "@/components/icons/ZaehldauerIcons/Zaehldauer16hIcon.
 import zaehldauer24h from "@/components/icons/ZaehldauerIcons/Zaehldauer24hIcon.vue";
 import zaehldauerSoZ from "@/components/icons/ZaehldauerIcons/ZaehldauerSoZIcon.vue";
 // SearchAndFilter
-import searchAndFilter from "@/components/search/filter/SearchAndFilterIcon.vue";
+import searchAndFilter from "@/components/search/SearchAndFilterIcon.vue";
 
 const theme = {
   themes: {

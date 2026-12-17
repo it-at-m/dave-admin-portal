@@ -107,6 +107,8 @@ export default class DefaultObjectCreator {
     return {
       searchInMessstellen: true,
       searchInZaehlstellen: true,
+      kreisverkehr: false,
+      sonderzaehlung: false,
       messstelleVerkehrsart: [
         Verkehrsart.Kfz,
         Verkehrsart.Rad,
