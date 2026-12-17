@@ -29,7 +29,7 @@
           cols="4"
           class="d-flex align-center justify-center"
         >
-          <search-input-field />
+          <search-and-filter-dialog />
         </v-col>
         <v-spacer />
         <v-col
@@ -105,7 +105,7 @@ import VersionInfoService from "@/api/service/VersionInfoService";
 import BaseUrlProvider from "@/api/util/BaseUrlProvider";
 import UnreadMessages from "@/components/app/UnreadMessages.vue";
 import TheSnackbar from "@/components/common/TheSnackbar.vue";
-import SearchInputField from "@/components/search/SearchInputField.vue";
+import SearchAndFilterDialog from "@/components/search/SearchAndFilterDialog.vue";
 import { useConfigurationStore } from "@/store/ConfigurationStore";
 import { useMapOptionsStore } from "@/store/MapOptionsStore";
 import { useSearchStore } from "@/store/SearchStore";
