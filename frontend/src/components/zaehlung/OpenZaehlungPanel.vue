@@ -62,6 +62,7 @@ const dateUtils = useDateUtils();
 const stadtbezirkStore = useStadtbezirkStore();
 
 function getItemTitle(zaehlung: OpenZaehlung) {
+  console.log("getItemTitle")
   let title = `Zählung vom ${dateUtils.getShortVersionOfDate(zaehlung.datum)} an Zählstelle ${zaehlung.zaehlstellenNummer}`;
   const stadtbezirkName = stadtbezirkStore.getStadtbezirkName(
     zaehlung.stadtbezirkNummer

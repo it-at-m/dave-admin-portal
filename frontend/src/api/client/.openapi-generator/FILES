@@ -94,6 +94,7 @@ models/CollectionModelEntityModelZaehlstelleEntity.ts
 models/CollectionModelEntityModelZeitintervall.ts
 models/CollectionModelObject.ts
 models/CollectionModelObjectEmbedded.ts
+models/Completion.ts
 models/ConfigurationDTO.ts
 models/CsvDTO.ts
 models/CustomSuggestRequestBody.ts

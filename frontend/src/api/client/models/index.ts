@@ -35,6 +35,7 @@ export * from "./CollectionModelEntityModelZaehlstelleEntity";
 export * from "./CollectionModelEntityModelZeitintervall";
 export * from "./CollectionModelObject";
 export * from "./CollectionModelObjectEmbedded";
+export * from "./Completion";
 export * from "./ConfigurationDTO";
 export * from "./CsvDTO";
 export * from "./CustomSuggestRequestBody";
