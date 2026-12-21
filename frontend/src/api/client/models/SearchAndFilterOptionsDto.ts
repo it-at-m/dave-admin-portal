@@ -66,9 +66,9 @@ import {
 /**
  *
  * @export
- * @interface SearchAndFilterOptionsDto
+ * @interface SearchAndFilterOptionsDTO
  */
-export interface SearchAndFilterOptionsDto {
+export interface SearchAndFilterOptionsDTO {
   /**
    *
    */
@@ -136,11 +136,11 @@ export interface SearchAndFilterOptionsDto {
 }
 
 /**
- * Check if a given object implements the SearchAndFilterOptionsDto interface.
+ * Check if a given object implements the SearchAndFilterOptionsDTO interface.
  */
-export function instanceOfSearchAndFilterOptionsDto(
+export function instanceOfSearchAndFilterOptionsDTO(
   value: object
-): value is SearchAndFilterOptionsDto {
+): value is SearchAndFilterOptionsDTO {
   if (
     !("searchInMessstellen" in value) ||
     value["searchInMessstellen"] === undefined
@@ -163,16 +163,16 @@ export function instanceOfSearchAndFilterOptionsDto(
   return true;
 }
 
-export function SearchAndFilterOptionsDtoFromJSON(
+export function SearchAndFilterOptionsDTOFromJSON(
   json: any
-): SearchAndFilterOptionsDto {
-  return SearchAndFilterOptionsDtoFromJSONTyped(json, false);
+): SearchAndFilterOptionsDTO {
+  return SearchAndFilterOptionsDTOFromJSONTyped(json, false);
 }
 
-export function SearchAndFilterOptionsDtoFromJSONTyped(
+export function SearchAndFilterOptionsDTOFromJSONTyped(
   json: any,
   ignoreDiscriminator: boolean
-): SearchAndFilterOptionsDto {
+): SearchAndFilterOptionsDTO {
   if (json == null) {
     return json;
   }
@@ -226,14 +226,14 @@ export function SearchAndFilterOptionsDtoFromJSONTyped(
   };
 }
 
-export function SearchAndFilterOptionsDtoToJSON(
+export function SearchAndFilterOptionsDTOToJSON(
   json: any
-): SearchAndFilterOptionsDto {
-  return SearchAndFilterOptionsDtoToJSONTyped(json, false);
+): SearchAndFilterOptionsDTO {
+  return SearchAndFilterOptionsDTOToJSONTyped(json, false);
 }
 
-export function SearchAndFilterOptionsDtoToJSONTyped(
-  value?: SearchAndFilterOptionsDto | null,
+export function SearchAndFilterOptionsDTOToJSONTyped(
+  value?: SearchAndFilterOptionsDTO | null,
   ignoreDiscriminator: boolean = false
 ): any {
   if (value == null) {

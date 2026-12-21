@@ -12,10 +12,10 @@
  * Do not edit the class manually.
  */
 
-import type { LadeBelastungsplanDto } from "./LadeBelastungsplanDto";
-import type { LadeBelastungsplanFjsDto } from "./LadeBelastungsplanFjsDto";
-import type { LadeBelastungsplanQjsDto } from "./LadeBelastungsplanQjsDto";
-import type { LadeBelastungsplanQuDto } from "./LadeBelastungsplanQuDto";
+import type { LadeBelastungsplanDTO } from "./LadeBelastungsplanDTO";
+import type { LadeBelastungsplanFjsDTO } from "./LadeBelastungsplanFjsDTO";
+import type { LadeBelastungsplanQjsDTO } from "./LadeBelastungsplanQjsDTO";
+import type { LadeBelastungsplanQuDTO } from "./LadeBelastungsplanQuDTO";
 
 import {
   parseDate,
@@ -24,75 +24,75 @@ import {
   serializeDateTime,
 } from "../runtime";
 import {
-  instanceOfLadeBelastungsplanDto,
-  LadeBelastungsplanDtoFromJSON,
-  LadeBelastungsplanDtoFromJSONTyped,
-  LadeBelastungsplanDtoToJSON,
-} from "./LadeBelastungsplanDto";
+  instanceOfLadeBelastungsplanDTO,
+  LadeBelastungsplanDTOFromJSON,
+  LadeBelastungsplanDTOFromJSONTyped,
+  LadeBelastungsplanDTOToJSON,
+} from "./LadeBelastungsplanDTO";
 import {
-  instanceOfLadeBelastungsplanFjsDto,
-  LadeBelastungsplanFjsDtoFromJSON,
-  LadeBelastungsplanFjsDtoFromJSONTyped,
-  LadeBelastungsplanFjsDtoToJSON,
-} from "./LadeBelastungsplanFjsDto";
+  instanceOfLadeBelastungsplanFjsDTO,
+  LadeBelastungsplanFjsDTOFromJSON,
+  LadeBelastungsplanFjsDTOFromJSONTyped,
+  LadeBelastungsplanFjsDTOToJSON,
+} from "./LadeBelastungsplanFjsDTO";
 import {
-  instanceOfLadeBelastungsplanQjsDto,
-  LadeBelastungsplanQjsDtoFromJSON,
-  LadeBelastungsplanQjsDtoFromJSONTyped,
-  LadeBelastungsplanQjsDtoToJSON,
-} from "./LadeBelastungsplanQjsDto";
+  instanceOfLadeBelastungsplanQjsDTO,
+  LadeBelastungsplanQjsDTOFromJSON,
+  LadeBelastungsplanQjsDTOFromJSONTyped,
+  LadeBelastungsplanQjsDTOToJSON,
+} from "./LadeBelastungsplanQjsDTO";
 import {
-  instanceOfLadeBelastungsplanQuDto,
-  LadeBelastungsplanQuDtoFromJSON,
-  LadeBelastungsplanQuDtoFromJSONTyped,
-  LadeBelastungsplanQuDtoToJSON,
-} from "./LadeBelastungsplanQuDto";
+  instanceOfLadeBelastungsplanQuDTO,
+  LadeBelastungsplanQuDTOFromJSON,
+  LadeBelastungsplanQuDTOFromJSONTyped,
+  LadeBelastungsplanQuDTOToJSON,
+} from "./LadeBelastungsplanQuDTO";
 
 /**
- * @type LadeProcessedZaehldatenBelastungsplanDto
+ * @type LadeProcessedZaehldatenBelastungsplanDTO
  *
  * @export
  */
-export type LadeProcessedZaehldatenBelastungsplanDto =
-  | ({ belastungsplanTyp: "DEFAULT" } & LadeBelastungsplanDto)
-  | ({ belastungsplanTyp: "FJS" } & LadeBelastungsplanFjsDto)
-  | ({ belastungsplanTyp: "QJS" } & LadeBelastungsplanQjsDto)
-  | ({ belastungsplanTyp: "QU" } & LadeBelastungsplanQuDto);
+export type LadeProcessedZaehldatenBelastungsplanDTO =
+  | ({ belastungsplanTyp: "DEFAULT" } & LadeBelastungsplanDTO)
+  | ({ belastungsplanTyp: "FJS" } & LadeBelastungsplanFjsDTO)
+  | ({ belastungsplanTyp: "QJS" } & LadeBelastungsplanQjsDTO)
+  | ({ belastungsplanTyp: "QU" } & LadeBelastungsplanQuDTO);
 
-export function LadeProcessedZaehldatenBelastungsplanDtoFromJSON(
+export function LadeProcessedZaehldatenBelastungsplanDTOFromJSON(
   json: any
-): LadeProcessedZaehldatenBelastungsplanDto {
-  return LadeProcessedZaehldatenBelastungsplanDtoFromJSONTyped(json, false);
+): LadeProcessedZaehldatenBelastungsplanDTO {
+  return LadeProcessedZaehldatenBelastungsplanDTOFromJSONTyped(json, false);
 }
 
-export function LadeProcessedZaehldatenBelastungsplanDtoFromJSONTyped(
+export function LadeProcessedZaehldatenBelastungsplanDTOFromJSONTyped(
   json: any,
   ignoreDiscriminator: boolean
-): LadeProcessedZaehldatenBelastungsplanDto {
+): LadeProcessedZaehldatenBelastungsplanDTO {
   if (json == null) {
     return json;
   }
   switch (json["belastungsplanTyp"]) {
     case "DEFAULT":
-      return Object.assign({}, LadeBelastungsplanDtoFromJSONTyped(json, true), {
+      return Object.assign({}, LadeBelastungsplanDTOFromJSONTyped(json, true), {
         belastungsplanTyp: "DEFAULT",
       } as const);
     case "FJS":
       return Object.assign(
         {},
-        LadeBelastungsplanFjsDtoFromJSONTyped(json, true),
+        LadeBelastungsplanFjsDTOFromJSONTyped(json, true),
         { belastungsplanTyp: "FJS" } as const
       );
     case "QJS":
       return Object.assign(
         {},
-        LadeBelastungsplanQjsDtoFromJSONTyped(json, true),
+        LadeBelastungsplanQjsDTOFromJSONTyped(json, true),
         { belastungsplanTyp: "QJS" } as const
       );
     case "QU":
       return Object.assign(
         {},
-        LadeBelastungsplanQuDtoFromJSONTyped(json, true),
+        LadeBelastungsplanQuDTOFromJSONTyped(json, true),
         { belastungsplanTyp: "QU" } as const
       );
     default:
@@ -100,12 +100,12 @@ export function LadeProcessedZaehldatenBelastungsplanDtoFromJSONTyped(
   }
 }
 
-export function LadeProcessedZaehldatenBelastungsplanDtoToJSON(json: any): any {
-  return LadeProcessedZaehldatenBelastungsplanDtoToJSONTyped(json, false);
+export function LadeProcessedZaehldatenBelastungsplanDTOToJSON(json: any): any {
+  return LadeProcessedZaehldatenBelastungsplanDTOToJSONTyped(json, false);
 }
 
-export function LadeProcessedZaehldatenBelastungsplanDtoToJSONTyped(
-  value?: LadeProcessedZaehldatenBelastungsplanDto | null,
+export function LadeProcessedZaehldatenBelastungsplanDTOToJSONTyped(
+  value?: LadeProcessedZaehldatenBelastungsplanDTO | null,
   ignoreDiscriminator: boolean = false
 ): any {
   if (value == null) {
@@ -113,19 +113,19 @@ export function LadeProcessedZaehldatenBelastungsplanDtoToJSONTyped(
   }
   switch (value["belastungsplanTyp"]) {
     case "DEFAULT":
-      return Object.assign({}, LadeBelastungsplanDtoToJSON(value), {
+      return Object.assign({}, LadeBelastungsplanDTOToJSON(value), {
         belastungsplanTyp: "DEFAULT",
       } as const);
     case "FJS":
-      return Object.assign({}, LadeBelastungsplanFjsDtoToJSON(value), {
+      return Object.assign({}, LadeBelastungsplanFjsDTOToJSON(value), {
         belastungsplanTyp: "FJS",
       } as const);
     case "QJS":
-      return Object.assign({}, LadeBelastungsplanQjsDtoToJSON(value), {
+      return Object.assign({}, LadeBelastungsplanQjsDTOToJSON(value), {
         belastungsplanTyp: "QJS",
       } as const);
     case "QU":
-      return Object.assign({}, LadeBelastungsplanQuDtoToJSON(value), {
+      return Object.assign({}, LadeBelastungsplanQuDTOToJSON(value), {
         belastungsplanTyp: "QU",
       } as const);
     default:
