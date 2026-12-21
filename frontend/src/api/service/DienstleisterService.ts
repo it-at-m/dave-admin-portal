@@ -1,4 +1,4 @@
-import type { DienstleisterDTO } from "@/api/client";
+import type { DienstleisterDto } from "@/api/client";
 
 import { DienstleisterControllerApi } from "@/api/client";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
@@ -11,39 +11,39 @@ export default class DienstleisterService {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  static save(data: DienstleisterDTO): Promise<DienstleisterDTO> {
+  static save(data: DienstleisterDto): Promise<DienstleisterDto> {
     return handleOpenApiError(
-      this.API.saveDienstleister({ dienstleisterDTO: data }).then(
+      this.API.saveDienstleister({ dienstleisterDto: data }).then(
         (response) => response
       ),
       "Beim Speichern des Dienstleisters ist ein Fehler aufgetreten. Bitte Daten kontrollieren."
     );
   }
 
-  static update(data: DienstleisterDTO): Promise<DienstleisterDTO> {
+  static update(data: DienstleisterDto): Promise<DienstleisterDto> {
     return handleOpenApiError(
-      this.API.saveDienstleister({ dienstleisterDTO: data }).then(
+      this.API.saveDienstleister({ dienstleisterDto: data }).then(
         (response) => response
       ),
       "Beim Aktualisieren des Dienstleisters ist ein Fehler aufgetreten. Bitte Daten kontrollieren."
     );
   }
 
-  static getAll(): Promise<DienstleisterDTO[]> {
+  static getAll(): Promise<DienstleisterDto[]> {
     return handleOpenApiError(
       this.API.getAllDienstleister().then((response) => response),
       "Beim Laden der Dienstleister ist ein Fehler aufgetreten."
     );
   }
 
-  static getAllActive(): Promise<DienstleisterDTO[]> {
+  static getAllActive(): Promise<DienstleisterDto[]> {
     return handleOpenApiError(
       this.API.getAllActiveDienstleister().then((response) => response),
       "Beim Laden der aktiven Dienstleister ist ein Fehler aufgetreten."
     );
   }
 
-  static delete(data: DienstleisterDTO): Promise<void> {
+  static delete(data: DienstleisterDto): Promise<void> {
     if (!data.id) {
       throw new Error(
         "Dienstleister mit leerer ID kann nicht gelöscht werden."

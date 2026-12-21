@@ -86,12 +86,12 @@
 
 <script setup lang="ts">
 import type {
-  SearchAndFilterOptionsDTO,
-  SucheComplexSuggestsDTO,
-  SucheMessstelleSuggestDTO,
-  SucheWordSuggestDTO,
-  SucheZaehlstelleSuggestDTO,
-  SucheZaehlungSuggestDTO,
+  SearchAndFilterOptionsDto,
+  SucheComplexSuggestsDto,
+  SucheMessstelleSuggestDto,
+  SucheWordSuggestDto,
+  SucheZaehlstelleSuggestDto,
+  SucheZaehlungSuggestDto,
 } from "@/api/client";
 
 import { cloneDeep, isEmpty, isEqual, isNil } from "lodash";
@@ -132,21 +132,21 @@ function suggest(query: string) {
   if (!isEmpty(query)) {
     lastSuggestQuery.value = query;
     SucheService.getSuggestions(query, searchStore.getSearchAndFilterOptions)
-      .then((response: SucheComplexSuggestsDTO) => {
+      .then((response: SucheComplexSuggestsDto) => {
         suggestions.value = [];
 
         suggestions.value.push(
           new Suggest(query, SUGGESTION_TYPE_SEARCH_TEXT, "", "", "")
         );
 
-        response.wordSuggests.forEach((word: SucheWordSuggestDTO) => {
+        response.wordSuggests.forEach((word: SucheWordSuggestDto) => {
           suggestions.value.push(
             new Suggest(word.text, SUGGESTION_TYPE_VORSCHLAG, "", "", "")
           );
         });
 
         response.zaehlungenSuggests.forEach(
-          (zaehlung: SucheZaehlungSuggestDTO) => {
+          (zaehlung: SucheZaehlungSuggestDto) => {
             suggestions.value.push(
               new Suggest(
                 zaehlung.text,
@@ -160,7 +160,7 @@ function suggest(query: string) {
         );
 
         response.zaehlstellenSuggests.forEach(
-          (zaehlstelle: SucheZaehlstelleSuggestDTO) => {
+          (zaehlstelle: SucheZaehlstelleSuggestDto) => {
             suggestions.value.push(
               new Suggest(
                 zaehlstelle.text,
@@ -174,7 +174,7 @@ function suggest(query: string) {
         );
 
         response.messstellenSuggests.forEach(
-          (messstelle: SucheMessstelleSuggestDTO) => {
+          (messstelle: SucheMessstelleSuggestDto) => {
             suggestions.value.push(
               new Suggest(
                 messstelle.text,
@@ -343,7 +343,7 @@ const searchAndFilterOptionsStore = computed({
   get() {
     return cloneDeep(searchStore.getSearchAndFilterOptions);
   },
-  set(payload: SearchAndFilterOptionsDTO) {
+  set(payload: SearchAndFilterOptionsDto) {
     searchStore.setSearchAndFilterOptions(cloneDeep(payload));
   },
 });

@@ -93,7 +93,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ConfigurationDTO, GebietseinheitenDTO } from "@/api/client";
+import type { ConfigurationDto, GebietseinheitenDto } from "@/api/client";
 
 import { computed, ref } from "vue";
 import { useRoute } from "vue-router";
@@ -158,12 +158,12 @@ function created() {
       backendVersion.value = "error";
     });
   ConfigurationService.getConfiguration().then(
-    (configuration: ConfigurationDTO) => {
+    (configuration: ConfigurationDto) => {
       configurationStore.setConfiguration(configuration);
     }
   );
   StadtbezirkService.getGebietseinheiten().then(
-    (gebietseinheiten: GebietseinheitenDTO) => {
+    (gebietseinheiten: GebietseinheitenDto) => {
       stadtbezirkStore.setGebietseinheiten(gebietseinheiten);
     }
   );

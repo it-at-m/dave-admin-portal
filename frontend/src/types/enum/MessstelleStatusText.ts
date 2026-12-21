@@ -1,9 +1,9 @@
-import { MessstelleKarteDTOStatusEnum } from "@/api/client";
+import { MessstelleKarteDtoStatusEnum } from "@/api/client";
 
 export const messstelleStatusText = new Map<string, string>([
-  [MessstelleKarteDTOStatusEnum.InPlanung, "In Planung"],
-  [MessstelleKarteDTOStatusEnum.InBestand, "In Bestand"],
-  [MessstelleKarteDTOStatusEnum.AusserBetrieb, "Außer Betrieb"],
-  [MessstelleKarteDTOStatusEnum.Abgebaut, "Abgebaut"],
-  [MessstelleKarteDTOStatusEnum.Unbekannt, "unbekannt"],
+  [MessstelleKarteDtoStatusEnum.InPlanung, "In Planung"],
+  [MessstelleKarteDtoStatusEnum.InBestand, "In Bestand"],
+  [MessstelleKarteDtoStatusEnum.AusserBetrieb, "Außer Betrieb"],
+  [MessstelleKarteDtoStatusEnum.Abgebaut, "Abgebaut"],
+  [MessstelleKarteDtoStatusEnum.Unbekannt, "unbekannt"],
 ]);

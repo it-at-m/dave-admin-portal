@@ -40,11 +40,11 @@
 </template>
 
 <script setup lang="ts">
-import type { MessstelleOverviewDTO } from "@/api/client";
+import type { MessstelleOverviewDto } from "@/api/client";
 
 import { computed, onMounted, ref } from "vue";
 
-import { MessstelleKarteDTOStatusEnum } from "@/api/client";
+import { MessstelleKarteDtoStatusEnum } from "@/api/client";
 import MessstelleService from "@/api/service/MessstelleService";
 import MessstelleOverviewPanel from "@/components/messstelle/MessstelleOverviewPanel.vue";
 import { useSnackbarStore } from "@/store/SnackbarStore";
@@ -53,9 +53,9 @@ const snackbarStore = useSnackbarStore();
 
 const hasMessstellen = ref(false);
 
-const geplanteMessstellen = ref<Array<MessstelleOverviewDTO>>([]);
-const neuUmgesetztMessstellen = ref<Array<MessstelleOverviewDTO>>([]);
-const nichtSichtbareMessstellen = ref<Array<MessstelleOverviewDTO>>([]);
+const geplanteMessstellen = ref<Array<MessstelleOverviewDto>>([]);
+const neuUmgesetztMessstellen = ref<Array<MessstelleOverviewDto>>([]);
+const nichtSichtbareMessstellen = ref<Array<MessstelleOverviewDto>>([]);
 
 const geplanteMessstellenHeader = computed(() => {
   return `Geplante Messstellen: ${geplanteMessstellen.value.length}`;
@@ -75,9 +75,9 @@ onMounted(() => {
 function loadOpenMessstellen(): void {
   hasMessstellen.value = false;
   MessstelleService.getAllMessstellenForOverview()
-    .then((messstellen: Array<MessstelleOverviewDTO>) => {
-      messstellen.forEach((messstelle: MessstelleOverviewDTO) => {
-        if (messstelle.status === MessstelleKarteDTOStatusEnum.InPlanung) {
+    .then((messstellen: Array<MessstelleOverviewDto>) => {
+      messstellen.forEach((messstelle: MessstelleOverviewDto) => {
+        if (messstelle.status === MessstelleKarteDtoStatusEnum.InPlanung) {
           geplanteMessstellen.value.push(messstelle);
         } else if (!messstelle.geprueft) {
           neuUmgesetztMessstellen.value.push(messstelle);
@@ -100,8 +100,8 @@ function sortDataArraysMessstelle(): void {
 }
 
 function sortByMstId(
-  toSort: Array<MessstelleOverviewDTO>
-): Array<MessstelleOverviewDTO> {
+  toSort: Array<MessstelleOverviewDto>
+): Array<MessstelleOverviewDto> {
   return toSort.sort((a, b) => (a.mstId > b.mstId ? 1 : -1));
 }
 

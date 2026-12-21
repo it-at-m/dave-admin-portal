@@ -61,7 +61,7 @@
 </template>
 
 <script setup lang="ts">
-import type { HochrechnungsfaktorDTO, Knotenarm } from "@/api/client";
+import type { HochrechnungsfaktorDto, Knotenarm } from "@/api/client";
 import type Verkehrsbeziehung from "@/types/zaehlung/Verkehrsbeziehung";
 import type Zaehlung from "@/types/zaehlung/Zaehlung";
 
@@ -128,7 +128,7 @@ const hochrechnungsfaktoreDropDown = computed(() => {
       .flatMap((value) => {
         return cloneDeep(value);
       });
-  const dropDown: Array<HochrechnungsfaktorDTO> = [...activeFactors];
+  const dropDown: Array<HochrechnungsfaktorDto> = [...activeFactors];
 
   // Falls in Verkehrsbeziehung gespeicherter HOFA nachträglich inaktiv gesetzt wurde,
   // wird dieser trotzdem dem Dropdown hinzugefügt.
@@ -147,8 +147,8 @@ const hochrechnungsfaktoreDropDown = computed(() => {
 });
 
 function containsHochrechnungsfaktor(
-  activeFaktors: Array<HochrechnungsfaktorDTO>,
-  faktor: HochrechnungsfaktorDTO
+  activeFaktors: Array<HochrechnungsfaktorDto>,
+  faktor: HochrechnungsfaktorDto
 ): boolean {
   let contains = false;
   activeFaktors.forEach((value) => {
@@ -221,7 +221,7 @@ function getType(vz: Verkehrsbeziehung): string {
  * @private
  */
 function calculatePossibleVerkehrsbeziehungen(): Array<Verkehrsbeziehung> {
-  const standardFaktor: HochrechnungsfaktorDTO =
+  const standardFaktor: HochrechnungsfaktorDto =
     hochrechnungsfaktorenStore.getStandardHochrechnungsfaktor;
   const allPossibleVerkehrsbeziehungen: Array<Verkehrsbeziehung> = [];
   zaehlung.value.knotenarme.forEach((arm: Knotenarm) => {
@@ -262,7 +262,7 @@ function calculatePossibleVerkehrsbeziehungen(): Array<Verkehrsbeziehung> {
   return allPossibleVerkehrsbeziehungen;
 }
 
-function getHochrechnungsfaktorAsText(hf: HochrechnungsfaktorDTO): string {
+function getHochrechnungsfaktorAsText(hf: HochrechnungsfaktorDto): string {
   return ObjectToTextTranslator.getHochrechnungsfaktorAsText(hf);
 }
 

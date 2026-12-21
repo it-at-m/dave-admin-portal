@@ -146,7 +146,7 @@
 </template>
 
 <script setup lang="ts">
-import type { EmailAddressDTO } from "@/api/client";
+import type { EmailAddressDto } from "@/api/client";
 
 import { cloneDeep, isEmpty, isNull } from "lodash";
 import { computed, onMounted, ref } from "vue";
@@ -173,7 +173,7 @@ const mailaddressesForDuplicateCheck = ref<Set<string>>(new Set<string>());
 const editEmailaddress = ref(
   DefaultObjectCreator.createDefaultEmailaddressDTO()
 );
-const emailaddresses = ref<Array<EmailAddressDTO>>([]);
+const emailaddresses = ref<Array<EmailAddressDto>>([]);
 
 onMounted(() => {
   loadMobilitaetsreferatEmailAddress();
@@ -182,7 +182,7 @@ onMounted(() => {
 /* Lädt die Email-Adresse vom Referat */
 function loadMobilitaetsreferatEmailAddress() {
   EmailAddressService.getEmailAddresses()
-    .then((result: Array<EmailAddressDTO>) => {
+    .then((result: Array<EmailAddressDto>) => {
       emailaddresses.value = [];
       mailaddressesForDuplicateCheck.value = new Set<string>();
       editEmailaddress.value =
@@ -204,7 +204,7 @@ function loadMobilitaetsreferatEmailAddress() {
  *
  * @param item das Item was gelöscht werden soll.
  */
-function deleteItem(item: EmailAddressDTO) {
+function deleteItem(item: EmailAddressDto) {
   editIndex.value = emailaddresses.value.indexOf(item);
   editEmailaddress.value = cloneDeep(item);
   showDeleteDialog.value = true;
@@ -247,7 +247,7 @@ function closeDelete() {
  * Öffnet den Dialog zum Ändern eines items.
  * @param item zum Ändern.
  */
-function editItem(item: EmailAddressDTO) {
+function editItem(item: EmailAddressDto) {
   editIndex.value = emailaddresses.value.indexOf(item);
   editEmailaddress.value = cloneDeep(item);
   mailaddressesForDuplicateCheck.value.delete(item.emailAddress);

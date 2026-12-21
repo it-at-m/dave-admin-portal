@@ -1,4 +1,4 @@
-import type { InfoMessageDTO } from "@/api/client";
+import type { InfoMessageDto } from "@/api/client";
 
 import { InfoMessageControllerApi } from "@/api/client";
 import createBackendApiConfiguration from "@/api/util/BackendApiConfiguration";
@@ -11,16 +11,16 @@ export default class InfoMessageService {
     createBackendApiConfiguration(this.ENDPOINT)
   );
 
-  static save(data: InfoMessageDTO): Promise<Array<InfoMessageDTO>> {
+  static save(data: InfoMessageDto): Promise<Array<InfoMessageDto>> {
     return handleOpenApiError(
-      this.API.saveInfoMessage({ infoMessageDTO: data }).then(
+      this.API.saveInfoMessage({ infoMessageDto: data }).then(
         (response) => response
       ),
       "Beim Speichern der Infonachricht ist ein Fehler aufgetreten. Bitte Daten kontrollieren."
     );
   }
 
-  static getAllInfoMessages(): Promise<Array<InfoMessageDTO>> {
+  static getAllInfoMessages(): Promise<Array<InfoMessageDto>> {
     return handleOpenApiError(
       this.API.getAllInfoMessages().then((response) => response),
       "Beim Laden der Infonachrichten ist ein Fehler aufgetreten."

@@ -111,7 +111,7 @@
 </template>
 
 <script setup lang="ts">
-import type { InfoMessageDTO } from "@/api/client";
+import type { InfoMessageDto } from "@/api/client";
 
 import { isEmpty, isNil } from "lodash";
 import { computed, ref, watch } from "vue";
@@ -135,7 +135,7 @@ const datepickerMenuModel = ref(false);
 const datepickerModelVon = ref<Date>();
 const datepickerModelBis = ref<Date>();
 
-const activeInfoMessage = defineModel<InfoMessageDTO>({
+const activeInfoMessage = defineModel<InfoMessageDto>({
   required: true,
 });
 

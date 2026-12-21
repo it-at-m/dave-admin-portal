@@ -48,7 +48,7 @@
 </template>
 
 <script setup lang="ts">
-import type { SearchAndFilterOptionsDTO } from "@/api/client";
+import type { SearchAndFilterOptionsDto } from "@/api/client";
 
 import { computed, ref } from "vue";
 import { useDisplay } from "vuetify";
@@ -68,7 +68,7 @@ const { xl } = useDisplay();
 const panels = ref<Array<number>>([0]);
 const emit = defineEmits<Emits>();
 
-const searchAndFilterOptions = defineModel<SearchAndFilterOptionsDTO>({
+const searchAndFilterOptions = defineModel<SearchAndFilterOptionsDto>({
   required: true,
 });
 
