@@ -5,10 +5,10 @@ import { createVuetify } from "vuetify";
 import * as components from "vuetify/components";
 import * as directives from "vuetify/directives";
 
+import { Zaehlart } from "@/api/client";
 import VerkehrsartForm from "@/components/zaehlung/form/VerkehrsartForm.vue";
 import { usePkweinheitStore } from "@/store/PkweinheitStore";
 import Fahrzeug from "@/types/enum/Fahrzeug";
-import Zaehlart from "@/types/enum/Zaehlart";
 
 const pinia = createPinia();
 
@@ -53,7 +53,7 @@ describe("VerkehrsartForm.vue - Funktionen", () => {
   }
 
   it("checkIfZaehlartOfZaehlungAllowsAllCategories gibt false zurück für restriktive Zählarten", () => {
-    const restricted = [Zaehlart.QJS, Zaehlart.QU, Zaehlart.FJS];
+    const restricted = [Zaehlart.Qjs, Zaehlart.Qu, Zaehlart.Fjs];
     restricted.forEach((z) => {
       const wrapper = createWrapper({ zaehlart: z, kategorien: [] });
       // Funktion ist auf vm verfügbar
@@ -126,10 +126,10 @@ describe("VerkehrsartForm.vue - Funktionen", () => {
   });
 
   it("selectOrDeselectAll wählt nur Rad und Fuss aus, wenn die Zählart Kategorien einschränkt", () => {
-    const wrapper = createWrapper({ zaehlart: Zaehlart.QJS, kategorien: [] });
+    const wrapper = createWrapper({ zaehlart: Zaehlart.Qjs, kategorien: [] });
     const vm: any = wrapper.vm;
 
-    vm.zaehlung.zaehlart = Zaehlart.QJS;
+    vm.zaehlung.zaehlart = Zaehlart.Qjs;
 
     vm.selectOrDeselectAll(); // simuliert das Klicken des 'Alles auswählen'-Buttons
 
@@ -199,7 +199,7 @@ describe("VerkehrsartForm.vue - Funktionen", () => {
 
     // Restriktive Zählart: choosableCategories.length = 2
     const wrapper2 = createWrapper({
-      zaehlart: Zaehlart.QJS,
+      zaehlart: Zaehlart.Qjs,
       kategorien: [Fahrzeug.RAD, Fahrzeug.FUSS],
     });
     const vm2: any = wrapper2.vm;

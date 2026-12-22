@@ -1,4 +1,10 @@
-import type { GeoPoint, Knotenarm, PkwEinheitDTO } from "@/api/client";
+import type {
+  GeoPoint,
+  Knotenarm,
+  PkwEinheitDTO,
+  Wetter,
+  Zaehlart,
+} from "@/api/client";
 import type BaseEntity from "@/types/common/BaseEntity";
 import type Fahrzeug from "@/types/enum/Fahrzeug";
 import type Laengsverkehr from "@/types/zaehlung/Laengsverkehr";
@@ -8,8 +14,6 @@ import type Verkehrsbeziehung from "@/types/zaehlung/Verkehrsbeziehung";
 import { Zaehldauer } from "@/api/client";
 import Quelle from "@/types/enum/Quelle";
 import Status from "@/types/enum/Status";
-import Wetter from "@/types/enum/Wetter";
-import Zaehlart from "@/types/enum/Zaehlart";
 
 export default interface Zaehlung extends BaseEntity {
   datum: string;

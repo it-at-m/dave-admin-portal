@@ -275,6 +275,7 @@ import { LatLng } from "leaflet";
 import { cloneDeep } from "lodash";
 import { computed, ref } from "vue";
 
+import { Wetter } from "@/api/client";
 import ZaehlungService from "@/api/service/ZaehlungService";
 import IconOptions from "@/components/icons/IconOptions";
 import QuelleIcon from "@/components/icons/QuelleIcon.vue";
@@ -287,7 +288,6 @@ import DeleteZaehlungDialog from "@/components/zaehlung/DeleteZaehlungDialog.vue
 import ZaehlungGeometrie from "@/components/zaehlung/ZaehlungGeometrie.vue";
 import { useSnackbarStore } from "@/store/SnackbarStore";
 import Status, { statusIcon } from "@/types/enum/Status";
-import Wetter from "@/types/enum/Wetter";
 import { useDateUtils } from "@/util/DateUtils";
 import KnotenarmComparator from "@/util/KnotenarmComparator";
 
@@ -500,7 +500,7 @@ function zaehlungKopieren() {
   zaehlungCopy.kommentar = "";
   zaehlungCopy.zaehlsituation = "";
   zaehlungCopy.zaehlsituationErweitert = "";
-  zaehlungCopy.wetter = Wetter.NO_INFORMATION;
+  zaehlungCopy.wetter = Wetter.NoInformation;
   zaehlungCopy.status = Status.CREATED;
   zaehlungCopy.dienstleisterkennung = "";
   zaehlungCopy.datum = new Date().toISOString().substring(0, 10);

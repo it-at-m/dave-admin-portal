@@ -212,10 +212,10 @@ import { LatLng } from "leaflet";
 import { isEmpty, isNil } from "lodash";
 import { computed, onMounted, ref, watch } from "vue";
 
+import { Zaehlart } from "@/api/client";
 import LocationMap from "@/components/map/LocationMap.vue";
 import ZaehlungGeometrie from "@/components/zaehlung/ZaehlungGeometrie.vue";
 import { useEventbus } from "@/store/Eventbus";
-import Zaehlart from "@/types/enum/Zaehlart";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 
 interface Props {
@@ -297,9 +297,9 @@ function deleteKnotenarm(nummer: number) {
   if (toDelete > -1) {
     zaehlung.value.knotenarme.splice(toDelete, 1);
   }
-  if (zaehlung.value.zaehlart === Zaehlart.FJS) {
+  if (zaehlung.value.zaehlart === Zaehlart.Fjs) {
     deleteAllLaengsverkehrBeziehungenByKnotenarmnummer(nummer);
-  } else if (zaehlung.value.zaehlart === Zaehlart.QU) {
+  } else if (zaehlung.value.zaehlart === Zaehlart.Qu) {
     deleteAllQuerungsverkehrBeziehungenByKnotenarmnummer(nummer);
   } else {
     deleteAllVerkehrsbeziehungenByKnotenarmnummer(nummer);

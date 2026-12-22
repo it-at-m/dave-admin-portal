@@ -2,7 +2,7 @@ import type { Knotenarm } from "@/api/client";
 
 import { describe, expect, it } from "vitest";
 
-import Zaehlart from "@/types/enum/Zaehlart";
+import { Zaehlart } from "@/api/client";
 import DefaultObjectCreator from "@/util/DefaultObjectCreator";
 import { useValidationUtils } from "@/util/ValidationUtils";
 
@@ -20,7 +20,7 @@ describe("ValidationUtils.ts", () => {
     expect(result).toStrictEqual(expected);
 
     // Fall QJS
-    zaehlung.zaehlart = Zaehlart.QJS;
+    zaehlung.zaehlart = Zaehlart.Qjs;
 
     const knotenarm1 = {} as Knotenarm;
     knotenarm1.nummer = 1;

@@ -1,7 +1,7 @@
+import type { Zaehlart } from "@/api/client";
 import type BaseEntity from "@/types/common/BaseEntity";
 
 import Status from "@/types/enum/Status";
-import Zaehlart from "@/types/enum/Zaehlart";
 
 export default interface OpenZaehlung extends BaseEntity {
   // ZaehlstellenInfos
