@@ -32,7 +32,7 @@
         v-if="isHochrechnungsfaktorEditable"
         v-model="item.hochrechnungsfaktor"
         variant="outlined"
-        :items="hochrechnungsfaktoreDropDown"
+        :items="hochrechnungsfaktorenDropDown"
         item-title="matrix"
         item-value="matrix"
         return-object
@@ -129,7 +129,7 @@ const isHochrechnungsfaktorEditable = computed(() => {
  * hinzugefügt, falls die den Status "inaktiv" haben.
  * Ansonsten würde dieser inaktive Hochrechnungsfaktoren nicht Eingabefeld angezeigt werden.
  */
-const hochrechnungsfaktoreDropDown = computed(() => {
+const hochrechnungsfaktorenDropDown = computed(() => {
   const activeFactors =
     hochrechnungsfaktorenStore.getHochrechnungsfaktorenWithDefaultAtFirstPosition
       .filter((value) => value.active)

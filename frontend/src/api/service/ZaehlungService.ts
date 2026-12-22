@@ -108,7 +108,7 @@ function mapToBearbeiteZaehlungDTO(obj: Zaehlung): BearbeiteZaehlungDTO {
     kreuzungsname: obj.kreuzungsname,
     sonderzaehlung: obj.sonderzaehlung,
     kreisverkehr: obj.kreisverkehr,
-    kategorien: obj.kategorien as BearbeiteZaehlungDTO["kategorien"],
+    kategorien: new Set(obj.kategorien),
     zaehlsituation: obj.zaehlsituation,
     zaehlsituationErweitert: obj.zaehlsituationErweitert,
     zaehlIntervall: obj.zaehlIntervall,
