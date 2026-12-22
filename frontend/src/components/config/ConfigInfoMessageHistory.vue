@@ -88,21 +88,8 @@ function createComputedDateFormatted(dates: Array<string>): string {
   if (dates.length === 1) {
     return `von: ${dates[0]}`;
   } else {
-    dates = sortDates(dates);
     return `von: ${dates[0]}, bis: ${dates[1]}`;
   }
-}
-
-// Wenn das zweite Datum vor dem ersten liegt, werden beide getauscht
-// 'von' muss vor 'bis' liegen
-function sortDates(dates: Array<string>): Array<string> {
-  let sortedDates: Array<string> = dates;
-  const date0: number = parseInt(sortedDates[0].replace(/-/g, ""));
-  const date1: number = parseInt(sortedDates[1].replace(/-/g, ""));
-  if (date0 > date1) {
-    sortedDates = sortedDates.reverse();
-  }
-  return sortedDates;
 }
 
 // Von der Sheet-Height alles abziehen, was nicht die scrollable sein soll
