@@ -77,18 +77,57 @@ export interface SearchAndFilterOptionsDTO {
    *
    */
   searchInZaehlstellen: boolean;
+  /**
+   *
+   */
   kreisverkehr: boolean;
+  /**
+   *
+   */
   sonderzaehlung: boolean;
+  /**
+   *
+   */
   zaehlarten?: Array<Zaehlart>;
+  /**
+   *
+   */
   zaehldauern?: Array<Zaehldauer>;
+  /**
+   *
+   */
   stadtbezirkNummern?: Array<number>;
+  /**
+   *
+   */
   zaehldatumVon?: Date;
+  /**
+   *
+   */
   zaehldatumBis?: Date;
+  /**
+   *
+   */
   zaehlJahreszeiten?: Array<string>;
+  /**
+   *
+   */
   zaehlMonate?: Array<number>;
+  /**
+   *
+   */
   tagesTypen?: Array<TagesTyp>;
+  /**
+   *
+   */
   wetter?: Array<Wetter>;
+  /**
+   *
+   */
   verkehrsarten?: Array<Verkehrsart>;
+  /**
+   *
+   */
   fahrzeugklassen?: Array<Fahrzeugklasse>;
   /**
    *
@@ -115,6 +154,10 @@ export function instanceOfSearchAndFilterOptionsDTO(
     !("searchInZaehlstellen" in value) ||
     value["searchInZaehlstellen"] === undefined
   )
+    return false;
+  if (!("kreisverkehr" in value) || value["kreisverkehr"] === undefined)
+    return false;
+  if (!("sonderzaehlung" in value) || value["sonderzaehlung"] === undefined)
     return false;
   if (
     !("messstelleVerkehrsart" in value) ||
