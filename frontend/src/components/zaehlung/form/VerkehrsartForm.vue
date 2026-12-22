@@ -80,10 +80,10 @@ import type Zaehlung from "@/types/zaehlung/Zaehlung";
 
 import { computed, onMounted, ref, watch } from "vue";
 
+import { Zaehlart } from "@/api/client";
 import { useEventbus } from "@/store/Eventbus";
 import { usePkweinheitStore } from "@/store/PkweinheitStore";
 import Fahrzeug from "@/types/enum/Fahrzeug";
-import Zaehlart from "@/types/enum/Zaehlart";
 
 interface Props {
   height: string;
@@ -139,10 +139,10 @@ const areAllVehicleCategoriesSelectable = computed(() => {
 });
 
 function checkIfZaehlartOfZaehlungAllowsAllCategories() {
-  const zaehlartenWithRestrictedCategories = [
-    Zaehlart.QJS,
-    Zaehlart.QU,
-    Zaehlart.FJS,
+  const zaehlartenWithRestrictedCategories: Array<Zaehlart> = [
+    Zaehlart.Qjs,
+    Zaehlart.Qu,
+    Zaehlart.Fjs,
   ];
   return !zaehlartenWithRestrictedCategories.includes(zaehlung.value.zaehlart);
 }

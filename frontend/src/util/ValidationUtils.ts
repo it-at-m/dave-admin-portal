@@ -2,7 +2,7 @@ import type Zaehlung from "@/types/zaehlung/Zaehlung";
 
 import { toNumber } from "lodash";
 
-import Zaehlart from "@/types/enum/Zaehlart";
+import { Zaehlart } from "@/api/client";
 
 export function useValidationUtils() {
   function pflichtfeld(value: string): boolean | string {
@@ -32,7 +32,7 @@ export function useValidationUtils() {
 
   function validateKnotenLageForm(zaehlung: Zaehlung): boolean {
     let isValid = true;
-    if (zaehlung.zaehlart === Zaehlart.QJS) {
+    if (zaehlung.zaehlart === Zaehlart.Qjs) {
       // Erlaubte Kombinationen: 1 & 3, 2 & 4, 5 & 7, 6 & 8
       // => Absolute Subtraktion der Kontenarmnummern muss immer 2 sein
       isValid =

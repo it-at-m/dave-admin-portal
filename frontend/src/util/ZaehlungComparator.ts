@@ -1,6 +1,6 @@
 import type OpenZaehlung from "@/types/zaehlung/OpenZaehlung";
 
-import Zaehlart from "@/types/enum/Zaehlart";
+import { Zaehlart } from "@/api/client";
 
 export default class ZaehlungComparator {
   /**

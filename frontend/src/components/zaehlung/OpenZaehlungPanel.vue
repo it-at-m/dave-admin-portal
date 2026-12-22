@@ -46,7 +46,7 @@ import { useRouter } from "vue-router";
 
 import IconOptions from "@/components/icons/IconOptions";
 import { useStadtbezirkStore } from "@/store/StadtbezirkStore";
-import { zaehlartText } from "@/types/enum/Zaehlart";
+import { zaehlartText } from "@/types/enum/ZaehlartText";
 import { useDateUtils } from "@/util/DateUtils";
 
 interface Props {

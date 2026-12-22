@@ -232,7 +232,7 @@ import { computed, onMounted, ref } from "vue";
 
 import { quelleDropDown } from "@/types/enum/Quelle";
 import Status from "@/types/enum/Status";
-import { zaehlartenDropDown } from "@/types/enum/Zaehlart";
+import { zaehlartenDropDown } from "@/types/enum/ZaehlartText";
 import { zaehldauerDropDown } from "@/types/enum/ZaehldauerText";
 import { useDateUtils } from "@/util/DateUtils";
 

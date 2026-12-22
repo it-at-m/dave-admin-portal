@@ -15,10 +15,13 @@ import type Zaehlung from "@/types/zaehlung/Zaehlung";
 
 import { LatLng } from "leaflet";
 
-import { MessstelleKarteDTOStatusEnum, Verkehrsart } from "@/api/client";
+import {
+  MessstelleKarteDTOStatusEnum,
+  Verkehrsart,
+  Wetter,
+} from "@/api/client";
 import Quelle from "@/types/enum/Quelle";
 import Status from "@/types/enum/Status";
-import Wetter from "@/types/enum/Wetter";
 import Suggest from "@/types/suche/Suggest";
 
 export default class DefaultObjectCreator {
@@ -52,7 +55,7 @@ export default class DefaultObjectCreator {
     zaehlung.verkehrsbeziehungen = [];
     zaehlung.kategorien = [];
     zaehlung.quelle = Quelle.MANUALLY;
-    zaehlung.wetter = Wetter.NO_INFORMATION;
+    zaehlung.wetter = Wetter.NoInformation;
     zaehlung.status = Status.CREATED;
     zaehlung.kreisverkehr = false;
     zaehlung.sonderzaehlung = false;
@@ -107,6 +110,8 @@ export default class DefaultObjectCreator {
     return {
       searchInMessstellen: true,
       searchInZaehlstellen: true,
+      kreisverkehr: false,
+      sonderzaehlung: false,
       messstelleVerkehrsart: [
         Verkehrsart.Kfz,
         Verkehrsart.Rad,

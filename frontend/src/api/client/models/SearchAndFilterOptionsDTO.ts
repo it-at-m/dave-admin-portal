@@ -146,6 +146,10 @@ export function instanceOfSearchAndFilterOptionsDTO(
     value["searchInMessstellen"] === undefined
   )
     return false;
+  if (!("kreisverkehr" in value) || value["kreisverkehr"] === undefined)
+    return false;
+  if (!("sonderzaehlung" in value) || value["sonderzaehlung"] === undefined)
+    return false;
   if (
     !("searchInZaehlstellen" in value) ||
     value["searchInZaehlstellen"] === undefined
