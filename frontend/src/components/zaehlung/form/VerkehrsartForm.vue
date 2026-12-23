@@ -80,9 +80,9 @@ import type Zaehlung from "@/types/zaehlung/Zaehlung";
 
 import { computed, onMounted, ref, watch } from "vue";
 
+import { Fahrzeug } from "@/api/client";
 import { useEventbus } from "@/store/Eventbus";
 import { usePkweinheitStore } from "@/store/PkweinheitStore";
-import Fahrzeug from "@/types/enum/Fahrzeug";
 import Zaehlart from "@/types/enum/Zaehlart";
 
 interface Props {
@@ -177,57 +177,57 @@ const fussLabel = computed(() => {
 
 function updateKategorieWithPkw() {
   if (pkw.value) {
-    addKategorieToZaehlung(Fahrzeug.PKW);
+    addKategorieToZaehlung(Fahrzeug.Pkw);
   } else {
-    removeKategorie(Fahrzeug.PKW);
+    removeKategorie(Fahrzeug.Pkw);
   }
 }
 
 function updateKategorieWithLkw() {
   if (lkw.value) {
-    addKategorieToZaehlung(Fahrzeug.LKW);
+    addKategorieToZaehlung(Fahrzeug.Lkw);
   } else {
-    removeKategorie(Fahrzeug.LKW);
+    removeKategorie(Fahrzeug.Lkw);
   }
 }
 
 function updateKategorieWithLz() {
   if (lz.value) {
-    addKategorieToZaehlung(Fahrzeug.LZ);
+    addKategorieToZaehlung(Fahrzeug.Lz);
   } else {
-    removeKategorie(Fahrzeug.LZ);
+    removeKategorie(Fahrzeug.Lz);
   }
 }
 
 function updateKategorieWithBus() {
   if (bus.value) {
-    addKategorieToZaehlung(Fahrzeug.BUS);
+    addKategorieToZaehlung(Fahrzeug.Bus);
   } else {
-    removeKategorie(Fahrzeug.BUS);
+    removeKategorie(Fahrzeug.Bus);
   }
 }
 
 function updateKategorieWithKrad() {
   if (krad.value) {
-    addKategorieToZaehlung(Fahrzeug.KRAD);
+    addKategorieToZaehlung(Fahrzeug.Krad);
   } else {
-    removeKategorie(Fahrzeug.KRAD);
+    removeKategorie(Fahrzeug.Krad);
   }
 }
 
 function updateKategorieWithRad() {
   if (rad.value) {
-    addKategorieToZaehlung(Fahrzeug.RAD);
+    addKategorieToZaehlung(Fahrzeug.Rad);
   } else {
-    removeKategorie(Fahrzeug.RAD);
+    removeKategorie(Fahrzeug.Rad);
   }
 }
 
 function updateKategorieWithFuss() {
   if (fuss.value) {
-    addKategorieToZaehlung(Fahrzeug.FUSS);
+    addKategorieToZaehlung(Fahrzeug.Fuss);
   } else {
-    removeKategorie(Fahrzeug.FUSS);
+    removeKategorie(Fahrzeug.Fuss);
   }
 }
 
@@ -259,14 +259,14 @@ function selectOrDeselectAll() {
   zaehlung.value.kategorien = [];
   if (selectOrDeselectAllVmodel.value) {
     if (areAllVehicleCategoriesSelectable.value) {
-      addKategorieToZaehlung(Fahrzeug.PKW);
-      addKategorieToZaehlung(Fahrzeug.LKW);
-      addKategorieToZaehlung(Fahrzeug.LZ);
-      addKategorieToZaehlung(Fahrzeug.BUS);
-      addKategorieToZaehlung(Fahrzeug.KRAD);
+      addKategorieToZaehlung(Fahrzeug.Pkw);
+      addKategorieToZaehlung(Fahrzeug.Lkw);
+      addKategorieToZaehlung(Fahrzeug.Lz);
+      addKategorieToZaehlung(Fahrzeug.Bus);
+      addKategorieToZaehlung(Fahrzeug.Krad);
     }
-    addKategorieToZaehlung(Fahrzeug.RAD);
-    addKategorieToZaehlung(Fahrzeug.FUSS);
+    addKategorieToZaehlung(Fahrzeug.Rad);
+    addKategorieToZaehlung(Fahrzeug.Fuss);
   }
 }
 
@@ -287,24 +287,24 @@ function removeKategorie(kategorie: Fahrzeug) {
 }
 
 function resetForm() {
-  pkw.value = zaehlung.value.kategorien.includes(Fahrzeug.PKW);
-  lkw.value = zaehlung.value.kategorien.includes(Fahrzeug.LKW);
-  lz.value = zaehlung.value.kategorien.includes(Fahrzeug.LZ);
-  bus.value = zaehlung.value.kategorien.includes(Fahrzeug.BUS);
-  krad.value = zaehlung.value.kategorien.includes(Fahrzeug.KRAD);
-  rad.value = zaehlung.value.kategorien.includes(Fahrzeug.RAD);
-  fuss.value = zaehlung.value.kategorien.includes(Fahrzeug.FUSS);
+  pkw.value = zaehlung.value.kategorien.includes(Fahrzeug.Pkw);
+  lkw.value = zaehlung.value.kategorien.includes(Fahrzeug.Lkw);
+  lz.value = zaehlung.value.kategorien.includes(Fahrzeug.Lz);
+  bus.value = zaehlung.value.kategorien.includes(Fahrzeug.Bus);
+  krad.value = zaehlung.value.kategorien.includes(Fahrzeug.Krad);
+  rad.value = zaehlung.value.kategorien.includes(Fahrzeug.Rad);
+  fuss.value = zaehlung.value.kategorien.includes(Fahrzeug.Fuss);
   const allowedCategories = checkIfZaehlartOfZaehlungAllowsAllCategories()
     ? [
-        Fahrzeug.PKW,
-        Fahrzeug.LKW,
-        Fahrzeug.LZ,
-        Fahrzeug.BUS,
-        Fahrzeug.KRAD,
-        Fahrzeug.RAD,
-        Fahrzeug.FUSS,
+        Fahrzeug.Pkw,
+        Fahrzeug.Lkw,
+        Fahrzeug.Lz,
+        Fahrzeug.Bus,
+        Fahrzeug.Krad,
+        Fahrzeug.Rad,
+        Fahrzeug.Fuss,
       ]
-    : [Fahrzeug.RAD, Fahrzeug.FUSS];
+    : [Fahrzeug.Rad, Fahrzeug.Fuss];
 
   const choosableCategories = zaehlung.value.kategorien.filter((k) =>
     allowedCategories.includes(k)

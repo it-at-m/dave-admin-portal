@@ -5,9 +5,9 @@ import { createVuetify } from "vuetify";
 import * as components from "vuetify/components";
 import * as directives from "vuetify/directives";
 
+import { Fahrzeug } from "@/api/client";
 import VerkehrsartForm from "@/components/zaehlung/form/VerkehrsartForm.vue";
 import { usePkweinheitStore } from "@/store/PkweinheitStore";
-import Fahrzeug from "@/types/enum/Fahrzeug";
 import Zaehlart from "@/types/enum/Zaehlart";
 
 const pinia = createPinia();
@@ -79,22 +79,22 @@ describe("VerkehrsartForm.vue - Funktionen", () => {
     // Pkw hinzufügen
     vm.pkw = true;
     vm.updateKategorieWithPkw();
-    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.PKW);
+    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.Pkw);
 
     // Pkw entfernen
     vm.pkw = false;
     vm.updateKategorieWithPkw();
-    expect(vm.zaehlung.kategorien).not.toContain(Fahrzeug.PKW);
+    expect(vm.zaehlung.kategorien).not.toContain(Fahrzeug.Pkw);
 
     // Rad hinzufügen
     vm.rad = true;
     vm.updateKategorieWithRad();
-    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.RAD);
+    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.Rad);
 
     // Rad entfernen
     vm.rad = false;
     vm.updateKategorieWithRad();
-    expect(vm.zaehlung.kategorien).not.toContain(Fahrzeug.RAD);
+    expect(vm.zaehlung.kategorien).not.toContain(Fahrzeug.Rad);
   });
 
   it("selectOrDeselectAll wählt alle verfügbaren Kategorien aus, wenn aktiviert und die Zählart alle erlaubt", () => {
@@ -116,13 +116,13 @@ describe("VerkehrsartForm.vue - Funktionen", () => {
     expect(vm.fuss).toBe(true);
 
     // Und zaehlung.kategorien sollte alle diese Einträge enthalten
-    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.PKW);
-    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.LKW);
-    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.LZ);
-    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.BUS);
-    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.KRAD);
-    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.RAD);
-    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.FUSS);
+    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.Pkw);
+    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.Lkw);
+    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.Lz);
+    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.Bus);
+    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.Krad);
+    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.Rad);
+    expect(vm.zaehlung.kategorien).toContain(Fahrzeug.Fuss);
   });
 
   it("selectOrDeselectAll wählt nur Rad und Fuss aus, wenn die Zählart Kategorien einschränkt", () => {
@@ -145,7 +145,7 @@ describe("VerkehrsartForm.vue - Funktionen", () => {
 
     // Und zaehlung.kategorien sollte nur RAD und FUSS enthalten
     expect(vm.zaehlung.kategorien).toEqual(
-      expect.arrayContaining([Fahrzeug.RAD, Fahrzeug.FUSS])
+      expect.arrayContaining([Fahrzeug.Rad, Fahrzeug.Fuss])
     );
     expect(vm.zaehlung.kategorien.length).toBe(2);
   });
@@ -154,21 +154,21 @@ describe("VerkehrsartForm.vue - Funktionen", () => {
     const wrapper = createWrapper({ zaehlart: Zaehlart.N, kategorien: [] });
     const vm: any = wrapper.vm;
 
-    vm.addKategorieToZaehlung(Fahrzeug.PKW);
-    vm.addKategorieToZaehlung(Fahrzeug.PKW);
+    vm.addKategorieToZaehlung(Fahrzeug.Pkw);
+    vm.addKategorieToZaehlung(Fahrzeug.Pkw);
     expect(
-      vm.zaehlung.kategorien.filter((k: any) => k === Fahrzeug.PKW).length
+      vm.zaehlung.kategorien.filter((k: any) => k === Fahrzeug.Pkw).length
     ).toBe(2);
 
     // removeKategorie sollte nur das erste Vorkommen entfernen
-    vm.removeKategorie(Fahrzeug.PKW);
+    vm.removeKategorie(Fahrzeug.Pkw);
     expect(
-      vm.zaehlung.kategorien.filter((k: any) => k === Fahrzeug.PKW).length
+      vm.zaehlung.kategorien.filter((k: any) => k === Fahrzeug.Pkw).length
     ).toBe(1);
 
     // Das Entfernen einer nicht vorhandenen Kategorie sollte keinen Fehler werfen und das Array unverändert lassen
     const before = [...vm.zaehlung.kategorien];
-    vm.removeKategorie(Fahrzeug.LKW);
+    vm.removeKategorie(Fahrzeug.Lkw);
     expect(vm.zaehlung.kategorien).toEqual(before);
   });
 
@@ -177,13 +177,13 @@ describe("VerkehrsartForm.vue - Funktionen", () => {
     const wrapper1 = createWrapper({
       zaehlart: Zaehlart.N,
       kategorien: [
-        Fahrzeug.PKW,
-        Fahrzeug.LKW,
-        Fahrzeug.LZ,
-        Fahrzeug.BUS,
-        Fahrzeug.KRAD,
-        Fahrzeug.RAD,
-        Fahrzeug.FUSS,
+        Fahrzeug.Pkw,
+        Fahrzeug.Lkw,
+        Fahrzeug.Lz,
+        Fahrzeug.Bus,
+        Fahrzeug.Krad,
+        Fahrzeug.Rad,
+        Fahrzeug.Fuss,
       ],
     });
     const vm1: any = wrapper1.vm;
@@ -200,7 +200,7 @@ describe("VerkehrsartForm.vue - Funktionen", () => {
     // Restriktive Zählart: choosableCategories.length = 2
     const wrapper2 = createWrapper({
       zaehlart: Zaehlart.QJS,
-      kategorien: [Fahrzeug.RAD, Fahrzeug.FUSS],
+      kategorien: [Fahrzeug.Rad, Fahrzeug.Fuss],
     });
     const vm2: any = wrapper2.vm;
     vm2.resetForm();

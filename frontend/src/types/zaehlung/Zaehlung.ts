@@ -1,6 +1,10 @@
-import type { GeoPoint, Knotenarm, PkwEinheitDTO } from "@/api/client";
+import type {
+  Fahrzeug,
+  GeoPoint,
+  Knotenarm,
+  PkwEinheitDTO,
+} from "@/api/client";
 import type BaseEntity from "@/types/common/BaseEntity";
-import type Fahrzeug from "@/types/enum/Fahrzeug";
 import type Laengsverkehr from "@/types/zaehlung/Laengsverkehr";
 import type Querungsverkehr from "@/types/zaehlung/Querungsverkehr";
 import type Verkehrsbeziehung from "@/types/zaehlung/Verkehrsbeziehung";

@@ -260,7 +260,7 @@ export default class ZaehlstellenService {
         dto.verkehrsbeziehungen ?? [],
         dto.kreisverkehr
       ),
-      kategorien: (dto.kategorien ?? []) as Zaehlung["kategorien"],
+      kategorien: Array.from(dto.kategorien ?? []),
       pkwEinheit: dto.pkwEinheit || {
         pkw: 0,
         lkw: 0,
@@ -291,7 +291,7 @@ export default class ZaehlstellenService {
       kreuzungsname: obj.kreuzungsname,
       sonderzaehlung: obj.sonderzaehlung,
       kreisverkehr: obj.kreisverkehr,
-      kategorien: obj.kategorien as BearbeiteZaehlungDTO["kategorien"],
+      kategorien: new Set(obj.kategorien),
       zaehlsituation: obj.zaehlsituation,
       zaehlsituationErweitert: obj.zaehlsituationErweitert,
       zaehlIntervall: obj.zaehlIntervall,
